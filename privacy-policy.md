@@ -6,7 +6,7 @@
 
 ## WHY DON'T YOU COLLECT MY PERSONAL DATA?
 
-Because I don't care about what you do on my site! I don't need to know! I don't care in wich way you poisoned the King in King Harkinian's Personal Chef Simulator. I don't care how high your highscore in Flappy Gwonam is. 💀
+Because I don't give a shit about what you do on my site! I don't need to know! I don't care in which way you poisoned the King in King Harkinian's Personal Chef Simulator. I don't care how high your highscore in Flappy Gwonam is. 💀
 
 I'm not that desperate, unlike many companies who seem like creepy Yandere exes who constantly stalk you around the internet and want to keep you locked in their stupid corporate environments. I'm not like that. 😎
 
