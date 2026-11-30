@@ -1,0 +1,80 @@
+<html lang="en">
+<head>
+    <script src="../device-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="description" content="King Harkinian is hungry and wants to get ALL THE DINNER! Help him get it!">
+    <title>King Harkinian Dinner Run</title>
+    <link rel="icon" type="image/x-icon" href="./assets/sprites/items/power-goblet.png">
+    <link rel="stylesheet" href="./king-harkinian-dinner-run.css">
+    <script src="./king-harkinian-dinner-run.js" defer></script>
+</head>
+<body>
+    <main class="game" aria-label="King Harkinian Dinner Run">
+        <canvas id="game-canvas" aria-label="Endless runner game. Press Space or Arrow Up to jump."></canvas>
+        <section class="main-menu" id="main-menu" aria-labelledby="menu-title">
+            <p class="eyebrow">THE KING'S QUEST</p>
+            <h1 id="menu-title">Dinner Run!</h1>
+            <p class="menu-description">Help King Harkinian collect dinner and dodge the dinner machines!</p>
+            <div class="high-scores" aria-label="Personal bests">
+                <p><span>Most machines jumped</span><strong id="high-machine-count">0</strong></p>
+                <p><span>Most dinner collected</span><strong id="high-dinner-count">0</strong></p>
+            </div>
+            <p class="menu-balance">Dinner saved: <strong id="menu-dinner-balance">0</strong></p>
+            <p class="high-score-status" id="high-score-status" role="status" hidden></p>
+            <div class="menu-actions">
+                <button id="start-button" type="button">Start running!</button>
+                <button id="open-shop-button" type="button">Visit Morshu's Shop</button>
+                <a class="hub-link" href="../index.html">Return to Hub</a>
+            </div>
+            <p class="menu-controls">Jump with SPACE or Arrow Up</p>
+        </section>
+        <button id="reset-progress-button" class="reset-progress-button" type="button">RESET</button>
+        <section class="shop-menu" id="shop-menu" hidden aria-labelledby="shop-title">
+            <img class="shop-morshu" src="./assets/sprites/characters/morshu.png" alt="Morshu, shopkeeper">
+            <p class="eyebrow">IT'S YOURS, MY FRIEND, AS LONG AS YOU HAVE ENOUGH DINNER!</p>
+            <h2 id="shop-title">Morshu's Shop</h2>
+            <p class="shop-balance">Dinner available: <strong id="shop-dinner-balance">0</strong></p>
+            <p class="shop-description">Spend your collected dinner on permanent upgrades.</p>
+            <div class="shop-upgrades">
+                <button id="goblet-upgrade-button" type="button"></button>
+                <p>Each level adds 2 seconds to the Power Goblet's effect.</p>
+                <button id="food-frequency-upgrade-button" type="button"></button>
+                <p>Each level makes dinner appear more often.</p>
+            </div>
+            <p class="shop-status" id="shop-status" role="status" hidden></p>
+            <button id="close-shop-button" class="shop-back-button" type="button">Back to Main Menu</button>
+        </section>
+        <header class="hud">
+            <div class="machine-counter" aria-live="polite">
+                <span class="counter-label">Machines jumped</span>
+                <strong id="machine-count">0</strong>
+            </div>
+            <div class="dinner-counter" aria-live="polite">
+                <span class="counter-icon" aria-hidden="true">🍗</span>
+                <span class="counter-label">Dinner</span>
+                <strong id="dinner-count">0</strong>
+            </div>
+        </header>
+        <p class="controls-hint">SPACE / ↑ TO JUMP <span aria-hidden="true">·</span> Grab food. Dodge the dinner machines!</p>
+        <section class="game-over" id="game-over" hidden aria-labelledby="game-over-title">
+            <p class="eyebrow">OH NO, THE KING!</p>
+            <h2 id="game-over-title">Dinner interrupted!</h2>
+            <p>You collected <strong id="final-dinner-count">0</strong> dinner.</p>
+            <div class="game-over-actions">
+                <button id="restart-button" type="button">Run it back!</button>
+                <button id="main-menu-button" class="secondary-button" type="button">Back to Main Menu</button>
+            </div>
+        </section>
+        <section class="pause-menu" id="pause-menu" hidden aria-labelledby="pause-title" role="dialog" aria-modal="true">
+            <p class="eyebrow">TAKE A BREATHER</p>
+            <h2 id="pause-title">Paused</h2>
+            <div class="pause-actions">
+                <button id="resume-button" type="button">Resume</button>
+                <button id="pause-main-menu-button" class="secondary-button" type="button">Back to Main Menu</button>
+                <a class="hub-link" href="../index.html">Back to Hub</a>
+            </div>
+        </section>
+        <p id="made-by-credit">Made by YouTuber&nbsp;<a href="https://youtube.com/@that1dutchguy" target="_blank" rel="noopener noreferrer" id="made-by-link">That One Dutch Guy</a></p>
+    </main>
+</body>
+</html>

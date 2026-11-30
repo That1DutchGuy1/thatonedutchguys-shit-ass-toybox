@@ -1,0 +1,710 @@
+@font-face {
+  font-family: 'ComicSans';
+  src: url('../Comic-Sans-MS.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  color-scheme: light;
+  font-family: 'ComicSans', 'Comic Sans MS', cursive;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 900px;
+  height: 100%;
+  min-height: 540px;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #79b7e7 url('../king-harkinian-desktop-pet/assets/sprites/components/Bliss.png') center / cover no-repeat fixed;
+}
+
+.game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.game.is-paused::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: #10150dcc;
+  content: '';
+  backdrop-filter: blur(3px);
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(18px, 4vw, 42px);
+  pointer-events: none;
+}
+
+.hud,
+.controls-hint {
+  visibility: hidden;
+}
+
+.game.is-running .hud,
+.game.is-running .controls-hint {
+  visibility: visible;
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 3px;
+  color: #fff3ae;
+  font-size: clamp(9px, 1.4vw, 12px);
+  font-weight: 900;
+  letter-spacing: .18em;
+  text-shadow: 0 2px 3px #183d37;
+}
+
+.dinner-counter,
+.machine-counter {
+  display: flex;
+  min-width: 128px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 3px solid #fff3c2;
+  border-radius: 18px;
+  background: #7e3119ed;
+  box-shadow: 0 5px 0 #57200f, 0 8px 18px #173a3570;
+  color: white;
+  font-size: clamp(16px, 2.4vw, 22px);
+  text-shadow: 0 2px 2px #4e2416;
+}
+
+.machine-counter {
+  background: #285d38ed;
+}
+
+.counter-icon {
+  font-size: 24px;
+}
+
+.dinner-counter strong,
+.machine-counter strong {
+  min-width: 1.2em;
+  color: #fff18a;
+  font-size: 1.25em;
+  text-align: right;
+}
+
+.machine-counter .counter-label {
+  white-space: nowrap;
+}
+
+.controls-hint {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  margin: 0;
+  color: white;
+  font-size: clamp(10px, 1.5vw, 13px);
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-align: center;
+  text-shadow: 0 2px 4px #172a1e, 0 0 8px #172a1e;
+  pointer-events: none;
+}
+
+.controls-hint span {
+  padding: 0 7px;
+  color: #fff18a;
+}
+
+#made-by-credit {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  bottom: 12px;
+  margin: 0;
+  color: #ffd84a;
+  font-family: 'ComicSans', 'Comic Sans MS', cursive;
+  font-size: 15px;
+  font-weight: bold;
+  text-shadow:
+    -1px -1px 0 #000,
+    0 -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 0 0 #000,
+    1px 0 0 #000,
+    -1px 1px 0 #000,
+    0 1px 0 #000,
+    1px 1px 0 #000,
+    0 3px 4px #000;
+}
+
+#made-by-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+#made-by-link:hover,
+#made-by-link:focus-visible {
+  color: #fff18a;
+}
+
+.main-menu {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 460px;
+  padding: clamp(24px, 6vw, 42px);
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff1bd;
+  border-radius: 26px;
+  background: #74331ff2;
+  box-shadow: 0 10px 0 #4f2014, 0 18px 40px #173a3599;
+  color: white;
+  text-align: center;
+}
+
+.reset-progress-button {
+  position: absolute;
+  z-index: 4;
+  bottom: 24px;
+  left: 24px;
+  padding: 14px 30px;
+  border: 4px solid #ffd1c9;
+  border-radius: 14px;
+  background: #d71920;
+  box-shadow: 0 6px 0 #760d12, 0 8px 18px #0009;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-shadow: 0 2px 2px #63080b;
+}
+
+.reset-progress-button:hover {
+  background: #f1262e;
+}
+
+.reset-progress-button:focus-visible {
+  outline: 4px solid white;
+  outline-offset: 4px;
+}
+
+.game.is-running .reset-progress-button,
+.game.is-shop-open .reset-progress-button {
+  display: none;
+}
+
+.main-menu h1 {
+  margin: 4px 0 10px;
+  font-size: clamp(38px, 9vw, 58px);
+  line-height: 1;
+  text-shadow: 0 3px 0 #57200f;
+}
+
+.menu-description {
+  margin: 0 auto 22px;
+  width: 330px;
+  font-size: 19px;
+}
+
+.high-scores {
+  display: grid;
+  gap: 8px;
+  margin: 0 auto 20px;
+  width: 330px;
+}
+
+.high-scores p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid #fff3ae;
+  border-radius: 12px;
+  background: #522416aa;
+  font-size: 15px;
+  text-align: left;
+}
+
+.high-scores strong {
+  color: #fff18a;
+  font-size: 1.15em;
+}
+
+.menu-balance {
+  margin: -8px 0 16px;
+  color: #fff3ae;
+  font-size: 16px;
+}
+
+.menu-balance strong {
+  color: #fff18a;
+  font-size: 1.2em;
+}
+
+.high-score-status {
+  margin: -10px auto 16px;
+  color: #ffe477;
+  font-size: 13px;
+}
+
+.high-score-status[hidden] {
+  display: none;
+}
+
+.menu-actions {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.menu-actions button,
+.hub-link {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 3px solid #fff4be;
+  border-radius: 14px;
+  background: #ffce42;
+  box-shadow: 0 4px 0 #bb711e;
+  color: #4a2717;
+  cursor: pointer;
+  font: inherit;
+  font-size: 19px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-actions button:hover,
+.hub-link:hover {
+  background: #ffe477;
+}
+
+.menu-actions button:focus-visible,
+.hub-link:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.menu-controls {
+  margin: 22px 0 0;
+  color: #fff3ae;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.shop-menu {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 540px;
+  max-height: calc(100% - 40px);
+  overflow-y: auto;
+  padding: 26px 34px;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff1bd;
+  border-radius: 26px;
+  background: #74331ff5;
+  box-shadow: 0 10px 0 #4f2014, 0 18px 40px #173a3599;
+  color: white;
+  text-align: center;
+}
+
+.shop-menu[hidden] {
+  display: none;
+}
+
+.shop-morshu {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px #0009);
+}
+
+.shop-menu h2 {
+  margin: 0 0 8px;
+  color: #fff3ae;
+  font-size: 34px;
+  line-height: 1.1;
+  text-shadow: 0 3px 0 #57200f;
+}
+
+.shop-balance {
+  margin: 0 0 8px;
+  color: #fff18a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.shop-description {
+  margin: 0 auto 16px;
+  font-size: 16px;
+}
+
+.shop-upgrades {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.shop-menu button {
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 3px solid #fff4be;
+  border-radius: 14px;
+  background: #ffce42;
+  box-shadow: 0 4px 0 #bb711e;
+  color: #4a2717;
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.shop-menu button:hover:not(:disabled) {
+  background: #ffe477;
+}
+
+.shop-menu button:disabled {
+  border-color: #dfcda0;
+  background: #a68d5d;
+  box-shadow: 0 4px 0 #6d5734;
+  color: #f0e2bd;
+  cursor: not-allowed;
+}
+
+.shop-menu button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.shop-upgrades p {
+  margin: 0 0 5px;
+  color: #fff3ae;
+  font-size: 14px;
+}
+
+.shop-status {
+  margin: 12px 0;
+  color: #fff18a;
+  font-size: 15px;
+}
+
+.shop-status[hidden] {
+  display: none;
+}
+
+.shop-menu .shop-back-button {
+  margin-top: 16px;
+  background: #e8b75c;
+  box-shadow: 0 4px 0 #9c5d24;
+  font-size: 16px;
+}
+
+.game-over {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  padding: 30px 24px;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff1bd;
+  border-radius: 24px;
+  background: #74331ff2;
+  box-shadow: 0 10px 0 #4f2014, 0 18px 40px #173a3599;
+  color: white;
+  text-align: center;
+}
+
+.pause-menu {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  padding: 30px 24px;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff1bd;
+  border-radius: 24px;
+  background: #74331ff2;
+  box-shadow: 0 10px 0 #4f2014, 0 18px 40px #173a3599;
+  color: white;
+  text-align: center;
+}
+
+.pause-menu[hidden] {
+  display: none;
+}
+
+.pause-menu h2 {
+  margin: 5px 0 22px;
+  color: #fff3ae;
+  font-size: 42px;
+  line-height: 1;
+  text-shadow: 0 3px 0 #57200f;
+}
+
+.pause-actions {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.pause-menu button,
+.pause-menu .hub-link {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 3px solid #fff4be;
+  border-radius: 14px;
+  background: #ffce42;
+  box-shadow: 0 4px 0 #bb711e;
+  color: #4a2717;
+  cursor: pointer;
+  font: inherit;
+  font-size: 19px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.pause-menu .secondary-button,
+.pause-menu .hub-link {
+  background: #e8b75c;
+  box-shadow: 0 4px 0 #9c5d24;
+  font-size: 16px;
+}
+
+.pause-menu button:hover,
+.pause-menu .hub-link:hover {
+  background: #ffe477;
+}
+
+.pause-menu button:focus-visible,
+.pause-menu .hub-link:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.game-over[hidden] {
+  display: none;
+}
+
+.game-over h2 {
+  margin: 5px 0 8px;
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1;
+}
+
+.game-over p:not(.eyebrow) {
+  margin: 10px 0 20px;
+  font-size: 19px;
+}
+
+.game-over button {
+  padding: 12px 22px;
+  border: 3px solid #fff4be;
+  border-radius: 14px;
+  background: #ffce42;
+  box-shadow: 0 4px 0 #bb711e;
+  color: #4a2717;
+  cursor: pointer;
+  font: inherit;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.game-over-actions {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.game-over .secondary-button {
+  background: #e8b75c;
+  box-shadow: 0 4px 0 #9c5d24;
+  font-size: 16px;
+}
+
+.game-over .secondary-button:hover {
+  background: #f5ce7e;
+}
+
+.game-over button:hover {
+  background: #ffe477;
+}
+
+.game-over button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+@media (max-height: 720px) and (min-width: 900px) {
+  .hud {
+    padding: 20px 32px;
+  }
+
+  .main-menu {
+    padding: 24px 36px;
+  }
+
+  .reset-progress-button {
+    bottom: 14px;
+    left: 14px;
+    padding: 10px 22px;
+    font-size: 20px;
+  }
+
+  .menu-description {
+    margin-bottom: 14px;
+  }
+
+  .high-scores {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .menu-controls {
+    margin-top: 14px;
+  }
+
+  .shop-menu {
+    padding: 18px 24px;
+  }
+
+  .shop-morshu {
+    width: 82px;
+    height: 82px;
+  }
+
+  .game-over {
+    padding: 20px;
+  }
+
+  .pause-menu {
+    padding: 20px;
+  }
+
+  .controls-hint {
+    bottom: 12px;
+  }
+}
+
+@media screen and (min-width: 1920px) and (max-width: 2559px)
+  and (min-height: 1080px) and (max-height: 1439px)
+  and (aspect-ratio: 16 / 9) {
+  .hud {
+    padding: 42px;
+  }
+
+  .main-menu {
+    width: 460px;
+  }
+
+  .shop-menu {
+    width: 540px;
+  }
+}
+
+@media screen and (min-width: 2560px) and (max-width: 3839px)
+  and (min-height: 1440px) and (max-height: 2159px)
+  and (aspect-ratio: 16 / 9) {
+  .hud {
+    width: 75%;
+    transform: scale(1.333333);
+    transform-origin: top left;
+  }
+
+  .main-menu,
+  .shop-menu,
+  .game-over,
+  .pause-menu {
+    transform: translate(-50%, -50%) scale(1.333333);
+  }
+
+  .reset-progress-button {
+    transform: scale(1.333333);
+    transform-origin: bottom left;
+  }
+
+  .controls-hint {
+    right: auto;
+    left: 12.5%;
+    width: 75%;
+    transform: scale(1.333333);
+    transform-origin: bottom center;
+  }
+
+  #made-by-credit {
+    transform: scale(1.333333);
+    transform-origin: bottom right;
+  }
+}
+
+@media screen and (min-width: 3840px) and (min-height: 2160px)
+  and (aspect-ratio: 16 / 9) {
+  .hud {
+    width: 50%;
+    transform: scale(2);
+    transform-origin: top left;
+  }
+
+  .main-menu,
+  .shop-menu,
+  .game-over,
+  .pause-menu {
+    transform: translate(-50%, -50%) scale(2);
+  }
+
+  .reset-progress-button {
+    transform: scale(2);
+    transform-origin: bottom left;
+  }
+
+  .controls-hint {
+    right: auto;
+    left: 25%;
+    width: 50%;
+    transform: scale(2);
+    transform-origin: bottom center;
+  }
+
+  #made-by-credit {
+    transform: scale(2);
+    transform-origin: bottom right;
+  }
+}

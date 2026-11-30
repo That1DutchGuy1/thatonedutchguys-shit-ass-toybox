@@ -1061,7 +1061,9 @@ body.fullscreen-layout #toys-panel {
 .card-bg-flappy-gwonam {
   background-image: linear-gradient(rgba(255,255,255,0.500), rgba(255,255,255,0.500)), url('./gamecard-images/Gamecard-bg-flappy-gwonam.png');
 }
-
+.card-bg-king-harkinian-dinner-run {
+  background-image: linear-gradient(rgba(255,255,255,0.500), rgba(255,255,255,0.500)), url('./gamecard-images/Gamecard-bg-dinner-run.png');
+}
 /* Card hover effect: slight scale up and rotation, plus border color change */
 
 .game-card:hover {

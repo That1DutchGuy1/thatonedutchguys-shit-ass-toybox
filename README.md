@@ -166,30 +166,17 @@
 
 ---
 
-<p><strong><font size="5">🚨 NEW GAME ADDED!</font></strong></p>
-
-<p><strong><font size="4">Memes VS Zombies has been added to the Shit Ass Toybox! 🧟</font></strong></p>
-
-<img src="./memes-vs-zombies/assets/memes/me-gusta-sunflower.png" width="256px" alt="Me Gusta Sunflower"/>
-
-* Defend your holy lawn from those idiot bastard zombies using memes! 🔫
-* Buy memes using Me Gusta Suns and plant them onto the lawn grid! ☀️🌱
-* More memes will be added soon! 😎👍🏻
-
----
-
 <p><strong><font size="5">🚨 ANOTHER NEW GAME ADDED!</font></strong></p>
 
-<p><strong><font size="4">Flappy Gwonam has been added to the Shit Ass Toybox! 🧙🏻‍♂️</font></strong></p>
+<p><strong><font size="4">King Harkinian Dinner Run has been crapped out onto the Toybox! 👑🍽️</font></strong></p>
 
-The perfectly infuriating Flappy Bird clone starring Gwonam! 😤🧙🏻‍♂️
+King Harkinian is hungry and wondering what's for dinner! 😂
 
-* Control Gwonam on his magic carpet as he flies around Koridai! 🪽
-* Avoid hitting the pillars or else you will DIE! 😵
-* Collect rubies while you navigate between the pillars! 💎
-
-Fun fact: Most of the sprites used are ripped from the actual Link: The Faces Of Evil! 🤯
-Another fun fact: The font used is the actual fucking CD-i Zelda map font! 🤯
+* Control the King as he runs across the Windows XP Bliss hills to collect dinner! 👑
+* Jump over the Dinner Machines, who somehow turned evil, I guess? 🍽️
+* The King does a SICK front flip with every jump he does! WHILE STILL HOLDING HIS FUCKING GOBLET! 🤯
+* Buy upgrades from Morshu using dinner! 🛒
+* Use various powerups to master the running cycle of DINNER! 👑🍷
 
 ---
 
