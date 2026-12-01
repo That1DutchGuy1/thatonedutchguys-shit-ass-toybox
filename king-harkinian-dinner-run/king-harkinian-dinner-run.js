@@ -85,6 +85,7 @@
   }
 
   const kingImage = loadImage('./assets/sprites/characters/king-harkinian.png', true);
+  const blissImage = loadImage('../king-harkinian-desktop-pet/assets/sprites/components/Bliss.png');
   const grassImage = loadImage('./assets/environment/grass.png');
   const machineImage = loadImage('../king-harkinian-desktop-pet/assets/sprites/components/dinner-machine.png', true);
   const trampolineImage = loadImage('./assets/sprites/obstacles/spring-trampoline.png', true);
@@ -114,6 +115,7 @@
   const jumpVoice = loadAudio('../king-harkinian-desktop-pet/assets/audio/voice-lines/king-hoa.mp3');
   const linkEffectVoice = loadAudio('./assets/sound/voicelines/link-oh-boy.mp3');
   const zeldaEffectVoice = loadAudio('./assets/sound/voicelines/zelda-good.mp3');
+  const machineBreakSound = loadAudio('./assets/sound/environment/dinner-machine-break.mp3');
   const backgroundMusic = loadAudio('./assets/sound/music/theme.mp3', true);
   const voiceLines = [
     collectionVoice,
@@ -139,6 +141,7 @@
     scale: 1,
     pixelRatio: 1,
     groundOffset: 0,
+    backgroundOffset: 0,
     player: {
       x: 0,
       jumpHeight: 0,
@@ -148,7 +151,8 @@
       runPhase: 0,
       springLaunchDelay: 0,
       springTargetHeight: 0,
-      onPlatform: null
+      onPlatform: null,
+      onObstacle: null
     },
     entities: [],
     dinner: 0,
@@ -388,6 +392,16 @@
       top: imageY + size * top,
       bottom: imageY + size * bottom
     };
+  }
+
+  function kingOverlapsMachine(obstacle, bounds = machineBounds(obstacle)) {
+    const playerHalfWidth = kingGeometry().size * kingHitboxWidthScale / 2;
+    return game.player.x + playerHalfWidth > bounds.left
+      && game.player.x - playerHalfWidth < bounds.right;
+  }
+
+  function machineTopHeight(bounds) {
+    return groundY() - bounds.top;
   }
 
   function floatingPlatformBounds(platform) {
@@ -695,10 +709,11 @@
       !game.started
       || game.over
       || game.paused
-      || (player.jumpHeight > 0 && !player.onPlatform)
+      || (player.jumpHeight > 0 && !player.onPlatform && !player.onObstacle)
       || player.springLaunchDelay > 0
     ) return;
     player.onPlatform = null;
+    player.onObstacle = null;
     const jumpPeak = obstacleSize() * 1.7;
     const gobletBoosted = game.powerUpTime > 0;
     const boostedPeak = hasJumpBoost()
@@ -921,6 +936,7 @@
       spin: randomBetween(5, 9) * (Math.random() < 0.5 ? -1 : 1)
     };
     player.onPlatform = null;
+    player.onObstacle = null;
     player.velocity = 0;
     player.springLaunchDelay = 0;
     stopMusic();
@@ -961,6 +977,7 @@
     ) * game.scale;
     const distance = game.speed * delta;
     game.groundOffset = (game.groundOffset + distance) % (420 * game.scale);
+    game.backgroundOffset += distance;
     player.runPhase += delta * (game.speed / (34 * game.scale));
     game.powerUpTime = Math.max(0, game.powerUpTime - delta);
     game.pinkInvincibilityTime = Math.max(0, game.pinkInvincibilityTime - delta);
@@ -971,6 +988,14 @@
     if (player.onPlatform) {
       player.jumpHeight = player.onPlatform.platformHeight - 4 * game.scale;
       player.velocity = 0;
+    } else if (player.onObstacle) {
+      const bounds = machineBounds(player.onObstacle);
+      if (kingOverlapsMachine(player.onObstacle, bounds)) {
+        player.jumpHeight = machineTopHeight(bounds);
+        player.velocity = 0;
+      } else {
+        player.onObstacle = null;
+      }
     } else if (player.springLaunchDelay > 0) {
       player.springLaunchDelay = Math.max(0, player.springLaunchDelay - delta);
       if (player.springLaunchDelay === 0) {
@@ -1079,16 +1104,49 @@
       } else if (entity.type === 'obstacle') {
         const bounds = machineBounds(entity);
         const playerHalfWidth = kingGeometry().size * kingHitboxWidthScale / 2;
+        const overlapsMachine = kingOverlapsMachine(entity, bounds);
+        const topHeight = machineTopHeight(bounds);
+        if (
+          !player.onObstacle
+          && descending
+          && previousJumpHeight >= topHeight
+          && player.jumpHeight <= topHeight
+          && overlapsMachine
+        ) {
+          player.onObstacle = entity;
+          player.jumpHeight = topHeight;
+          player.velocity = 0;
+          player.jumpTime = 0;
+          player.jumpDuration = 0;
+          entity.jumpedOver = true;
+        }
+
+        if (player.onObstacle === entity) {
+          if (isInvincible()) {
+            countMachineAsJumped(entity);
+            breakMachine(entity);
+            player.onObstacle = null;
+            game.entities.splice(i, 1);
+            continue;
+          }
+
+          if (overlapsMachine) {
+            player.jumpHeight = topHeight;
+            player.velocity = 0;
+          } else {
+            player.onObstacle = null;
+          }
+        }
+
         if (
           !entity.jumpedOver
           && player.jumpHeight >= obstacleSize()
-          && player.x + playerHalfWidth > bounds.left
-          && player.x - playerHalfWidth < bounds.right
+          && overlapsMachine
         ) {
           entity.jumpedOver = true;
         }
 
-        if (hasAlphaCollision(entity)) {
+        if (player.onObstacle !== entity && hasAlphaCollision(entity)) {
           if (isInvincible()) {
             countMachineAsJumped(entity);
             breakMachine(entity);
@@ -1147,6 +1205,7 @@
           const landingHeight = platformHeight - 4 * game.scale;
           if (kingOverlapsPlatform(entity, landingHeight)) {
             player.onPlatform = entity;
+            player.onObstacle = null;
             player.jumpHeight = landingHeight;
             player.velocity = 0;
             player.jumpTime = 0;
@@ -1176,6 +1235,7 @@
       ) {
         if (entity.type === 'power-up') game.powerUpIn = nextPowerUpDelay();
         if (player.onPlatform === entity) player.onPlatform = null;
+        if (player.onObstacle === entity) player.onObstacle = null;
         game.entities.splice(i, 1);
       }
     }
@@ -1287,6 +1347,7 @@
   function triggerSpring(trampoline, landingHeight) {
     const player = game.player;
     player.onPlatform = null;
+    player.onObstacle = null;
     player.jumpHeight = landingHeight;
     player.velocity = 0;
     player.jumpTime = 0;
@@ -1348,6 +1409,7 @@
   }
 
   function breakMachine(obstacle) {
+    playClip(machineBreakSound);
     const columns = 3;
     const rows = 3;
     const size = obstacleSize();
@@ -1394,6 +1456,34 @@
     ctx.fillRect(0, floor, game.width, 5 * game.scale);
     ctx.fillStyle = '#3e5e25';
     ctx.fillRect(0, floor + tileHeight - 8 * game.scale, game.width, 8 * game.scale);
+  }
+
+  function drawBackground() {
+    if (!blissImage.complete || blissImage.naturalWidth === 0) return;
+
+    const coverScale = Math.max(
+      game.width / blissImage.naturalWidth,
+      game.height / blissImage.naturalHeight
+    );
+    const tileWidth = blissImage.naturalWidth * coverScale;
+    const tileHeight = blissImage.naturalHeight * coverScale;
+    const tileDrawWidth = tileWidth + 1 / game.pixelRatio;
+    const top = (game.height - tileHeight) / 2;
+    const offset = game.backgroundOffset % (tileWidth * 2);
+    const firstTileIndex = Math.floor(offset / tileWidth);
+    const startX = -(offset % tileWidth);
+
+    for (let x = startX, index = firstTileIndex; x < game.width; x += tileWidth, index += 1) {
+      ctx.save();
+      if (index % 2 !== 0) {
+        ctx.translate(x + tileDrawWidth, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(blissImage, 0, top, tileDrawWidth, tileHeight);
+      } else {
+        ctx.drawImage(blissImage, x, top, tileDrawWidth, tileHeight);
+      }
+      ctx.restore();
+    }
   }
 
   function drawFood(entity) {
@@ -1642,6 +1732,7 @@
 
   function draw() {
     ctx.clearRect(0, 0, game.width, game.height);
+    drawBackground();
     drawGround();
 
     for (const entity of game.entities) {
@@ -1673,12 +1764,14 @@
     game.menuIdleTime = 0;
     game.speed = 330;
     game.groundOffset = 0;
+    game.backgroundOffset = 0;
     game.powerUpIn = 0;
     game.powerUpEligible = false;
     game.powerUpTime = 0;
     game.pinkInvincibilityTime = 0;
     game.jumpBoostTime = 0;
     game.deathAnimation = null;
+    game.player.x = game.width * 0.18;
     game.player.jumpHeight = 0;
     game.player.velocity = 0;
     game.player.jumpTime = 0;
@@ -1687,6 +1780,7 @@
     game.player.springLaunchDelay = 0;
     game.player.springTargetHeight = 0;
     game.player.onPlatform = null;
+    game.player.onObstacle = null;
     game.obstacleIn = randomBetween(1.2, 1.8);
     game.foodIn = randomBetween(2.3, 2.8);
     game.started = false;
