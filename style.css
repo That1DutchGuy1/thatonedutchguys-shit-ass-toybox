@@ -1064,6 +1064,9 @@ body.fullscreen-layout #toys-panel {
 .card-bg-king-harkinian-dinner-run {
   background-image: linear-gradient(rgba(255,255,255,0.500), rgba(255,255,255,0.500)), url('./gamecard-images/Gamecard-bg-dinner-run.png');
 }
+.card-bg-nyan-cats-space-adventure {
+  background-image: linear-gradient(rgba(255,255,255,0.500), rgba(255,255,255,0.500)), url('./gamecard-images/Gamecard-bg-nyan-cats-space-adventure.png');
+}
 /* Card hover effect: slight scale up and rotation, plus border color change */
 
 .game-card:hover {

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script src="../device-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Control your favorite pop-tart bodied cat through space while avoiding obstacles and collecting stars!! 🐱🌈🌌">
+    <title>Nyan Cat's Space Adventure</title>
+    <link rel="icon" href="./nyan-cats-space-adventure.ico" type="image/x-icon">
+    <link rel="stylesheet" href="nyan-cats-space-adventure.css">
+</head>
+<body>
+    <main class="arcade" aria-label="Nyan Cat's Space Adventure">
+        <canvas id="game-canvas" aria-label="Game field. Use the up and down arrow keys to fly Nyan Cat, collect stars, and avoid asteroids!"></canvas>
+        <img class="player-sprite" id="player-sprite" src="assets/nyan-cat/nyan-cat.gif" alt="" draggable="false">
+        <img class="shield-sprite" id="shield-sprite" src="assets/items/protective-bubble.png" alt="" draggable="false" hidden>
+        <div class="shield-sprite shield-rainbow" id="shield-rainbow" aria-hidden="true" hidden></div>
+        <img class="shield-sprite shield-flash" id="shield-flash" src="assets/items/protective-bubble.png" alt="" draggable="false" hidden>
+        <div class="launcher-equipped" id="launcher-equipped" hidden>
+            <img src="assets/items/pop-tart-launcher.png" alt="" draggable="false">
+            <span id="launcher-ammo">2</span>
+        </div>
+        <img class="magnet-equipped" id="magnet-equipped" src="assets/items/star-magnet.png" alt="" draggable="false" hidden>
+
+        <a class="back-link hub-back-link" href="../index.html" aria-label="Back to the game hub">← HUB</a>
+        <header class="game-hud">
+            <div class="brand-block">
+                <div>
+                    <p class="eyebrow">A COSMIC ARCADE CLASSIC</p>
+                    <h1><span class="nyan-name">NYAN CAT'S</span> <span class="title-subtitle">SPACE ADVENTURE</span></h1>
+                    <p id="made-by-credit">Made by YouTuber&nbsp;<a href="https://youtube.com/@that1dutchguy" target="_blank" rel="noopener noreferrer" id="made-by-link">That One Dutch Guy</a></p>
+                </div>
+            </div>
+            <section class="stats" aria-label="Run and lifetime statistics">
+                <div class="stat"><span class="stat-label">RUN STARS</span><strong id="star-score">000</strong></div>
+                <div class="stat"><span class="stat-label">STAR BANK</span><strong id="star-bank-score">000</strong></div>
+                <div class="stat"><span class="stat-label">DISTANCE</span><strong><span id="distance-score">0</span><small> M</small></strong></div>
+                <div class="stat stat-time"><span class="stat-label">TIME</span><strong id="run-time-score">00:00</strong></div>
+                <div class="stat"><span class="stat-label">HIGH SCORE</span><strong><span id="high-score">000</span><small> M</small></strong></div>
+            </section>
+        </header>
+
+        <div class="flight-hint">↑ / ↓ <span>TO FLY</span><i>•</i> ESC <span>PAUSE</span></div>
+        <div class="game-toast" id="game-toast" role="status" aria-live="polite"></div>
+        <aside class="space-military-dialogue" id="space-military-dialogue" aria-label="Space Military transmission" hidden>
+            <div class="space-military-dialogue-profile">
+                <img id="space-military-dialogue-profile-image" src="assets/misc/space-soldier-profile.png" alt="" draggable="false">
+            </div>
+            <div class="space-military-dialogue-copy">
+                <p class="space-military-dialogue-channel">SPACE MILITARY // INCOMING TRANSMISSION</p>
+                <p class="space-military-dialogue-text" id="space-military-dialogue-text" aria-hidden="true"></p>
+            </div>
+        </aside>
+        <div class="visually-hidden" id="space-military-dialogue-announcement" aria-live="polite" aria-atomic="true"></div>
+        <button class="reset-progress-button" id="reset-progress-button" type="button" hidden>⚠ RESET ALL PROGRESS</button>
+
+        <div class="screen-overlay" id="screen-overlay">
+            <div class="overlay-card">
+                <div class="overlay-kicker" id="overlay-kicker">READY, POP-TART CAT?</div>
+                <h2 id="overlay-title">NYAN NYAN NYAN!</h2>
+                <p id="overlay-copy">Fly through the galaxy, scoop up stars, and steer clear of those asteroids! Oh, and watch out for the Space Military!</p>
+                <div class="menu-actions" id="menu-actions">
+                    <button class="start-button" id="start-button" type="button">START ADVENTURE <span aria-hidden="true">▶</span></button>
+                    <button class="shop-button" id="shop-button" type="button">UPGRADE SHOP <span aria-hidden="true">✦</span></button>
+                    <button class="shop-button" id="lore-button" type="button">GALACTIC LORE</button>
+                    <button class="shop-button" id="main-menu-button" type="button" hidden>BACK TO MAIN MENU</button>
+                </div>
+                <div class="shop-panel" id="shop-panel" hidden>
+                    <div class="shop-balance">SAVED STARS <strong id="shop-star-bank">000</strong></div>
+                    <div class="upgrade-grid">
+                        <section class="upgrade-slot" aria-label="Protective Bubble upgrade">
+                            <article class="upgrade-card">
+                                <span class="upgrade-icon-wrap">
+                                    <img src="assets/items/protective-bubble.png" alt="" class="upgrade-icon">
+                                    <span class="upgrade-icon-rainbow" id="bubble-shop-rainbow" aria-hidden="true" hidden></span>
+                                </span>
+                                <div>
+                                    <h3>PROTECTIVE BUBBLE</h3>
+                                    <p id="bubble-upgrade-stage">STAGE 0 / 5</p>
+                                    <p id="bubble-upgrade-description">Unlock a blue bubble that absorbs 1 hit per flight.</p>
+                                </div>
+                            </article>
+                            <button class="shop-button" id="buy-bubble-button" type="button">UNLOCK BUBBLE · 100 STARS</button>
+                            <p class="shop-message" id="shop-message" role="status" aria-live="polite"></p>
+                        </section>
+                        <section class="upgrade-slot" aria-label="Pop-Tart Launcher upgrade">
+                            <article class="upgrade-card" id="launcher-upgrade-card">
+                                <img src="assets/items/pop-tart-launcher.png" alt="" class="upgrade-icon">
+                                <div>
+                                    <h3>POP-TART LAUNCHER</h3>
+                                    <p id="launcher-upgrade-stage">LOCKED · STAGE 0 / 2</p>
+                                    <p id="launcher-upgrade-description">Unlock launcher pickups after 1,500 m.</p>
+                                </div>
+                            </article>
+                            <button class="shop-button" id="buy-launcher-button" type="button">UNLOCK LAUNCHER · 250 STARS</button>
+                            <p class="shop-message" id="launcher-shop-message" role="status" aria-live="polite"></p>
+                        </section>
+                        <section class="upgrade-slot" aria-label="Vertical Speed upgrade">
+                            <article class="upgrade-card" id="speed-upgrade-card">
+                                <img src="assets/items/speed-upgrade.png" alt="" class="upgrade-icon">
+                                <div>
+                                    <h3>VERTICAL SPEED</h3>
+                                    <p id="speed-upgrade-stage">LOCKED · STAGE 0 / 3</p>
+                                    <p id="speed-upgrade-description">Unlock Stage 0; it has no speed bonus yet.</p>
+                                </div>
+                            </article>
+                            <button class="shop-button" id="buy-speed-button" type="button">UNLOCK SPEED · 50 STARS</button>
+                            <p class="shop-message" id="speed-shop-message" role="status" aria-live="polite"></p>
+                        </section>
+                        <section class="upgrade-slot" aria-label="Star Magnet upgrade">
+                            <article class="upgrade-card" id="magnet-upgrade-card">
+                                <img src="assets/items/star-magnet.png" alt="" class="upgrade-icon">
+                                <div>
+                                    <h3>STAR MAGNET</h3>
+                                    <p id="magnet-upgrade-stage">LOCKED · STAGE 0 / 3</p>
+                                    <p id="magnet-upgrade-description">Unlock magnet pickups from 500 m. Lasts 15 seconds.</p>
+                                </div>
+                            </article>
+                            <button class="shop-button" id="buy-magnet-button" type="button">UNLOCK MAGNET · 60 STARS</button>
+                            <p class="shop-message" id="magnet-shop-message" role="status" aria-live="polite"></p>
+                        </section>
+                    </div>
+                    <button class="shop-button" id="shop-back-button" type="button">BACK TO MAIN MENU</button>
+                </div>
+                <div class="lore-panel" id="lore-panel" hidden>
+                    <div class="lore-content" id="lore-content" aria-live="polite">Loading lore...</div>
+                    <button class="shop-button" id="lore-back-button" type="button">BACK TO MAIN MENU</button>
+                </div>
+                <div class="key-hint" id="key-hint"><kbd>↑</kbd><kbd>↓</kbd> TO FLY <span>•</span> <kbd>ESC</kbd> PAUSE</div>
+            </div>
+        </div>
+        <audio id="theme-audio" src="assets/music/nyan-cat-theme.mp3" loop preload="auto"></audio>
+        <audio id="hit-audio" src="assets/nyan-cat/nyan-cat-hit.mp3" preload="auto"></audio>
+        <audio id="launcher-launch-audio" src="assets/sounds/poptart-launcher-launch.mp3" preload="auto"></audio>
+        <audio id="explosion-audio" src="assets/sounds/explosion.mp3" preload="auto"></audio>
+    </main>
+    <script src="../marked.min.js"></script>
+    <script src="nyan-cats-space-adventure.js"></script>
+</body>
+</html>

@@ -181,26 +181,15 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 
 ---
 
-<p><strong><font size="5">🚨 WHACK A MEME UPDATE!</font></strong></p>
+<p><strong><font size="5">🚨 ANOTHER FUCKING NEW GAME ADDED!</font></strong></p>
 
-<p><strong><font size="4">Whack A Meme got a BRAND NEW 3D VERSION! 🤯</font></strong></p>
+<p><strong><font size="4">Nyan Cat's Space Adventure is now HERE! 🤯</font></strong></p>
 
-* You now BONK memes in a REAL 3D arcade cabinet with a real 3D MALLET! 🕹️
-* Various new memes have been added! 😂
-* New modes and settings! ⚙️
-* Memes now play voice lines when whacked! 🗣️
-* The old 2D version is also still playable on the same page! 🤯
-
----
-
-<p><strong><font size="5">🚨 GRAND MEME PRIX 3D UPDATE!</font></strong></p>
-
-<p><strong><font size="4">Grand Meme Prix 3D has been updated AGAIN! 🤯</font></strong></p>
-
-* Added Impa and Lord Kiro as playable drivers! 🛡️
-* Improved the 3D kart model a bit! 🏎️
-* Added the Bullet Bill item! 🚀
-* A few small fucking bug fixes and performance optimizations! 🖥️
+* Nyan Cat is wanted by the Space Military for committing several war crimes! 🤯
+* Fly through the cosmos and collect stars, while dodging asteroids and the Space Military ships! ⭐️
+* Watch as the Space Military totally takes the pop-tart cat as a totally serious threat! 👨🏻‍🚀
+* Buy upgrades using stars in the upgrade shop! 🌈
+* Keep going till you go insane from hearing that fucking song on loop all the time! 🐱
 
 ---
 
