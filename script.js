@@ -144,13 +144,14 @@ function getDeviceType() {
     return null;
 }
 
-const _uaDeviceType    = getDeviceType();
-const _spoofDeviceType = _uaDeviceType === null ? getSpoofedDeviceType() : null;
+const deviceGuardResult = window.deviceGuardResult;
+const _uaDeviceType    = deviceGuardResult ? deviceGuardResult.deviceType : getDeviceType();
+const _spoofDeviceType = deviceGuardResult ? null : _uaDeviceType === null ? getSpoofedDeviceType() : null;
 // Also honour the ?spoof=1 flag passed by device-guard.js when it
 // bounces a spoofed visitor from a game page back to the hub.
-const _spoofParam      = new URLSearchParams(window.location.search).get('spoof') === '1';
-const deviceType       = _uaDeviceType || _spoofDeviceType || (_spoofParam ? 'phone' : null);
-const isSpoofed        = (_uaDeviceType === null && _spoofDeviceType !== null) || _spoofParam;
+const _spoofParam      = deviceGuardResult ? false : new URLSearchParams(window.location.search).get('spoof') === '1';
+const deviceType       = deviceGuardResult ? deviceGuardResult.deviceType : _uaDeviceType || _spoofDeviceType || (_spoofParam ? 'phone' : null);
+const isSpoofed        = deviceGuardResult ? deviceGuardResult.isSpoofed : (_uaDeviceType === null && _spoofDeviceType !== null) || _spoofParam;
 const isPhone          = deviceType !== null;
 
 // =========================================
@@ -241,6 +242,14 @@ function wireBanScreenImage(imgEl, soundSrc) {
 }
 
 if (isPhone) {
+    if (!deviceGuardResult && !document.querySelector('link[data-ban-screen-styles]')) {
+        const banStyles = document.createElement('link');
+        banStyles.rel = 'stylesheet';
+        banStyles.href = './ban-screen.css';
+        banStyles.dataset.banScreenStyles = 'true';
+        document.head.append(banStyles);
+    }
+
     // Phone/tablet/iPad detected — lock the page down to just the block screen.
     // Nothing else in this file (splash, toys, about, music, logo spin)
     // gets wired up.
@@ -253,6 +262,8 @@ if (isPhone) {
         // Show the unique Pingas ban screen instead of
         // the regular mobile block screen.
         // =============================================
+        const spoofBlockEl = document.getElementById('spoof-block');
+        if (spoofBlockEl) spoofBlockEl.hidden = false;
         document.body.classList.add('spoof-blocked');
 
         // Populate the dynamic device name in the ban text
@@ -269,6 +280,8 @@ if (isPhone) {
         // =============================================
         // Regular mobile / tablet / fridge detection
         // =============================================
+        const mobileBlockEl = document.getElementById('mobile-block');
+        if (mobileBlockEl) mobileBlockEl.hidden = false;
         document.body.classList.add('mobile-blocked');
 
         wireBanScreenImage(document.getElementById('mobile-block-img'));
@@ -304,6 +317,7 @@ if (isPhone) {
             splashScreen.classList.add('splash-hidden');
             document.body.classList.remove('splash-active');
             if (pageContent) pageContent.inert = false;
+            document.body.classList.remove('platform-detection-pending');
             initMemePeeker();
             shuffleGameCards();
             startMusic();
@@ -312,6 +326,7 @@ if (isPhone) {
 
         document.body.classList.add('splash-active');
         if (pageContent) pageContent.inert = true;
+        document.body.classList.remove('platform-detection-pending');
 
         if (splashEnterBtn) {
             splashEnterBtn.addEventListener('click', () => {
@@ -333,7 +348,6 @@ if (isPhone) {
     }
 
     detectWindows11().then(isWindows11 => {
-        document.body.classList.remove('platform-detection-pending');
         setupGameSearch();
         setupProjectSearch();
 
@@ -341,6 +355,7 @@ if (isPhone) {
             document.body.classList.add('windows11-warning-active');
             document.body.classList.add('splash-active');
             if (pageContent) pageContent.inert = true;
+            document.body.classList.remove('platform-detection-pending');
             windows11ContinueBtn.addEventListener('click', () => {
                 sessionStorage.setItem('windows11WarningAccepted', 'true');
                 document.body.classList.remove('windows11-warning-active');

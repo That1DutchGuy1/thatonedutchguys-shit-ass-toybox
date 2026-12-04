@@ -1,25 +1,4 @@
-// =========================================
-// DEVICE GUARD — include this on every game page
-// =========================================
-// This is the same phone/tablet/iPad/fridge detection used on the hub
-// (index.html), pulled out into its own file so every game page can
-// share one source of truth instead of duplicating the logic.
-//
-// HOW TO INCLUDE:
-//   Put this as the FIRST <script> in <head>, with no "async" or
-//   "defer" attribute, so it runs and can redirect before the rest of
-//   the game's assets start loading:
-//
-//     <script src="../device-guard.js"></script>
-//
-//   (Path is "../device-guard.js" because every game's HTML file sits
-//   one folder below the site root, e.g. whack-a-meme/whack-a-meme.html)
-//
-// If a banned device is detected, this immediately redirects back to
-// index.html in the root of the site, where the existing ban screen
-// in script.js takes over.
-// =========================================
-
+// Include synchronously at the start of <head>; the hub uses data-hub="true".
 (function () {
     async function detectWindows11() {
         const userAgentData = navigator.userAgentData;
@@ -139,8 +118,186 @@
 
     const _uaType    = getDeviceType();
     const _spoofType = _uaType === null ? getSpoofedDeviceType() : null;
-    const deviceType = _uaType || _spoofType;
-    const isSpoofed  = _uaType === null && _spoofType !== null;
+    const isHub      = document.currentScript?.dataset.hub === 'true';
+    const spoofParam = isHub && new URLSearchParams(window.location.search).get('spoof') === '1';
+    const deviceType = _uaType || _spoofType || (spoofParam ? 'phone' : null);
+    const isSpoofed  = (_uaType === null && _spoofType !== null) || spoofParam;
+
+    if (isHub) {
+        window.deviceGuardResult = { deviceType, isSpoofed };
+
+        function whenDomReady(callback) {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', callback, { once: true });
+            } else {
+                callback();
+            }
+        }
+
+        function loadStylesheet(href, callback) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = callback;
+            link.onerror = () => {
+                console.error(`Could not load stylesheet: ${href}`);
+            };
+            document.head.append(link);
+        }
+
+        function addLink(rel, href, attributes = {}) {
+            const link = document.createElement('link');
+            link.rel = rel;
+            link.href = href;
+            for (const [name, value] of Object.entries(attributes)) {
+                link.setAttribute(name, value);
+            }
+            document.head.append(link);
+        }
+
+        addLink('icon', './favicons/favicon.ico', { type: 'image/x-icon' });
+        addLink('icon', './favicons/favicon-16x16.png', { type: 'image/png', sizes: '16x16' });
+        addLink('icon', './favicons/favicon-32x32.png', { type: 'image/png', sizes: '32x32' });
+        addLink('apple-touch-icon', './favicons/apple-touch-icon.png', { sizes: '180x180' });
+        addLink('icon', './favicons/android-chrome-192x192.png', { type: 'image/png', sizes: '192x192' });
+        addLink('icon', './favicons/android-chrome-512x512.png', { type: 'image/png', sizes: '512x512' });
+
+        function loadSiteScripts() {
+            const scripts = ['marked.min.js', 'script.js'];
+            let index = 0;
+
+            function loadNext() {
+                if (index >= scripts.length) return;
+                const src = scripts[index++];
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = loadNext;
+                script.onerror = () => console.error(`Could not load script: ${src}`);
+                document.body.append(script);
+            }
+
+            loadNext();
+        }
+
+        function createBanLine(content, className) {
+            const line = document.createElement('p');
+            line.className = `mobile-block-line ${className}`;
+            line.append(content);
+            return line;
+        }
+
+        function renderBanScreen() {
+            const spoofed = isSpoofed;
+            const screen = document.createElement('div');
+            screen.id = spoofed ? 'spoof-block' : 'mobile-block';
+            screen.setAttribute('role', 'alert');
+            screen.setAttribute('aria-live', 'assertive');
+
+            const content = document.createElement('div');
+            content.className = 'mobile-block-content';
+
+            if (spoofed) {
+                content.append(createBanLine('SPOOFING AS USUAL I SEE?!', 'line-1'));
+                content.append(createBanLine('ROBOTNIK HAS CAUGHT YOUR ASS!', 'line-2'));
+
+                const deviceLine = createBanLine('GET YOUR BITCH ASS OUTTA HERE WITH THAT STUPID ', 'line-2');
+                const deviceWord = document.createElement('span');
+                deviceWord.textContent = deviceType === 'ipad' ? 'IPAD' : deviceType === 'tablet' ? 'TABLET' : 'PHONE';
+                deviceLine.append(deviceWord, ' OF YOURS!');
+                content.append(deviceLine);
+            } else {
+                const firstLine = createBanLine('', 'line-1');
+                firstLine.append('YOU COMMITTED ', document.createElement('br'), ' A SIN!');
+                content.append(firstLine);
+
+                const deviceLine = createBanLine('PUT THAT DAMN ', 'line-2');
+                if (deviceType === 'fridge') {
+                    deviceLine.textContent = 'SERIOUSLY? A\u00a0GODDAMN SMARTFRIDGE?!';
+                } else {
+                    const deviceWord = document.createElement('span');
+                    deviceWord.textContent = deviceType === 'ipad' ? 'IPAD' : deviceType === 'tablet' ? 'TABLET' : 'PHONE';
+                    deviceLine.append(deviceWord, ' AWAY!');
+                }
+                content.append(deviceLine);
+                content.append(createBanLine('DESKTOP & LAPTOP ONLY!', 'line-2'));
+                content.append(createBanLine('GET YOUR ASS OUTTA HERE!', 'line-2'));
+            }
+
+            const image = document.createElement('img');
+            image.className = 'mobile-block-img';
+            image.id = spoofed ? 'spoof-block-img' : 'mobile-block-img';
+            image.src = spoofed ? './hub-assets/PingasToy.png' : './hub-assets/splash-img.png';
+            image.alt = spoofed ? "Dr. Robotnik's Pingas face" : 'N64 Mario with a low-poly double barrel shotgun';
+            content.append(image);
+            screen.append(content);
+            document.body.classList.add(spoofed ? 'spoof-blocked' : 'mobile-blocked');
+            document.body.replaceChildren(screen);
+
+            const soundSrc = spoofed ? './hub-assets/pingas.mp3' : './hub-assets/splash-sound.mp3';
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            let hitTestReady = false;
+
+            function primeHitTestCanvas() {
+                if (!context || image.naturalWidth === 0) return;
+                canvas.width = image.naturalWidth;
+                canvas.height = image.naturalHeight;
+                context.drawImage(image, 0, 0);
+                hitTestReady = true;
+            }
+
+            image.addEventListener('load', primeHitTestCanvas, { once: true });
+            image.addEventListener('click', event => {
+                if (!hitTestReady) return;
+                const rect = image.getBoundingClientRect();
+                const x = Math.floor((event.clientX - rect.left) * canvas.width / rect.width);
+                const y = Math.floor((event.clientY - rect.top) * canvas.height / rect.height);
+                if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+                if (context.getImageData(x, y, 1, 1).data[3] === 0) return;
+
+                new Audio(soundSrc).play().catch(() => {});
+                image.classList.remove('tap-bounce');
+                void image.offsetWidth;
+                image.classList.add('tap-bounce');
+            });
+            if (image.complete) primeHitTestCanvas();
+        }
+
+        if (deviceType !== null) {
+            document.documentElement.style.backgroundColor = '#000';
+            loadStylesheet('./ban-screen.css', () => {});
+            whenDomReady(renderBanScreen);
+        } else {
+            addLink('preload', './hub-assets/That-One-Dutch-Guy-Channel-Logo-Circle.png', { as: 'image' });
+            addLink('preload', './hub-assets/That-One-Dutch-Guy-Logo-Text.png', { as: 'image' });
+
+            let siteStylesLoaded = false;
+            let siteDomReady = false;
+            let siteStarted = false;
+            function startSiteWhenReady() {
+                if (!siteStylesLoaded || !siteDomReady || siteStarted) return;
+                siteStarted = true;
+
+                const template = document.getElementById('site-content');
+                if (!template) {
+                    console.error('Could not find the hub site content template.');
+                    return;
+                }
+                document.body.replaceChildren(template.content.cloneNode(true));
+                loadSiteScripts();
+            }
+            loadStylesheet('./style.css', () => {
+                siteStylesLoaded = true;
+                startSiteWhenReady();
+            });
+
+            whenDomReady(() => {
+                siteDomReady = true;
+                startSiteWhenReady();
+            });
+        }
+        return;
+    }
 
     if (deviceType !== null) {
         // Banned device on a game page — bounce straight back to the
