@@ -82,12 +82,6 @@ async function detectWindows11() {
     }
 }
 
-// Opt out of bfcache entirely. This forces a real fresh page load on back/forward
-// navigation, so sessionStorage handles the splash skip cleanly every time.
-// beforeunload is used instead of unload — unload is blocked by Permissions Policy
-// in some browsers/environments. Both bust bfcache equally well.
-window.addEventListener('beforeunload', () => {});
-
 // =========================================
 // MOBILE / TABLET DEVICE DETECTION
 // Phones, tablets, and iPads all get the black "GET OUT" screen
@@ -321,6 +315,7 @@ if (isPhone) {
             initMemePeeker();
             shuffleGameCards();
             startMusic();
+            window.finishToyboxLoading?.();
             return;
         }
 
@@ -345,9 +340,11 @@ if (isPhone) {
                 window.location.href = 'https://github.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox.github.io';
             });
         }
+        window.finishToyboxLoading?.();
     }
 
-    detectWindows11().then(isWindows11 => {
+    const windows11Detection = deviceGuardResult?.windows11Detection || detectWindows11();
+    windows11Detection.then(isWindows11 => {
         setupGameSearch();
         setupProjectSearch();
 
@@ -361,6 +358,7 @@ if (isPhone) {
                 document.body.classList.remove('windows11-warning-active');
                 showMainWarning();
             });
+            window.finishToyboxLoading?.();
             return;
         }
 

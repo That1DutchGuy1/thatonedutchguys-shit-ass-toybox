@@ -14,8 +14,108 @@
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
     <title>That One Dutch Guy's Shit Ass Toybox</title>
+    <style>
+        #site-loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 2147483647;
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            padding: 24px;
+            background: #080808;
+            color: #c6ff00;
+            font-family: system-ui, sans-serif;
+            text-align: center;
+        }
+
+        #site-loading-screen[hidden],
+        html[data-device-blocked="true"] #site-loading-screen {
+            display: none !important;
+        }
+
+        .site-loading-card {
+            position: relative;
+            width: min(100%, 620px);
+            padding: clamp(24px, 6vw, 48px);
+            box-sizing: border-box;
+            border: 3px solid #ff1744;
+            background: #111;
+            box-shadow: 8px 8px 0 #450a1a;
+        }
+
+        .site-loading-kicker {
+            margin: 0 0 14px;
+            color: #ff1744;
+            font-size: 0.85rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .site-loading-title {
+            margin: 0;
+            color: #c6ff00;
+            font-size: clamp(1.8rem, 7vw, 3.5rem);
+            line-height: 1;
+            text-shadow: 3px 3px 0 #ff1744;
+            animation: site-loading-glitch 1.8s steps(2, end) infinite;
+        }
+
+        #site-loading-message {
+            min-height: 3em;
+            margin: 24px 0 18px;
+            color: #fff;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.5;
+        }
+
+        .site-loading-track {
+            height: 14px;
+            overflow: hidden;
+            border: 2px solid #c6ff00;
+            background: #050505;
+        }
+
+        .site-loading-fill {
+            width: 42%;
+            height: 100%;
+            background: #c6ff00;
+            animation: site-loading-sweep 1.35s ease-in-out infinite alternate;
+            transform: translateX(-8%);
+        }
+
+        .site-loading-footer {
+            margin: 16px 0 0;
+            color: #aaa;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        @keyframes site-loading-glitch {
+            0%, 92%, 100% { transform: translateX(0); }
+            94% { transform: translateX(3px); }
+            96% { transform: translateX(-3px); }
+        }
+
+        @keyframes site-loading-sweep {
+            to { transform: translateX(148%); }
+        }
+
+    </style>
 </head>
 <body class="platform-detection-pending">
+<div id="site-loading-screen" role="status" aria-live="polite" aria-atomic="true">
+    <div class="site-loading-card">
+        <p class="site-loading-kicker">Please hold. The memes are buffering.</p>
+        <h1 class="site-loading-title">BOOTING THE TOYBOX</h1>
+        <p id="site-loading-message">Untangling the spaghetti cables...</p>
+        <div class="site-loading-track" aria-hidden="true">
+            <div class="site-loading-fill"></div>
+        </div>
+        <p class="site-loading-footer">Loading highly questionable content</p>
+    </div>
+</div>
 <template id="site-content">
 
     <div id="mobile-block" hidden role="alert" aria-live="assertive">

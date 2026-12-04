@@ -14,7 +14,7 @@
    WARNING SPLASH SCREEN
    ========================================= */
 
-body.platform-detection-pending > :not(template),
+body.platform-detection-pending > :not(template):not(#site-loading-screen),
 body.windows11-warning-active > :not(#windows11-warning),
 body.splash-active > :not(#warning-splash):not(#windows11-warning) {
   visibility: hidden;

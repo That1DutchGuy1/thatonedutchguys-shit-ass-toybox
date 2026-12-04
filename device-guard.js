@@ -17,7 +17,8 @@
         }
     }
 
-    detectWindows11().then(isWindows11 => {
+    const windows11Detection = detectWindows11();
+    windows11Detection.then(isWindows11 => {
         document.documentElement.dataset.windows11 = String(isWindows11);
     });
 
@@ -124,7 +125,8 @@
     const isSpoofed  = (_uaType === null && _spoofType !== null) || spoofParam;
 
     if (isHub) {
-        window.deviceGuardResult = { deviceType, isSpoofed };
+        if (deviceType !== null) document.documentElement.dataset.deviceBlocked = 'true';
+        window.deviceGuardResult = { deviceType, isSpoofed, windows11Detection };
 
         function whenDomReady(callback) {
             if (document.readyState === 'loading') {
@@ -154,6 +156,57 @@
             }
             document.head.append(link);
         }
+
+        let loadingMessageTimer = null;
+
+        function startLoadingMessages() {
+            const message = document.getElementById('site-loading-message');
+            if (!message) return;
+
+            const messages = [
+                'Morshu is finding the lamp oil for the loading screen...',
+                'Splicing YTP frames together with questionable precision...',
+                'King Harkinian is still hungry and waiting for his dinner...',
+                'Reversing the audio. Wait, it was already backwards...',
+                'Asking the memes to kindly enter the brain-cell destroyer...',
+                'Mario is making toast...',
+                'Asking Michael Rosen to write a poem about loading screens...',
+                'One moment! The memes are stuck in the floppy drive...',
+                'Convincing Weegee to stare at the loading bar for a few more seconds...',
+                'Billy Mays is selling better internet, just so you know...',
+                'Link is asking Zelda for a kiss while this shit is loading, just so you know...',
+                'Windows XP is asking you to install a better loading screen...',
+                'Mayor Cravendish has marked this loading screen as illegal...',
+                'Asking Princess Toadstool to make more spaghetti while the site loads...',
+                'Numa Numa Guy is waiting for the background music to finish loading...',
+                'Badger badger badger badger badger badger badger badger badger badger badger...',
+                'Asking Gwonam to hurry the fuck up and finish loading the site already...',
+                'Still waiting for the Philips CD-i intro to start playing...',
+                'You could be playing Link: The Faces of Evil right now, but instead you are waiting for this loading screen...',
+                "You know what they say: All toasters toast toast...",
+                'Ganon said he would make you the greatest face in Koridai, but he is also waiting for this loading screen to finish...',
+            ];
+            let currentMessage = -1;
+
+            function showNextMessage() {
+                let nextMessage = Math.floor(Math.random() * messages.length);
+                if (nextMessage === currentMessage) nextMessage = (nextMessage + 1) % messages.length;
+                currentMessage = nextMessage;
+                message.textContent = messages[currentMessage];
+            }
+
+            showNextMessage();
+            loadingMessageTimer = window.setInterval(showNextMessage, 2200);
+        }
+
+        window.finishToyboxLoading = function () {
+            if (loadingMessageTimer !== null) {
+                window.clearInterval(loadingMessageTimer);
+                loadingMessageTimer = null;
+            }
+            const loadingScreen = document.getElementById('site-loading-screen');
+            if (loadingScreen) loadingScreen.hidden = true;
+        };
 
         addLink('icon', './favicons/favicon.ico', { type: 'image/x-icon' });
         addLink('icon', './favicons/favicon-16x16.png', { type: 'image/png', sizes: '16x16' });
@@ -274,6 +327,29 @@
             let siteStylesLoaded = false;
             let siteDomReady = false;
             let siteStarted = false;
+
+            function revealReturningVisitor() {
+                let splashAccepted;
+                let windows11WarningAccepted;
+                try {
+                    splashAccepted = window.sessionStorage.getItem('splashAccepted') === 'true';
+                    windows11WarningAccepted = window.sessionStorage.getItem('windows11WarningAccepted') === 'true';
+                } catch (error) {
+                    console.warn('Could not check saved warning acknowledgements:', error);
+                    return;
+                }
+
+                if (!splashAccepted) return;
+                if (windows11WarningAccepted || navigator.userAgentData?.platform !== 'Windows') {
+                    document.body.classList.remove('platform-detection-pending');
+                    return;
+                }
+
+                windows11Detection.then(isWindows11 => {
+                    if (!isWindows11) document.body.classList.remove('platform-detection-pending');
+                });
+            }
+
             function startSiteWhenReady() {
                 if (!siteStylesLoaded || !siteDomReady || siteStarted) return;
                 siteStarted = true;
@@ -283,7 +359,14 @@
                     console.error('Could not find the hub site content template.');
                     return;
                 }
-                document.body.replaceChildren(template.content.cloneNode(true));
+                const loadingScreen = document.getElementById('site-loading-screen');
+                const siteContent = template.content.cloneNode(true);
+                if (loadingScreen) {
+                    document.body.replaceChildren(loadingScreen, siteContent);
+                } else {
+                    document.body.replaceChildren(siteContent);
+                }
+                revealReturningVisitor();
                 loadSiteScripts();
             }
             loadStylesheet('./style.css', () => {
@@ -292,6 +375,7 @@
             });
 
             whenDomReady(() => {
+                startLoadingMessages();
                 siteDomReady = true;
                 startSiteWhenReady();
             });
