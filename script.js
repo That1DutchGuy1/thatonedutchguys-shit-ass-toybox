@@ -1826,7 +1826,12 @@ const MEME_ARTWORKS = [
         title: "2K Memes On Mountain Lake",
         url: "https://raw.githubusercontent.com/That1DutchGuy1/My-Fucking-Artwork/main/memes-on-mountain-lake.png",
         aspect: "landscape"
-    }
+    },
+    {
+        title: "2K CD-i Zelda Christmas Party",
+        url: "https://raw.githubusercontent.com/That1DutchGuy1/My-Fucking-Artwork/main/CD-i-Zelda-Christmas-Party.png",
+        aspect: "landscape"
+    },
 ];
 
 let memeArtIsOpen  = false;
