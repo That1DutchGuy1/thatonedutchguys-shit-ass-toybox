@@ -19,7 +19,8 @@ body.spoof-blocked {
 }
 
 #mobile-block,
-#spoof-block {
+#spoof-block,
+#bot-block {
   display: none;
   position: fixed;
   inset: 0;
@@ -29,7 +30,8 @@ body.spoof-blocked {
 }
 
 body.mobile-blocked #mobile-block,
-body.spoof-blocked #spoof-block {
+body.spoof-blocked #spoof-block,
+body.bot-blocked #bot-block {
   display: flex;
   align-items: center;
   justify-content: center;
