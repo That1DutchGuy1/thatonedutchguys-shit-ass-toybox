@@ -97,7 +97,7 @@ button { font: inherit; }
 
 .launcher-equipped {
     position: fixed;
-    z-index: 4;
+    z-index: 3;
     width: 112px;
     height: 112px;
     transform: translate(-50%, -50%);
@@ -107,7 +107,7 @@ button { font: inherit; }
 
 .magnet-equipped {
     position: fixed;
-    z-index: 5;
+    z-index: 3;
     width: 68px;
     height: 68px;
     object-fit: contain;

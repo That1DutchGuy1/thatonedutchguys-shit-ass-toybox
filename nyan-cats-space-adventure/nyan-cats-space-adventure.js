@@ -154,7 +154,8 @@
         'Target is in range. Keep that cat in our sights.',
         'Command, confirmed visual. Rainbow contact is inbound.',
         'Patrol lead to all units: rainbow trail sighted. Engage on my mark.',
-        'Command, visual confirmed. Interceptor squad is moving to intercept.'
+        'Command, visual confirmed. Interceptor squad is moving to intercept.',
+        'Pop-tart cat detected! Preparing to engage.',
     ];
     const MILITARY_DIALOGUE_FAST_SIGHTING_LINES = [
         'Fast interceptor inbound on the rainbow trail! Increase fire rate!',
@@ -163,7 +164,8 @@
         'Fast patrol has a firing solution. Keep moving!',
         'Nyan Cat spotted. Interceptor, engage at speed!',
         'Fast interceptor on vector. Locking onto the rainbow now!',
-        'Speed advantage confirmed. Fast team, pursue!'
+        'Speed advantage confirmed. Fast team, pursue!',
+        'Target is moving quickly. Fast interceptors, maintain visual!',
     ];
     const MILITARY_DIALOGUE_SLOW_SIGHTING_LINES = [
         'Heavy cruiser on station. Bringing weapons to bear.',
@@ -172,7 +174,8 @@
         'Heavy ship entering range. Prepare for a measured shot.',
         'Target confirmed. Cruiser is lining up its red beam.',
         'Cruiser weapons aligned. Stand by to fire.',
-        'Heavy cruiser reports a clear shot at the target.'
+        'Heavy cruiser reports a clear shot at the target.',
+        'Command, the cruiser is in position. Engaging the rainbow trail.',
     ];
     const SPACE_MILITARY_SHIP_TYPES = {
         regular: {
@@ -222,7 +225,8 @@
         'Command confirms fleet deployment. Weapons teams, prepare to engage.',
         'All interceptors, hold formation and pursue Nyan Cat!',
         'Command has approved the operation. Fleet, close the net around Nyan Cat.',
-        'Multiple contacts ahead. Maintain formation and cut off the rainbow trail.'
+        'Multiple contacts ahead. Maintain formation and cut off the rainbow trail.',
+        'Command, the fleet is in position. Interceptors, engage on my mark.',
     ];
     const MILITARY_DIALOGUE_SHOT_DOWN_LINES = [
         "Our {shipDesignation} is hit! Losing propulsion!",
@@ -235,7 +239,8 @@
         'Comms are breaking up - ship is coming apart!',
         'One pop-tart took down an entire {shipDesignation}?!',
         'Brace! Our {shipDesignation} is breaking apart!',
-        'The {shipDesignation} just took a pastry hit! We are losing systems!'
+        'The {shipDesignation} just took a pastry hit! We are losing systems!',
+        'Command, the {shipDesignation} is going down! I repeat, we are going down!',
     ];
     const MILITARY_DIALOGUE_PLAYER_DEATH_LINES = [
         'Confirmed kill on Nyan Cat. Patrol, stand down.',
@@ -248,7 +253,8 @@
         'Threat neutralized. All units, cease fire.',
         'Command, Nyan Cat is no longer moving. Confirmed.',
         'Target eliminated. Confirm the rainbow trail is extinguished.',
-        'Command, no movement from Nyan Cat. Marking the sector clear.'
+        'Command, no movement from Nyan Cat. Marking the sector clear.',
+        'Patrol, Nyan Cat is down. Return to base.',
     ];
     const MILITARY_DIALOGUE_ASTEROID_DEATH_LINES = [
         'Asteroid impact confirmed. Nyan Cat is down.',
@@ -258,7 +264,8 @@
         'Nyan Cat is down following an asteroid strike.',
         'Asteroid collision confirmed. Rainbow cat is no longer operational.',
         'Impact with space rock confirmed. Nyan Cat is lost.',
-        'The asteroid strike ended the chase. No sign of survival.'
+        'The asteroid strike ended the chase. No sign of survival.',
+        'Command, Nyan Cat is down after an asteroid impact. Confirmed.',
     ];
     const LASER_WIDTH = 54;
     const LASER_HEIGHT = 12;
