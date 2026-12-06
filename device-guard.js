@@ -185,6 +185,8 @@
                 'You could be playing Link: The Faces of Evil right now, but instead you are waiting for this loading screen...',
                 "You know what they say: All toasters toast toast...",
                 'Ganon said he would make you the greatest face in Koridai, but he is also waiting for this loading screen to finish...',
+                "The memes! THEY'RE OVER NINETHOUSAAAAAAAAAAAAAAAAAAAAAAND! But the loading screen is still not done...",
+                "Watch out for corporate websites that are trying to steal your data! This loading screen is safe, though. Unless Ganon shows up, then all bets are off...",
             ];
             let currentMessage = -1;
 
