@@ -24,8 +24,8 @@
 * Mini Toybox side panel and a Beeg Toybox seperate panel for exclusive Mini Toyz! 🪀
 * Interactive Mini Toyz memes that move around like fucking maniacs constantly and make noise when clicked! 💥
 * A spinning rainbow conic gradient music toggle button that you wouldn't dare turn off, right? 🥺
-* A Meme Art button for viewing my fucking beautiful meme artwork from my "My Fucking Artwork" repository! 🖼️
-* A YTP TV button where you can watch my YTP videos on-site with custom RAINBOW player controls! 📺️
+* A Meme Art panel for viewing my fucking beautiful meme artwork from my "My Fucking Artwork" repository! 🖼️
+* A YTP TV panel where you can watch my YTP videos on-site with custom RAINBOW player controls! 📺️
 
 ---
 
@@ -68,6 +68,7 @@
 * Malleo's Maze (Finished, unless I come up with some big brain additions)
 * Flappy Gwonam (Finished, unless I come up with some big brain additions)
 * King Harkinian Dinner Run (Finished, unless I come up with some big brain additions)
+* Nyan Cat's Space Adventure (Finished, unless I come up with some big brain additions)
 
 ---
 
@@ -93,6 +94,14 @@
 
 ---
 
+<p><strong><font size="5">🚨 MISC SHIT ASS TOYBOX FEATURES!</font></strong></p>
+
+<p><strong><font size="4">🖼️ THE MEME ART GALLERY!</font></strong></p>
+
+* View my fucking meme artwork hosted on my "My Fucking Art" GitHub repository directly on the Shit Ass Toybox! 🎨
+* Too bad if you have a shitty internet connection, cuz they're all BIG MOTHERFUCKING FILES! 🤣
+* Integrated download buttons on all artworks so that you can download my abominations FOR FREE! 🤯
+
 **MEME ART GALLERY:**
 
 * Bliss With Weegee (4K)
@@ -114,28 +123,12 @@
 * 2K Memes On Mountain Lake
 * 2K CD-i Zelda Christmas Party
 
----
-
-<p><strong><font size="5">🚨 MISC SHIT ASS TOYBOX FEATURES!</font></strong></p>
-
-<p><strong><font size="4">🖼️ THE MEME ART GALLERY!</font></strong></p>
-
-* View my fucking meme artwork hosted on my "My Fucking Art" GitHub repository directly on the Shit Ass Toybox! 🎨
-* Too bad if you have a shitty internet connection, cuz they're all BIG MOTHERFUCKING FILES! 🤣
-* Integrated download buttons on all artworks so that you can download my abominations FOR FREE! 🤯
-
 <p><strong><font size="4">📄 DOCUMENTATION RENDERER!</font></strong></p>
 
 * Bound to the ABOUT button! 📖
 * The thing fetches the files of my Markdown documents from my other projects on GitHub! 🤯
 * It also fetches the embedded images from that repo via a clever trick! 😎
 * All of course with custom styling to make it an absolute FEAST to READ! 🤪
-
-<p><strong><font size="4">📁 MY PROJECTS PAGE!</font></strong></p>
-
-* In the ABOUT documentation panel, you can click the MY PROJECTS button to see links to my other projects in card form! 🎴
-* Includes unique card art for each project card and a fucking rainbow button to each repo! 🌈
-* Also has a card to my itch.io first-person zombie game! 🧟
 
 **Currently linked documents:**
 
@@ -151,6 +144,12 @@
 * GTA 5 YTP T-shirts For Franklin README
 * Funny Error Messages for Linux Mint 22 README
 * Terminal Rickroll for Linux Mint 22 README
+
+<p><strong><font size="4">📁 MY PROJECTS PAGE!</font></strong></p>
+
+* In the ABOUT documentation panel, you can click the MY PROJECTS button to see links to my other projects in card form! 🎴
+* Includes unique card art for each project card and a fucking rainbow button to each repo! 🌈
+* Also has a card to my itch.io first-person zombie game! 🧟
 
 <p><strong><font size="4">📺️ YTP TV PANEL!</font></strong></p>
 
@@ -255,7 +254,7 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 > **A:** I'm not your kid's daycare supervisor or whatever, sir / ma'am. If you actually READ this README, then you know! 🙄
 
 > **Q: What do you do in your free time mostly nowadays?** <br>
-> **A:** Coding, duh, jerk off to Pornhub videos, blast Megadeth, Slayer and Anthrax, watch YTP, make memes, burn custom DVD-R discs with old YTP videos on them for preservation sake, and so much more bullshit! 😎
+> **A:** Coding, duh, jerk off to Pornhub videos, blast Metallica, Megadeth, Slayer and Anthrax, watch YTP, make memes, burn custom DVD-R discs with old YTP videos on them for preservation sake, and so much more bullshit! 😎
 
 > **Q: Which operating system do you work on?** <br>
 > **A:** A system I delightfully call "The Cinnamon XP Meme Machine"! It's a very dedicated mod collection to make Linux Mint 22 Cinnamon Edition look and sound like Windows XP! 😁
@@ -281,12 +280,22 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 
 * Did you know that the Shit Ass Toybox used to be called That One Dutch Guy's Mini-Game Hub in the earlier days? 😯
 * The initial commit date of the old Mini-Game Hub repository was on April 22nd 2026! 😯
-* The gamecards used to be completely white and displayed in horizontal rows on the old Mini-Game Hub! They now all have unique images and are displayed vertically on the right side of the screen, with two cards horizontally per row!
+* I don't remember this as clearly as most things, but I think I started developing the Mini-Game Hub somewhere in late March? 🤷🏻‍♂️ 
+* The initial commit was shipped with Whack A Meme and Bup The Super Awesome Clicker Game!
+* The gamecards used to be completely white and displayed in horizontal rows on the old Mini-Game Hub! They now all have unique images and are displayed vertically with 2 cards horizontally per row, on the right side of the screen, with two cards horizontally per row!
 * I made the early Beta of Bup The Super Awesome Clicker Game way before even the old Mini-Game Hub existed on a school computer! It was the first web-game I ever made! 😯
+* The 2D Legacy version of Whack A Meme was also made on the same school computer!
 * The old Mini-Game Hub used to have JavaScript synthesized background music instead of the current remixed Hotel Mario main theme WAV file!
-* The Mini-Game Hub was a lot more static than the Shit Ass Toybox is now! The oldie used to only have a shifting background and gamecard hover animations! 😯
-* Most of the games were developed insanely fucking fast by my ADHD fueled brain! I made Meme Claw Machine in only two days, yet it uses Three.js and Cannon.js! 😯
+* The Mini-Game Hub was a lot more static than the Shit Ass Toybox is now! The oldie used to only have a cyan shifting background instead of the endlessly scrolling rainbow gradient background it has now, and the gamecard hover animations! Nothing more! 😯
+* Whack A Meme, Bup The Super Awesome Clicker Game, Philips CD-i Soundboard, the old Beta of Rick Roller 2D (which is now a Deluxe Edition), Weegee Memory Match, Weegee's Mansion 3D, and the Beta of Weegee Town XP were part of the Mini-Game Hub era lineup!
+* Most of the games from the Mini-Game Hub either got upgrades or got finished when I ported over to the Shit Ass Toybox! It didn't happen all in order, of course! I just decided whenever I wanted to revisit them!
+* The Mini-Game Hub era ended somewhere after the release of King Harkinian's Personal Chef Simulator and before the release of the old public Alpha of CD-i Tinder! It got renamed to the Shit Ass Toybox and got moved to a whole new repository!
+* The first version of the Shit Ass Toybox had a shifting rainbow gradient background, the Mini Toybox, the new vertical card layout, and the new Hotel Mario remix background music! The rest all came whenever I had another stupid idea! 😯
+* The Mini-Game Hub didn't have any of the side features like the Mini Toybox, Beeg Toybox, Documentation Renderer, DVD-R ISO Hangar, Meme Art Gallery, YTP TV, and the My Projects panel! 😯
+* Most of the games were developed insanely fucking fast by my ADHD fueled brain! Some games took only 1 or 2 days! Some others took a few weeks! 😯
 * The circular profile pic logo from my channel spins when you hover over it with your cursor! 😯
+* Did you know that CD-i Tinder used to run a local AI model for responses in the chat in it's Alpha days? It sucked and didn't know shit on how to roleplay as the selected CD-i Zelda character, so it got dropped in the full release! 😯
+* Did you know that the mobile banning system originally came out of me giving up on making a mobile port of Weegee's Mansion 3D back in the late Mini-Game Hub days? It was supposed to be the only game to get mobile support, but it was ridiculously difficult and crappy on the tiny screen! That is what fueled my hatred for mobile-first bullshit in general! 😡
 
 ---
 
