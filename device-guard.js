@@ -122,17 +122,12 @@
     const isHub      = document.currentScript?.dataset.hub === 'true';
     const queryParams = new URLSearchParams(window.location.search);
     const spoofParam = isHub && queryParams.get('spoof') === '1';
-    const botParam = isHub && queryParams.get('bot') === '1';
-    const userAgent = navigator.userAgent || '';
-    const isAutomated = navigator.webdriver === true
-        || /bot|crawler|spider|scraper|headless|phantomjs|selenium|playwright|puppeteer|webdriver|python-requests|python-urllib|scrapy|curl|wget|httpclient|okhttp|libwww|go-http-client|node-fetch|undici/i.test(userAgent);
-    const isBot = isAutomated || botParam;
     const deviceType = _uaType || _spoofType || (spoofParam ? 'phone' : null);
     const isSpoofed  = (_uaType === null && _spoofType !== null) || spoofParam;
 
     if (isHub) {
-        if (deviceType !== null || isBot) document.documentElement.dataset.deviceBlocked = 'true';
-        window.deviceGuardResult = { deviceType, isSpoofed, isBot, windows11Detection };
+        if (deviceType !== null) document.documentElement.dataset.deviceBlocked = 'true';
+        window.deviceGuardResult = { deviceType, isSpoofed, windows11Detection };
 
         function whenDomReady(callback) {
             if (document.readyState === 'loading') {
@@ -216,13 +211,6 @@
             if (loadingScreen) loadingScreen.hidden = true;
         };
 
-        addLink('icon', './favicons/favicon.ico', { type: 'image/x-icon' });
-        addLink('icon', './favicons/favicon-16x16.png', { type: 'image/png', sizes: '16x16' });
-        addLink('icon', './favicons/favicon-32x32.png', { type: 'image/png', sizes: '32x32' });
-        addLink('apple-touch-icon', './favicons/apple-touch-icon.png', { sizes: '180x180' });
-        addLink('icon', './favicons/android-chrome-192x192.png', { type: 'image/png', sizes: '192x192' });
-        addLink('icon', './favicons/android-chrome-512x512.png', { type: 'image/png', sizes: '512x512' });
-
         function loadSiteScripts() {
             const scripts = ['marked.min.js', 'script.js'];
             let index = 0;
@@ -250,19 +238,14 @@
         function renderBanScreen() {
             const spoofed = isSpoofed;
             const screen = document.createElement('div');
-            screen.id = isBot ? 'bot-block' : spoofed ? 'spoof-block' : 'mobile-block';
+            screen.id = spoofed ? 'spoof-block' : 'mobile-block';
             screen.setAttribute('role', 'alert');
             screen.setAttribute('aria-live', 'assertive');
 
             const content = document.createElement('div');
             content.className = 'mobile-block-content';
 
-            if (isBot) {
-                content.append(createBanLine('Well, well, well!', 'line-1'));
-                content.append(createBanLine("Think you're cleverly programmed, huh?", 'line-2'));
-                content.append(createBanLine('You think you can bypass my shit?', 'line-2'));
-                content.append(createBanLine('Well, think again, fucker.', 'line-2'));
-            } else if (spoofed) {
+            if (spoofed) {
                 content.append(createBanLine('SPOOFING AS USUAL I SEE?!', 'line-1'));
                 content.append(createBanLine('ROBOTNIK HAS CAUGHT YOUR ASS!', 'line-2'));
 
@@ -289,20 +272,15 @@
                 content.append(createBanLine('GET YOUR ASS OUTTA HERE!', 'line-2'));
             }
 
-            let image = null;
-            if (!isBot) {
-                image = document.createElement('img');
-                image.className = 'mobile-block-img';
-                image.id = spoofed ? 'spoof-block-img' : 'mobile-block-img';
-                image.src = spoofed ? './hub-assets/PingasToy.png' : './hub-assets/splash-img.png';
-                image.alt = spoofed ? "Dr. Robotnik's Pingas face" : 'N64 Mario with a low-poly double barrel shotgun';
-                content.append(image);
-            }
+            const image = document.createElement('img');
+            image.className = 'mobile-block-img';
+            image.id = spoofed ? 'spoof-block-img' : 'mobile-block-img';
+            image.src = spoofed ? './hub-assets/PingasToy.png' : './hub-assets/splash-img.png';
+            image.alt = spoofed ? "Dr. Robotnik's Pingas face" : 'N64 Mario with a low-poly double barrel shotgun';
+            content.append(image);
             screen.append(content);
-            document.body.classList.add(isBot ? 'bot-blocked' : spoofed ? 'spoof-blocked' : 'mobile-blocked');
+            document.body.classList.add(spoofed ? 'spoof-blocked' : 'mobile-blocked');
             document.body.replaceChildren(screen);
-
-            if (isBot) return;
 
             const soundSrc = spoofed ? './hub-assets/pingas.mp3' : './hub-assets/splash-sound.mp3';
             const canvas = document.createElement('canvas');
@@ -334,7 +312,7 @@
             if (image.complete) primeHitTestCanvas();
         }
 
-        if (deviceType !== null || isBot) {
+        if (deviceType !== null) {
             document.documentElement.style.backgroundColor = '#000';
             loadStylesheet('./ban-screen.css', () => {});
             whenDomReady(renderBanScreen);
@@ -398,15 +376,6 @@
                 startSiteWhenReady();
             });
         }
-        return;
-    }
-
-    if (isBot) {
-        const guardScriptUrl = document.currentScript?.src;
-        const hubUrl = guardScriptUrl
-            ? new URL('index.html?bot=1', guardScriptUrl).href
-            : '../index.html?bot=1';
-        window.location.replace(hubUrl);
         return;
     }
 
