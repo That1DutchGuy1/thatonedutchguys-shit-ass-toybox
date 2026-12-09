@@ -122,8 +122,26 @@
     const isHub      = document.currentScript?.dataset.hub === 'true';
     const queryParams = new URLSearchParams(window.location.search);
     const spoofParam = isHub && queryParams.get('spoof') === '1';
+    const reducedMotionQuery = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    const prefersReducedMotion = reducedMotionQuery?.matches === true;
+    const reducedMotionParam = isHub && queryParams.get('reduced-motion') === '1';
+    const shouldShowReducedMotionScreen = isHub && (prefersReducedMotion || reducedMotionParam);
     const deviceType = _uaType || _spoofType || (spoofParam ? 'phone' : null);
     const isSpoofed  = (_uaType === null && _spoofType !== null) || spoofParam;
+
+    function handleReducedMotionChange(event) {
+        if (!event.matches || shouldShowReducedMotionScreen) return;
+        const destination = isHub ? './index.html?reduced-motion=1' : '../index.html?reduced-motion=1';
+        window.location.replace(destination);
+    }
+
+    if (typeof reducedMotionQuery?.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+    } else {
+        reducedMotionQuery?.addListener?.(handleReducedMotionChange);
+    }
 
     if (isHub) {
         if (deviceType !== null) document.documentElement.dataset.deviceBlocked = 'true';
@@ -312,7 +330,50 @@
             if (image.complete) primeHitTestCanvas();
         }
 
-        if (deviceType !== null) {
+        function renderReducedMotionScreen() {
+            const screen = document.createElement('div');
+            screen.id = 'reduced-motion-block';
+            screen.setAttribute('role', 'alert');
+            screen.setAttribute('aria-live', 'assertive');
+
+            const content = document.createElement('div');
+            content.className = 'reduced-motion-content';
+
+            const message = document.createElement('p');
+            message.className = 'reduced-motion-message';
+            const messageLines = [
+                'UH OH! LOOKS LIKE YOU GOT PREFERS REDUCED MOTION ON!',
+                'IF YOU HAVE EPILEPSY OR ANYTHING SIMILAIR,',
+                'DO NOT ENTER THIS WEBSITE!',
+                "IT'S NOT MEAN, IT'S JUST A PRECAUTIONARY MEASURE!",
+            ];
+            message.setAttribute('aria-label', messageLines.join(' '));
+            for (const text of messageLines) {
+                const line = document.createElement('span');
+                line.className = 'reduced-motion-message-line';
+                line.textContent = text;
+                message.append(line);
+            }
+
+            const image = document.createElement('img');
+            image.className = 'reduced-motion-img';
+            image.src = './hub-assets/zelda-shocked-face.png';
+            image.alt = 'Princess Zelda with a shocked expression';
+
+            content.append(message, image);
+            screen.append(content);
+            document.body.classList.add('reduced-motion-blocked');
+            document.body.replaceChildren(screen);
+
+            window.setTimeout(() => {
+                window.location.replace('https://github.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox.github.io');
+            }, 10_000);
+        }
+
+        if (shouldShowReducedMotionScreen) {
+            document.documentElement.style.backgroundColor = '#000';
+            loadStylesheet('./ban-screen.css', () => whenDomReady(renderReducedMotionScreen));
+        } else if (deviceType !== null) {
             document.documentElement.style.backgroundColor = '#000';
             loadStylesheet('./ban-screen.css', () => {});
             whenDomReady(renderBanScreen);
@@ -379,7 +440,7 @@
         return;
     }
 
-    if (deviceType !== null) {
+    if (prefersReducedMotion || deviceType !== null) {
         // Banned device on a game page — bounce straight back to the
         // hub's ban screen instead of letting the game load at all.
         // Every game HTML file lives one folder below the site root,
@@ -387,7 +448,9 @@
         // Append ?spoof=1 when "Request Desktop Site" spoofing is
         // detected so the hub knows to show the unique Pingas ban screen
         // instead of the regular mobile-block screen.
-        const dest = isSpoofed ? '../index.html?spoof=1' : '../index.html';
+        const dest = prefersReducedMotion
+            ? '../index.html?reduced-motion=1'
+            : isSpoofed ? '../index.html?spoof=1' : '../index.html';
         window.location.replace(dest);
     }
 })();
