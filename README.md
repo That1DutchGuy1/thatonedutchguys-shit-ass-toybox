@@ -193,6 +193,18 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 
 ---
 
+<p><strong><font size="5">🚨 KING HARKINIAN'S PERSONAL CHEF SIMULATOR UPDATE!</font></strong></p>
+
+<p><strong><font size="4">MAH BOI GOT A BIG UPDATE! 🤯</font></strong></p>
+
+* Added chocolate cake and ice cream to the list of meals! 🍫🍦
+* Replaced the stupid AI voice lines of the King's dinner demands with real choppy sentence mixed lines! 😎
+* Added the Ice Cream Machine as a cooking vessel in the kitchen screen! 🍦
+* Redesigned various elements of the game! 🎨
+* Added a new secret ending as well! 👀
+
+---
+
 <p><strong><font size="5">📁 THE MY PROJECTS PAGE UPDATE!</font></strong></p>
 
 <p><strong><font size="4">AYO! You can now easily access all of my other GitHub projects via the new My Projects page! 🤯</font></strong></p>
@@ -210,6 +222,7 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 * Added a funny fake privacy policy, just to inform y'all I don't even collect data lol! 😂
 * Added three new toys to the Beeg Toybox panel! 🧸
 * Added a small settings menu managed by Morshu! ⚙️
+* Added a ban screen for Reduced Motion users, but not a mean one! 👍🏻
 
 ---
 

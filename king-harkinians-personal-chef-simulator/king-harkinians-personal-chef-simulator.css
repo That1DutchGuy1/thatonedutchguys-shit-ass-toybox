@@ -117,35 +117,73 @@ html, body {
 }
 
 /* ============================================================
-   CHARACTER / ASSET PLACEHOLDERS
+   ASSET FRAMES
    ============================================================ */
-.char-placeholder {
-    min-width: 180px;
-    min-height: 180px;
-    background: rgba(255,255,255,0.08);
-    border: 2px dashed rgba(255,200,0,0.4);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    color: rgba(255,220,100,0.6);
-    text-align: center;
-    padding: 12px;
+.asset-frame {
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    height: fit-content;
+    max-width: 640px;
     margin: 8px auto;
+    padding: 8px;
+    border: 10px solid transparent;
+    border-radius: 4px;
+    background:
+        linear-gradient(145deg, #242321, #090909) padding-box,
+        linear-gradient(
+            135deg,
+            var(--frame-highlight, #f3dfa0),
+            var(--frame-mid, #a77e36) 22%,
+            var(--frame-shadow, #503817) 50%,
+            var(--frame-mid, #a77e36) 78%,
+            var(--frame-highlight, #f3dfa0)
+        ) border-box;
+    box-shadow:
+        0 10px 22px rgba(0,0,0,0.65),
+        inset 0 0 0 1px var(--frame-edge, #d6bd78),
+        inset 0 0 0 4px rgba(0,0,0,0.5);
 }
 
-.item-placeholder {
-    width: 80px; height: 80px;
-    background: rgba(255,255,255,0.08);
-    border: 2px dashed rgba(255,200,0,0.4);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: rgba(255,220,100,0.5);
-    margin: 0 auto 6px;
-    text-align: center;
+div.asset-frame {
+    max-width: 640px;
 }
-.item-placeholder.large { width: 200px; height: 200px; font-size: 14px; }
+
+div.asset-frame > img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 604px;
+    max-height: calc(60vh - 36px);
+    object-fit: contain;
+}
+
+.asset-frame.item-frame {
+    max-width: 80px;
+    max-height: 80px;
+    margin: 0 auto 6px;
+    padding: 4px;
+    border-width: 5px;
+}
+
+div.asset-frame.item-frame > img {
+    max-width: 62px;
+    max-height: 62px;
+}
+
+div.asset-frame.ending-frame {
+    max-width: 300px;
+    max-height: 38vh;
+    margin: 0 auto 6px;
+}
+
+div.asset-frame.ending-frame > img {
+    max-width: 264px;
+    max-height: calc(38vh - 36px);
+}
 
 /* ============================================================
    UTILITY
@@ -284,15 +322,18 @@ html, body {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    max-height: 95vh;
+    max-height: 98vh;
     overflow-y: auto;
 }
 
-/* Fixed to the GIFs' actual 371x209 canvas so the container can't collapse
-   to the .char-placeholder min-width fallback when morshu-idle-img is
-   hidden (display:none) — that collapse was making the absolutely-positioned
-   morshu-cant-afford-img get capped by max-width:100% at a much smaller size. */
-#morshu-anim { margin-bottom: 0; width: 371px; height: 209px; position: relative; }
+/* Keep the Morshu frame fixed to the GIFs' 371x209 aspect ratio. */
+#morshu-anim {
+    margin-bottom: 0;
+    width: 371px;
+    height: 209px;
+    padding: 0;
+    position: relative;
+}
 
 /* Stack morshu-idle.gif and morshu-cant-afford.gif on top of one another so
    swapping between them (via the .hidden utility class) doesn't shift layout. */
@@ -300,6 +341,9 @@ html, body {
 #morshu-cant-afford-img {
     width: 100%;
     height: 100%;
+    max-width: 620px;
+    max-height: 60vh;
+    object-fit: contain;
 }
 #morshu-cant-afford-img {
     position: absolute;
@@ -319,20 +363,20 @@ html, body {
 }
 
 .ingredient-shelf {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
     justify-content: center;
     width: 100%;
 }
 
 /* Individual ingredient cards */
 .ingredient-card {
-    width: 120px;
+    min-width: 0;
     background: rgba(255,255,200,0.1);
     border: 2px solid #b8860b;
     border-radius: 6px;
-    padding: 10px;
+    padding: 8px 4px;
     text-align: center;
     cursor: pointer;
     transition: background 0.15s, transform 0.1s;
@@ -511,6 +555,9 @@ html, body {
     height: 100%;
     width: 100%;
     background: linear-gradient(90deg, #ff4400, #ffaa00);
+}
+.timer-bar.ice-cream-timer {
+    background: linear-gradient(90deg, #62dfff, #e1fbff, #8bafff);
 }
 
 .cooking-actions {
@@ -707,6 +754,10 @@ html, body {
    DEFEAT
    ============================================================ */
 .defeat-ui {
+    --frame-highlight: #ffb6a8;
+    --frame-mid: #bd4038;
+    --frame-shadow: #541915;
+    --frame-edge: #ff796c;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -736,13 +787,23 @@ html, body {
 /* ============================================================
    VICTORY
    ============================================================ */
+.victory-ending-bg {
+    background-image:
+        linear-gradient(rgba(25, 115, 48, 0.48), rgba(4, 48, 22, 0.76)),
+        url("./assets/backdrops/CD-i-castle-bg.png");
+}
+
 .victory-ui {
+    --frame-highlight: #d3ffd6;
+    --frame-mid: #31965d;
+    --frame-shadow: #153f2a;
+    --frame-edge: #8effa8;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
-    background: rgba(0,0,0,0.7);
-    border: 3px solid #b8860b;
+    background: rgba(3, 25, 11, 0.82);
+    border: 3px solid #3c9b50;
     border-radius: 8px;
     padding: 30px 50px;
     text-align: center;
@@ -750,15 +811,54 @@ html, body {
 
 .victory-title {
     font-size: 40px;
-    color: #ffe066;
-    text-shadow: 3px 3px 0 #000, 0 0 20px #ff8800;
+    color: #9df0a3;
+    text-shadow: 3px 3px 0 #000, 0 0 20px #39a74d;
     letter-spacing: 3px;
 }
 
 .victory-body {
     font-size: 16px;
-    color: #ffdd88;
+    color: #c9ffd0;
     max-width: 380px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   MEH ENDING
+   ============================================================ */
+.meh-ending-bg {
+    background-image:
+        linear-gradient(rgba(154, 75, 12, 0.5), rgba(75, 34, 4, 0.78)),
+        url("./assets/backdrops/CD-i-castle-bg.png");
+}
+
+.meh-ending-ui {
+    --frame-highlight: #ffe0ad;
+    --frame-mid: #cc792a;
+    --frame-shadow: #63350e;
+    --frame-edge: #ffb85b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    background: rgba(38, 19, 3, 0.86);
+    border: 3px solid #cc792a;
+    border-radius: 8px;
+    padding: 30px 50px;
+    text-align: center;
+}
+
+.meh-ending-title {
+    font-size: 40px;
+    color: #ffc078;
+    text-shadow: 3px 3px 0 #000, 0 0 20px #d97722;
+    letter-spacing: 3px;
+}
+
+.meh-ending-body {
+    max-width: 400px;
+    color: #ffe0ad;
+    font-size: 16px;
     line-height: 1.6;
 }
 
@@ -766,6 +866,10 @@ html, body {
    DEATH PUNISHMENT  (you killed the King — permanent flames)
    ============================================================ */
 .death-punishment-ui {
+    --frame-highlight: #ffd08a;
+    --frame-mid: #d45518;
+    --frame-shadow: #4a1608;
+    --frame-edge: #ff9145;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -790,6 +894,128 @@ html, body {
     color: #ffcc99;
     max-width: 380px;
     line-height: 1.6;
+}
+
+/* ============================================================
+   ICE CREAM MACHINE DISASTER
+   ============================================================ */
+.ice-machine-explosion {
+    position: absolute !important;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(45vw, 320px);
+    image-rendering: pixelated;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ice-machine-king-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(90%, 520px);
+    z-index: 1;
+}
+
+.ice-machine-king-box {
+    max-width: 360px;
+}
+
+div.asset-frame.ice-machine-king-box > img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(60vh - 36px);
+    object-fit: contain;
+}
+
+.ice-machine-player-falling {
+    position: absolute !important;
+    left: 50%;
+    top: 48%;
+    width: 450px;
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ice-machine-player-falling.launched {
+    animation: ice-machine-player-launch 5s linear forwards;
+}
+
+@keyframes ice-machine-player-launch {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(0deg) scale(1);
+    }
+    35% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -80vh) rotate(1440deg) scale(0.03);
+    }
+}
+
+.ice-cold-ending-bg {
+    background-image:
+        linear-gradient(rgba(35, 122, 190, 0.42), rgba(7, 42, 105, 0.72)),
+        url("./assets/backdrops/balcony.png");
+}
+
+.ice-cold-ending-ui {
+    --frame-highlight: #d2fbff;
+    --frame-mid: #2587b7;
+    --frame-shadow: #14365e;
+    --frame-edge: #81ecff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: min(90%, 580px);
+    max-height: 94vh;
+    overflow-y: auto;
+    padding: 28px 36px;
+    background: rgba(6, 30, 75, 0.78);
+    border: 3px solid #78e5ff;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(90, 225, 255, 0.55);
+    text-align: center;
+}
+
+.ice-cold-title {
+    font-size: clamp(48px, 8vw, 84px);
+    color: #baf7ff;
+    letter-spacing: 8px;
+    text-shadow: 4px 4px 0 #12345c, 0 0 24px #4bdcff;
+}
+
+.ice-cold-player-box {
+    max-width: 300px;
+}
+
+div.asset-frame.ice-cold-player-box > img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 264px;
+    max-height: calc(34vh - 36px);
+    object-fit: contain;
+}
+
+.scrub-fail-ui {
+    --frame-highlight: #d6b3b0;
+    --frame-mid: #842d32;
+    --frame-shadow: #321318;
+    --frame-edge: #c4575e;
+}
+
+.ice-cold-ending-line {
+    max-width: 460px;
+    color: #e0fbff;
+    font-family: 'Charlemagne Std Bold', serif;
+    font-size: 17px;
+    line-height: 1.5;
 }
 
 /* ============================================================

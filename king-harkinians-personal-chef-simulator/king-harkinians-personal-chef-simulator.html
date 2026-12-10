@@ -106,17 +106,17 @@
 
     <div id="intro-stage">
         <!-- King walks in from left -->
-        <div class="char-placeholder" id="king-walkin-anim">
+        <div class="asset-frame" id="king-walkin-anim">
             <img src="./assets/GIFs/king-walk-in.gif" alt="King Harkinian Walk-In Animation">
         </div>
 
         <!-- King ponders, visible after walk-in ends -->
-        <div class="char-placeholder hidden" id="king-thinking-anim">
+        <div class="asset-frame hidden" id="king-thinking-anim">
             <img src="./assets/GIFs/thinking.gif" alt="King Harkinian Thinking Animation">
         </div>
 
         <!-- King decides -->
-        <div class="char-placeholder hidden" id="king-announce-anim">
+        <div class="asset-frame hidden" id="king-announce-anim">
             <img src="./assets/GIFs/decision.gif" alt="King Harkinian Decision Animation">
         </div>
 
@@ -136,16 +136,16 @@
         <h2 class="screen-title">Morshu's Shop</h2>
 
         <!-- ASSET: morshu-idle.gif standing behind counter -->
-        <div class="char-placeholder" id="morshu-anim">
+        <div class="asset-frame" id="morshu-anim">
             <img src="./assets/GIFs/morshu-idle.gif" alt="Morshu Idle Animation" id="morshu-idle-img">
             <!-- ASSET: morshu-cant-afford.gif — overlaid on top of idle when player can't afford an item -->
             <img src="./assets/GIFs/morshu-cant-afford.gif" alt="Morshu Can't Afford Animation" id="morshu-cant-afford-img" class="hidden">
         </div>
 
-        <div id="morshu-speech" class="speech-bubble">Fish? Cheese? Pasta! You want it? It's yours my friend, as long as you have enough rupees!</div>
+        <div id="morshu-speech" class="speech-bubble">Fish? Cheese? Pasta! You want it? It's yours my friend, as long as you have enough rubies!</div>
 
         <div class="shop-hud">
-            <span>💎 Rupees: <strong id="rupee-count">200</strong></span>
+            <span>💎 Rubies: <strong id="ruby-count">200</strong></span>
             <span id="cart-label">🛍 Bag: <strong id="cart-count">0</strong> items</span>
         </div>
 
@@ -186,6 +186,7 @@
                     <button class="appliance-btn" data-appliance="pan">🍳 Pan<br><small>(stovetop)</small></button>
                     <button class="appliance-btn" data-appliance="both">🥘🍳 Pot & Pan<br><small>(stovetop)</small></button>
                     <button class="appliance-btn" data-appliance="oven">🔥 Oven<br><small>(set temp)</small></button>
+                    <button class="appliance-btn" data-appliance="ice-cream-machine">🍦 Ice Cream Machine<br><small>(churning)</small></button>
                 </div>
 
                 <!-- Oven temp picker — shown only when oven is selected -->
@@ -264,16 +265,28 @@
 
         <div class="plating-options">
             <button class="plate-btn" data-vessel="plate">
-                <img src="./assets/sprites/plate.png" alt="Dinner Plate" class="item-placeholder">
+                <div class="asset-frame item-frame">
+                    <img src="./assets/sprites/plate.png" alt="Dinner Plate">
+                </div>
                 Dinner Plate
             </button>
             <button class="plate-btn" data-vessel="platter">
-                <img src="./assets/sprites/platter.png" alt="Royal Platter" class="item-placeholder">
+                <div class="asset-frame item-frame">
+                    <img src="./assets/sprites/platter.png" alt="Royal Platter">
+                </div>
                 Royal Platter
             </button>
             <button class="plate-btn" data-vessel="bowl">
-                <img src="./assets/sprites/bowl.png" alt="Bowl" class="item-placeholder">
+                <div class="asset-frame item-frame">
+                    <img src="./assets/sprites/bowl.png" alt="Bowl">
+                </div>
                 Bowl
+            </button>
+            <button class="plate-btn" data-vessel="cone">
+                <div class="asset-frame item-frame">
+                    <img src="./assets/sprites/cone.png" alt="Ice Cream Cone">
+                </div>
+                Ice Cream Cone
             </button>
         </div>
 
@@ -305,12 +318,12 @@
     <div id="judgement-stage">
 
         <!-- ASSET: king-eating.gif -->
-        <div class="char-placeholder" id="king-eating-anim">
+        <div class="asset-frame" id="king-eating-anim">
             <img src="./assets/GIFs/king-eating.gif" alt="King Harkinian Eating Animation">
         </div>
 
         <!-- ASSET: king-thinking.gif (reused) -->
-        <div class="char-placeholder hidden" id="king-judging-anim">
+        <div class="asset-frame hidden" id="king-judging-anim">
             <img src="./assets/GIFs/thinking.gif" alt="King Harkinian Judging Animation">
         </div>
 
@@ -326,19 +339,23 @@
 
         <!-- Outcome: GREAT (8-10) -->
         <div id="outcome-great" class="outcome-panel hidden">
-            <img src="./assets/sprites/king-happy.png" alt="King Harkinian Happy" class="char-placeholder">
+            <div class="asset-frame">
+                <img src="./assets/sprites/king-happy.png" alt="King Harkinian Happy">
+            </div>
             <div class="speech-bubble" id="great-speech"></div>
         </div>
 
         <!-- Outcome: MEH (6-7) -->
         <div id="outcome-meh" class="outcome-panel hidden">
-            <img src="./assets/sprites/king-meh.png" alt="King Harkinian Shrug" class="char-placeholder">
+            <div class="asset-frame">
+                <img src="./assets/sprites/king-meh.png" alt="King Harkinian Shrug">
+            </div>
             <div class="speech-bubble" id="meh-speech"></div>
         </div>
 
         <!-- Outcome: BAD (0-5) -->
         <div id="outcome-bad" class="outcome-panel hidden">
-            <div class="char-placeholder">
+            <div class="asset-frame">
                <img src="./assets/GIFs/scrub-all-the-floors-in-hyrule.gif" alt="Scrub all the floors in Hyrule">
             </div>
             <div class="speech-bubble" id="bad-speech"></div>
@@ -346,7 +363,9 @@
 
         <!-- Outcome: DEATH (lethal ingredient was cooked into the meal) -->
         <div id="outcome-death" class="outcome-panel hidden">
-            <img src="./assets/sprites/king-dead.png" alt="King Harkinian Dead" class="char-placeholder">
+            <div class="asset-frame">
+                <img src="./assets/sprites/king-dead.png" alt="King Harkinian Dead">
+            </div>
             <div class="speech-bubble" id="death-speech"></div>
         </div>
     </div>
@@ -400,7 +419,7 @@
     <div class="bg-layer" style="background-color: rgba(60, 0, 0, 0.55);"></div>
 
     <div class="scrub-fail-ui">
-        <div class="char-placeholder" id="cravendish-anim">
+        <div class="asset-frame" id="cravendish-anim">
             <img src="./assets/GIFs/mayor-cravendish.gif" alt="Mayor Cravendish">
         </div>
         <h2 class="scrub-fail-title">This is Illegal!</h2>
@@ -421,7 +440,9 @@
     <div class="bg-layer" style="background-color: rgba(120, 0, 0, 0.65);"></div>
 
     <div class="defeat-ui">
-        <img src="./assets/sprites/king-angry-jumpscare.png" alt="King Harkinian Angry" class="item-placeholder large">
+        <div class="asset-frame ending-frame">
+            <img src="./assets/sprites/king-angry-jumpscare.png" alt="King Harkinian Angry">
+        </div>
         <h2 class="defeat-title">Disgraceful!</h2>
         <p id="defeat-text" class="defeat-body"></p>
         <div class="menu-buttons">
@@ -436,10 +457,12 @@
      SCREEN: VICTORY
      ============================================================ -->
 <div id="screen-victory" class="screen">
-    <div class="bg-layer" style="background-image: url('./assets/backdrops/CD-i-castle-bg.png');"></div>
+    <div class="bg-layer victory-ending-bg"></div>
 
     <div class="victory-ui">
-        <img src="./assets/sprites/king-very-happy.png" alt="King Harkinian Very Happy" class="item-placeholder large">
+        <div class="asset-frame ending-frame">
+            <img src="./assets/sprites/king-very-happy.png" alt="King Harkinian Very Happy">
+        </div>
         <h2 class="victory-title">Magnificent!</h2>
         <p id="victory-text" class="victory-body"></p>
         <div class="menu-buttons">
@@ -451,6 +474,25 @@
     <audio id="audio-victory" src="./assets/sounds/victory-fanfare.mp3"></audio>
 </div>
 
+<!-- ============================================================
+     SCREEN: MEH ENDING
+     ============================================================ -->
+<div id="screen-meh-ending" class="screen">
+    <div class="bg-layer meh-ending-bg"></div>
+
+    <div class="meh-ending-ui">
+        <div class="asset-frame meh-ending-frame">
+            <img src="./assets/sprites/king-meh.png" alt="King Harkinian unimpressed">
+        </div>
+        <h2 class="meh-ending-title">Could Be Better...</h2>
+        <p id="meh-ending-text" class="meh-ending-body"></p>
+        <div class="menu-buttons">
+            <button class="btn-cdi" id="btn-meh-ending-again">▶ RETURN</button>
+            <button class="btn-cdi" id="btn-meh-ending-hub">⚑ HUB</button>
+        </div>
+    </div>
+</div>
+
 
 <!-- ============================================================
      SCREEN: DEATH PUNISHMENT  (you killed the King with a lethal ingredient. your punishment is to be burned to death at the stake instead of scrubbing the floors)
@@ -459,12 +501,51 @@
     <div class="bg-layer" style="background-image: url('./assets/backdrops/death-punishment-bg.png');"></div>
 
     <div class="death-punishment-ui">
-        <img src="./assets/GIFs/player-burning.gif" alt="Player Burning" class="char-placeholder">
+        <div class="asset-frame ending-frame">
+            <img src="./assets/GIFs/player-burning.gif" alt="Player Burning">
+        </div>
         <h2 class="death-punishment-title">The Kingmaker's Bane!</h2>
         <p id="death-punishment-text" class="death-punishment-body"></p>
         <div class="menu-buttons">
             <button class="btn-cdi" id="btn-death-punishment-again">▶ RETURN</button>
             <button class="btn-cdi" id="btn-death-punishment-hub">⚑ HUB</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: ICE CREAM MACHINE DISASTER
+     ============================================================ -->
+<div id="screen-ice-machine-failure" class="screen">
+    <div id="ice-machine-failure-bg" class="bg-layer" style="background-image: url('./assets/backdrops/kitchen-bg.png');"></div>
+
+    <img id="ice-machine-explosion" class="ice-machine-explosion" src="./assets/GIFs/explosion.gif" alt="The ice cream machine explodes">
+
+    <div id="ice-machine-king-scene" class="ice-machine-king-scene hidden">
+        <div class="asset-frame ice-machine-king-box">
+            <img id="ice-machine-king-image" src="./assets/sprites/king-furious.png" alt="King Harkinian furious">
+        </div>
+        <div id="ice-machine-speech" class="speech-bubble"></div>
+    </div>
+
+    <img id="ice-machine-player-falling" class="ice-machine-player-falling hidden" src="./assets/sprites/player-falling.png" alt="The chef flies off the balcony">
+</div>
+
+<!-- ============================================================
+     SCREEN: ICE COLD ENDING
+     ============================================================ -->
+<div id="screen-ice-cold-ending" class="screen">
+    <div class="bg-layer ice-cold-ending-bg"></div>
+
+    <div class="ice-cold-ending-ui">
+        <h1 class="ice-cold-title">ICE COLD</h1>
+        <div class="asset-frame ice-cold-player-box">
+            <img src="./assets/sprites/player-falling.png" alt="The chef after the royal balcony launch">
+        </div>
+        <p id="ice-cold-ending-line" class="ice-cold-ending-line"></p>
+        <div class="menu-buttons">
+            <button class="btn-cdi" id="btn-ice-cold-return">▶ RETURN</button>
+            <button class="btn-cdi" id="btn-ice-cold-hub">⚑ HUB</button>
         </div>
     </div>
 </div>

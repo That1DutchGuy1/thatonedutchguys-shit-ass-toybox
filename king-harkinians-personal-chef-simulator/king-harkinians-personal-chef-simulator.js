@@ -140,13 +140,13 @@ function initSettingsScreen() {
    GAME STATE
 ───────────────────────────────────────────── */
 const state = {
-    chosenMeal:        null,   // 'spaghetti' | 'pizza' | 'chicken' | 'seafood' | 'burger' | 'steakfrites' | 'pancakes' | 'lobsterbisque'
-    rupees:            200,
+    chosenMeal:        null,   // 'spaghetti' | 'pizza' | 'chicken' | 'seafood' | 'burger' | 'steakfrites' | 'pancakes' | 'lobsterbisque' | 'chocolatecake' | 'icecream'
+    rubies:            200,
     cart:              [],     // array of ingredient ids purchased
-    cookingMethod:     null,   // 'pot' | 'pan' | 'both' | 'oven'
+    cookingMethod:     null,   // 'pot' | 'pan' | 'both' | 'oven' | 'ice-cream-machine'
     ovenTemp:          null,   // e.g. 350
     addedIngredients:  [],     // ingredient ids added to the vessel
-    platingChoice:     null,   // 'plate' | 'platter' | 'bowl'
+    platingChoice:     null,   // 'plate' | 'platter' | 'bowl' | 'cone'
     finalScore:        0,
     scrubProgress:     0,
     scrubTimer:        null,
@@ -168,7 +168,7 @@ const MORSHU_CANT_AFFORD_DURATION_MS   = 7100; // 7s 100ms
 /* Dialogue lines tied to the two Morshu GIFs. Each stays on screen for the
    full duration of its matching audio clip — see playMorshuGreeting() and
    playMorshuCantAfford() below. */
-const MORSHU_DEFAULT_SPEECH     = "Fish? Cheese? Pasta! You want it? It's yours my friend, as long as you have enough rupees!";
+const MORSHU_DEFAULT_SPEECH     = "Fish? Cheese? Pasta! You want it? It's yours my friend, as long as you have enough rubies!";
 const MORSHU_CANT_AFFORD_SPEECH = "Sorry, I can't give credit! Come back when you're a little... MMMMMM... richer!";
 
 function setMorshuSpeech(text) {
@@ -196,7 +196,11 @@ const DEADLY_INGREDIENT_IDS = [
   "cyanide",
   "diesel",
   "uranium",
-  "lampoil"
+  "lampoil",
+  "michaelrosen",
+  "heroin",
+  "nitrogen",
+  "turd",
 ];
 
 
@@ -210,7 +214,7 @@ function containsDeadlyIngredient() {
 ───────────────────────────────────────────── */
 const MEALS = {
     spaghetti: {
-        label: "Spaghetti",
+        label: "spaghetti",
         announceAudio: "./assets/sounds/king-wants-spaghetti.mp3",
         idealMethod:   "pot",
         idealPlating:  "plate",
@@ -219,17 +223,22 @@ const MEALS = {
             { id: "pasta",      name: "Pasta",         price: 15, icon: "🍝", essential: true,  bad: false },
             { id: "tomato",     name: "Tomato Sauce",  price: 20, icon: "🍅", essential: true,  bad: false },
             { id: "beef",       name: "Ground Beef",   price: 35, icon: "🥩", essential: true,  bad: false },
-            { id: "garlic",     name: "Garlic",        price: 10, icon: "🧄", essential: false, bad: false },
+            { id: "garlic",     name: "Garlic",        price: 10, icon: "🧄", essential: true,  bad: false },
             { id: "parmesan",   name: "Parmesan",      price: 25, icon: "🧀", essential: true,  bad: false },
-            { id: "basil",      name: "Fresh Basil",   price: 15, icon: "🌿", essential: false, bad: false },
+            { id: "basil",      name: "Fresh Basil",   price: 15, icon: "🌿", essential: true,  bad: false },
+            { id: "oliveoil",   name: "Olive Oil",     price: 12, icon: "🫒", essential: true,  bad: false },
+            { id: "onion",      name: "Onion",         price: 8,  icon: "🧅", essential: true,  bad: false },
+            { id: "oregano",    name: "Oregano",       price: 5,  icon: "🌿", essential: true,  bad: false },
+            { id: "pecorino",   name: "Pecorino",      price: 4,  icon: "🧀", essential: true,  bad: false },
             { id: 'worms',      name: "Worms",         price: 7,  icon: "🪱", essential: false, bad: true  },
             { id: "pickles",    name: "Pickles",       price: 10, icon: "🥒", essential: false, bad: true  },
+            { id: "marshmallow", name: "Marshmallow",  price: 8,  icon: "🍡", essential: false, bad: true  },
             { id: "toxin",      name: "Shiga Toxin",   price: 57, icon: "☣️", essential: false, bad: true  },
             { id: "motoroil",   name: "Motor Oil",     price: 27, icon: "🛢️", essential: false, bad: true  },
         ],
     },
     pizza: {
-        label: "Pizza",
+        label: "pizza",
         announceAudio: "./assets/sounds/king-wants-pizza.mp3",
         idealMethod:   "oven",
         idealPlating:  "platter",
@@ -239,16 +248,21 @@ const MEALS = {
             { id: "sauce",      name: "Pizza Sauce",   price: 15, icon: "🍅", essential: true,  bad: false },
             { id: "mozzarella", name: "Mozzarella",    price: 30, icon: "🧀", essential: true,  bad: false },
             { id: "pepperoni",  name: "Pepperoni",     price: 30, icon: "🍖", essential: true,  bad: false },
-            { id: "mushrooms",  name: "Mushrooms",     price: 20, icon: "🍄", essential: false, bad: false },
-            { id: "olives",     name: "Olives",        price: 18, icon: "🫒", essential: false, bad: false },
+            { id: "mushrooms",  name: "Mushrooms",     price: 20, icon: "🍄", essential: true,  bad: false },
+            { id: "olives",     name: "Olives",        price: 18, icon: "🫒", essential: true,  bad: false },
+            { id: "sausage",    name: "Italian Sausage", price: 18, icon: "🌭", essential: true, bad: false },
+            { id: "bellpepper", name: "Bell Pepper",   price: 8,  icon: "🫑", essential: true,  bad: false },
+            { id: "redonion",   name: "Red Onion",     price: 7,  icon: "🧅", essential: true,  bad: false },
+            { id: "basil",      name: "Fresh Basil",   price: 5,  icon: "🌿", essential: true,  bad: false },
             { id: "anchovies",  name: "Anchovies",     price: 13,  icon: "🐠", essential: false, bad: true  },
             { id: "bubblegum",  name: "Bubblegum",     price: 9,  icon: "🫧", essential: false, bad: true  },
+            { id: "chocolatesauce", name: "Chocolate Sauce", price: 8, icon: "🍫", essential: false, bad: true },
             { id: "poison",     name: "Deadly Poison", price: 40, icon: "☠️", essential: false, bad: true  },
             { id: "lipstick",   name: "Zelda's Lipstick", price: 12, icon: "💄", essential: false, bad: true  },
         ],
     },
     chicken: {
-        label: "Chicken Dinner",
+        label: "chicken",
         announceAudio: "./assets/sounds/king-wants-chicken.mp3",
         idealMethod:   "oven",
         idealPlating:  "platter",
@@ -256,19 +270,24 @@ const MEALS = {
         ingredients: [
             { id: "chicken",    name: "Whole Chicken", price: 50, icon: "🍗", essential: true,  bad: false },
             { id: "herbs",      name: "Herb Mix",      price: 15, icon: "🌿", essential: true,  bad: false },
-            { id: "butter",     name: "Butter",        price: 20, icon: "🧈", essential: false, bad: false },
-            { id: "lemon",      name: "Lemon",         price: 10, icon: "🍋", essential: false, bad: false },
+            { id: "butter",     name: "Butter",        price: 20, icon: "🧈", essential: true,  bad: false },
+            { id: "lemon",      name: "Lemon",         price: 10, icon: "🍋", essential: true,  bad: false },
             { id: "potato",     name: "Potatoes",      price: 25, icon: "🥔", essential: true, bad: false },
-            { id: "carrot",     name: "Carrots",       price: 10, icon: "🥕", essential: false, bad: false },
+            { id: "carrot",     name: "Carrots",       price: 10, icon: "🥕", essential: true,  bad: false },
+            { id: "garlic",     name: "Garlic",        price: 6,  icon: "🧄", essential: true,  bad: false },
+            { id: "rosemary",   name: "Rosemary",      price: 5,  icon: "🌿", essential: true,  bad: false },
+            { id: "thyme",      name: "Thyme",         price: 4,  icon: "🌿", essential: true,  bad: false },
+            { id: "onion",      name: "Onion",         price: 5,  icon: "🧅", essential: true,  bad: false },
             { id: "hotpepper",  name: "Ghost Pepper",  price: 12, icon: "🌶️", essential: false, bad: true  },
             { id: "rawonion",   name: "Raw Onions",    price: 7,  icon: "🧅", essential: false, bad: true  },
+            { id: "ketchup",    name: "Ketchup",       price: 6,  icon: "🍅", essential: false, bad: true  },
             { id: "venom",      name: "Snake Venom",   price: 32, icon: "🐍", essential: false, bad: true  },
             { id: "bomb",       name: "Bomb",          price: 71, icon: "💣️", essential: false, bad: true },
         ],
     },
 
     burger: {
-        label: "Burger Dinner",
+        label: "burger",
         announceAudio: "./assets/sounds/king-wants-burger.mp3",
         idealMethod:   "pan",
         idealPlating:  "platter",
@@ -277,18 +296,23 @@ const MEALS = {
             { id: "bun",        name: "Burger Bun",    price: 15, icon: "🍔", essential: true,  bad: false },
             { id: "patty",      name: "Burger Patty",  price: 35, icon: "🥩", essential: true,  bad: false },
             { id: "cheese",     name: "Cheddar Cheese", price: 20, icon: "🧀", essential: true,  bad: false },
-            { id: "lettuce",    name: "Lettuce",       price: 10, icon: "🥬", essential: false, bad: false },
-            { id: "tomato",     name: "Tomato",        price: 10, icon: "🍅", essential: false, bad: false },
-            { id: "onion",      name: "Onion",         price: 8,  icon: "🧅", essential: false, bad: false },
+            { id: "lettuce",    name: "Lettuce",       price: 10, icon: "🥬", essential: true,  bad: false },
+            { id: "tomato",     name: "Tomato",        price: 10, icon: "🍅", essential: true,  bad: false },
+            { id: "onion",      name: "Onion",         price: 8,  icon: "🧅", essential: true,  bad: false },
+            { id: "pickles",    name: "Pickles",       price: 5,  icon: "🥒", essential: true,  bad: false },
+            { id: "bacon",      name: "Bacon",         price: 18, icon: "🥓", essential: true,  bad: false },
+            { id: "mustard",    name: "Mustard",       price: 4,  icon: "🟡", essential: true,  bad: false },
+            { id: "ketchup",    name: "Ketchup",       price: 4,  icon: "🍅", essential: true,  bad: false },
             { id: "beans",      name: "Black Beans",   price: 6,  icon: "🫘", essential: false, bad: true },
             { id: "lollipop",   name: "Lollipop",      price: 5,  icon: "🍭", essential: false, bad: true },
+            { id: "jam",        name: "Strawberry Jam", price: 5, icon: "🍓", essential: false, bad: true },
             { id: "scorpion",   name: "Scorpion Venom", price: 15, icon: "🦂", essential: false, bad: true },
             { id: "unicorn",    name: "Unicorn Piss",   price: 100, icon: "🦄", essential: false, bad: true },
         ],
     },
 
 seafood: {
-        label: "Seafood Dinner",
+        label: "seafood",
         announceAudio: "./assets/sounds/king-wants-seafood.mp3",
         idealMethod:   "pan",
         idealPlating:  "platter",
@@ -297,18 +321,23 @@ seafood: {
             { id: "shrimp",     name: "Shrimp",        price: 45, icon: "🦐", essential: true,  bad: false },
             { id: "fish",       name: "Fish Fillet",   price: 40, icon: "🐟", essential: true,  bad: false },
             { id: "clams",      name: "Clams",         price: 30, icon: "🦪", essential: true,  bad: false },
-            { id: "butter",     name: "Butter",        price: 20, icon: "🧈", essential: false, bad: false },
-            { id: "lemon",      name: "Lemon",         price: 10, icon: "🍋", essential: false, bad: false },
+            { id: "butter",     name: "Butter",        price: 20, icon: "🧈", essential: true,  bad: false },
+            { id: "lemon",      name: "Lemon",         price: 10, icon: "🍋", essential: true,  bad: false },
             { id: "whitewine",  name: "White Wine",    price: 25, icon: "🥂", essential: true, bad: false },
+            { id: "mussels",    name: "Mussels",       price: 12, icon: "🦪", essential: true,  bad: false },
+            { id: "scallops",   name: "Scallops",      price: 10, icon: "🐚", essential: true,  bad: false },
+            { id: "garlic",     name: "Garlic",        price: 4,  icon: "🧄", essential: true,  bad: false },
+            { id: "parsley",    name: "Parsley",       price: 4,  icon: "🌿", essential: true,  bad: false },
             { id: "ketchup",    name: "Ketchup",       price: 7,  icon: "🍅", essential: false, bad: true  },
             { id: "candybar",   name: "Candy Bar",     price: 4,  icon: "🍫", essential: false, bad: true  },
+            { id: "peanutbutter", name: "Peanut Butter", price: 6, icon: "🥜", essential: false, bad: true },
             { id: "nuclear",    name: "Nuclear Waste", price: 83, icon: "☢️", essential: false, bad: true  },
             { id: "soap",       name: "Soap",          price: 6,  icon: "🧼", essential: false, bad: true  },
         ],
     },
 
     steakfrites: {
-        label: "Steak Frites",
+        label: "steak frites",
         announceAudio: "./assets/sounds/king-wants-steak-frites.mp3",
         idealMethod:   "both",
         idealPlating:  "plate",
@@ -316,19 +345,24 @@ seafood: {
         ingredients: [
             { id: "steak",      name: "Steak",         price: 60, icon: "🥩", essential: true,  bad: false },
             { id: "fries",      name: "French Fries",  price: 23, icon: "🍟", essential: true,  bad: false },
-            { id: "butter",     name: "Butter",        price: 20, icon: "🧈", essential: false, bad: false },
-            { id: "garlic",     name: "Garlic",        price: 13, icon: "🧄", essential: false, bad: false },
-            { id: "thyme",      name: "Thyme",         price: 9, icon: "🌿",  essential: false, bad: false },
-            { id: "seasalt",    name: "Sea Salt",      price: 6,  icon: "🧂", essential: false, bad: false },
+            { id: "butter",     name: "Butter",        price: 20, icon: "🧈", essential: true,  bad: false },
+            { id: "garlic",     name: "Garlic",        price: 13, icon: "🧄", essential: true,  bad: false },
+            { id: "thyme",      name: "Thyme",         price: 9,  icon: "🌿", essential: true,  bad: false },
+            { id: "seasalt",    name: "Sea Salt",      price: 6,  icon: "🧂", essential: true,  bad: false },
+            { id: "blackpepper", name: "Black Pepper", price: 4,  icon: "🧂", essential: true,  bad: false },
+            { id: "rosemary",   name: "Rosemary",      price: 5,  icon: "🌿", essential: true,  bad: false },
+            { id: "shallot",    name: "Shallot",       price: 8,  icon: "🧅", essential: true,  bad: false },
+            { id: "oliveoil",   name: "Olive Oil",     price: 6,  icon: "🫒", essential: true,  bad: false },
             { id: "kiwi",       name: "Kiwi",          price: 8,  icon: "🥝", essential: false, bad: true  },
             { id: "spacecake",  name: "Space Cake",    price: 12, icon: "🧁", essential: false, bad: true  },
+            { id: "cashew",     name: "Cashew Nuts",   price: 8,  icon: "🥜", essential: false, bad: true  },
             { id: "human",      name: "Human Flesh",   price: 100, icon: "🫀", essential: false, bad: true },
-            { id: "pufferfish",    name: "Pufferfish",    price: 50, icon: "🐡", essential: false, bad: true  },
+            { id: "pufferfish",    name: "Pufferfish", price: 50, icon: "🐡", essential: false, bad: true  },
         ],
     },
 
     pancakes: {
-        label: "Pancakes",
+        label: "pancakes",
         announceAudio: "./assets/sounds/king-wants-pancakes.mp3",
         idealMethod:   "pan",
         idealPlating:  "plate",
@@ -337,18 +371,23 @@ seafood: {
             { id: "pancakebatter", name: "Pancake Batter", price: 22, icon: "🥞", essential: true,  bad: false },
             { id: "maplesyrup",    name: "Maple Syrup",    price: 14, icon: "🍁", essential: true,  bad: false },
             { id: "butter",        name: "Butter",         price: 20, icon: "🧈", essential: true, bad: false },
-            { id: "blueberries",   name: "Blueberries",    price: 18, icon: "🫐", essential: false, bad: false },
-            { id: "bananas",       name: "Bananas",        price: 13, icon: "🍌", essential: false, bad: false },
-            { id: "vanilla",       name: "Vanilla Extract", price:19, icon: "🫙", essential: false, bad: false },
+            { id: "blueberries",   name: "Blueberries",    price: 18, icon: "🫐", essential: true,  bad: false },
+            { id: "bananas",       name: "Bananas",        price: 13, icon: "🍌", essential: true,  bad: false },
+            { id: "vanilla",       name: "Vanilla",        price: 19, icon: "🌼", essential: true,  bad: false },
+            { id: "flour",         name: "Flour",          price: 12, icon: "🌾", essential: true,  bad: false },
+            { id: "eggs",          name: "Eggs",            price: 15, icon: "🥚", essential: true,  bad: false },
+            { id: "milk",          name: "Milk",            price: 14, icon: "🥛", essential: true,  bad: false },
+            { id: "cinnamon",      name: "Cinnamon",        price: 5,  icon: "🟤", essential: true,  bad: false },
             { id: "horse" ,        name: "Horse Meat",     price: 45, icon: "🐴", essential: false, bad: true  },
-            { id: "LSD",          name: "LSD",            price: 30, icon: "💊", essential: false, bad: true  },
-            { id: "cyanide",      name: "Cyanide",        price: 69, icon: "☠️", essential: false, bad: true  },
+            { id: "LSD",          name: "LSD",             price: 30, icon: "💊", essential: false, bad: true  },
+            { id: "salsa",         name: "Salsa",           price: 5,  icon: "🥫", essential: false, bad: true  },
+            { id: "cyanide",      name: "Cyanide",         price: 69, icon: "☠️", essential: false, bad: true  },
             { id: "diesel",        name: "Diesel Fuel",    price: 25, icon: "⛽", essential: false, bad: true  },
         ],
     },
 
     lobsterbisque: {
-        label: "Lobster Bisque",
+        label: "lobster bisque",
         announceAudio: "./assets/sounds/king-wants-lobster-bisque.mp3",
         idealMethod:   "pot",
         idealPlating:  "bowl",
@@ -357,21 +396,73 @@ seafood: {
             { id: "lobster",      name: "Lobster",        price: 53, icon: "🦞", essential: true,  bad: false },
             { id: "cream",        name: "Heavy Cream",    price: 24, icon: "🥛", essential: true,  bad: false },
             { id: "butter",       name: "Butter",         price: 20, icon: "🧈", essential: true,  bad: false },
-            { id: "garlic",       name: "Garlic",         price: 13, icon: "🧄", essential: false, bad: false },
-            { id: "tomato",       name: "Tomato Paste",   price: 15, icon: "🍅", essential: false, bad: false },
-            { id: "whitewine",    name: "White Wine",     price: 25, icon: "🥂", essential: false, bad: false },
+            { id: "garlic",       name: "Garlic",          price: 13, icon: "🧄", essential: true,  bad: false },
+            { id: "tomato",       name: "Tomato Paste",    price: 15, icon: "🍅", essential: true,  bad: false },
+            { id: "whitewine",    name: "White Wine",      price: 25, icon: "🥂", essential: true,  bad: false },
+            { id: "onion",        name: "Onion",           price: 8,  icon: "🧅", essential: true,  bad: false },
+            { id: "celery",       name: "Celery",          price: 7,  icon: "🥬", essential: true,  bad: false },
+            { id: "carrot",       name: "Carrot",          price: 8,  icon: "🥕", essential: true,  bad: false },
+            { id: "fishstock",    name: "Fish Stock",      price: 12, icon: "🍲", essential: true,  bad: false },
             { id: "turtle",        name: "Turtle Meat",   price: 61, icon: "🐢", essential: false, bad: true },
             { id: "pretzel",       name: "Pretzel",       price: 11, icon: "🥨", essential: false, bad: true },
+            { id: "chocolate",    name: "Chocolate",       price: 8,  icon: "🍫", essential: false, bad: true  },
             { id: "uranium",       name: "Uranium",       price: 86, icon: "☢️", essential: false, bad: true },
             { id: "lampoil",       name: "Lamp Oil",      price: 19, icon: "🪔", essential: false, bad: true },
 
         ],
     },
+
+    chocolatecake: {
+        label: "chocolate cake",
+        announceAudio: "./assets/sounds/king-wants-chocolate-cake.mp3",
+        idealMethod:   "oven",
+        idealPlating:  "platter",
+        idealTemp:     350,
+        ingredients: [
+            { id: "chocolate",     name: "Dark Chocolate",     price: 28, icon: "🍫", essential: true,  bad: false },
+            { id: "flour",         name: "Flour",              price: 12, icon: "🌾", essential: true,  bad: false },
+            { id: "sugar",         name: "Sugar",              price: 10, icon: "🍬", essential: true,  bad: false },
+            { id: "eggs",          name: "Eggs",               price: 15, icon: "🥚", essential: true,  bad: false },
+            { id: "butter",        name: "Butter",             price: 20, icon: "🧈", essential: true,  bad: false },
+            { id: "milk",          name: "Milk",               price: 14, icon: "🥛", essential: true,  bad: false },
+            { id: "vanilla",       name: "Vanilla",            price: 12, icon: "🌼", essential: true,  bad: false },
+            { id: "cocoa",         name: "Cocoa Powder",       price: 10, icon: "🥄", essential: true,  bad: false },
+            { id: "bakingpowder",  name: "Baking Powder",      price: 5,  icon: "🫙", essential: true,  bad: false },
+            { id: "salt",          name: "Salt",               price: 3,  icon: "🧂", essential: true,  bad: false },
+            { id: "octorok",       name: "Octorok",            price: 41, icon: "🐙", essential: false, bad: true },
+            { id: "sock",          name: "Sock",               price: 3,  icon: "🧦", essential: false, bad: true },
+            { id: "fishsauce",     name: "Fish Sauce",          price: 5,  icon: "🐟", essential: false, bad: true  },
+            { id: "michaelrosen",  name: "Michael Rosen",      price: 80, icon: "👨🏻‍🦳", essential: false, bad: true },
+            { id: "heroin",        name: "Heroin",             price: 69, icon: "💉", essential: false, bad: true },
+        ],
+    },
+
+    icecream: {
+        label: "ice cream",
+        announceAudio: "./assets/sounds/king-wants-ice-cream.mp3",
+        idealMethod:   "ice-cream-machine",
+        idealPlating:  "cone",
+        idealTemp:     null,
+        ingredients: [
+            { id: "milk",          name: "Milk",               price: 14, icon: "🥛", essential: true,  bad: false },
+            { id: "sugar",         name: "Sugar",              price: 10, icon: "🍬", essential: true,  bad: false },
+            { id: "vanilla",       name: "Vanilla",            price: 18, icon: "🌼", essential: true,  bad: false },
+            { id: "eggs",          name: "Eggs",               price: 15, icon: "🥚", essential: true,  bad: false },
+            { id: "butter",        name: "Butter",             price: 20, icon: "🧈", essential: true,  bad: false },
+            { id: "cone",          name: "Cone",               price: 5,  icon: "🍦", essential: true,  bad: false },
+            { id: "heavycream",    name: "Heavy Cream",        price: 14, icon: "🥛", essential: true,  bad: false },
+            { id: "cocoa",         name: "Cocoa Powder",       price: 8,  icon: "🥄", essential: true,  bad: false },
+            { id: "strawberries",  name: "Strawberries",       price: 10, icon: "🍓", essential: true,  bad: false },
+            { id: "honey",         name: "Honey",              price: 8,  icon: "🍯", essential: true,  bad: false },
+            { id: "gratedcheese",  name: "Grated Cheese",      price: 12, icon: "🧀", essential: false, bad: true },
+            { id: "shroom",        name: "Mushroom",           price: 8,  icon: "🍄", essential: false, bad: true },
+            { id: "anchovies",     name: "Anchovies",          price: 8,  icon: "🐠", essential: false, bad: true  },
+            { id: "nitrogen",      name: "Liquid Nitrogen",    price: 25, icon: "❄️", essential: false, bad: true },
+            { id: "turd",          name: "Turd",               price: 1,  icon: "💩", essential: false, bad: true },
+        ],
+    },
 };
 
-/* ─────────────────────────────────────────────
-   AUDIO HELPERS
-───────────────────────────────────────────── */
 function playAudio(src, options = {}) {
     const a = new Audio(src);
     if (options.loop) a.loop = true;
@@ -597,7 +688,7 @@ function startIntro() {
 function initShop() {
     showScreen("screen-shop");
     state.cart = [];
-    state.rupees = 200;
+    state.rubies = 200;
 
     startGameBgm();
 
@@ -621,7 +712,7 @@ function initShop() {
 }
 
 function updateShopHUD() {
-    document.getElementById("rupee-count").textContent = state.rupees;
+    document.getElementById("ruby-count").textContent = state.rubies;
     document.getElementById("cart-count").textContent  = state.cart.length;
 
     const btnKitchen = document.getElementById("btn-to-kitchen");
@@ -695,7 +786,14 @@ function renderIngredientShelf() {
     shelf.innerHTML = "";
     const meal = MEALS[state.chosenMeal];
 
-    meal.ingredients.forEach(ing => {
+    const ingredientsByShelfRow = [...meal.ingredients].sort((a, b) => {
+        const category = ing => ing.essential
+            ? 0
+            : DEADLY_INGREDIENT_IDS.includes(ing.id) ? 2 : 1;
+        return category(a) - category(b);
+    });
+
+    ingredientsByShelfRow.forEach(ing => {
         const card = document.createElement("div");
         card.className = "ingredient-card";
         card.dataset.id = ing.id;
@@ -720,7 +818,7 @@ function renderIngredientShelf() {
 function buyIngredient(ing, card) {
     if (state.cart.includes(ing.id)) return;
 
-    if (state.rupees < ing.price) {
+    if (state.rubies < ing.price) {
         // ASSET: morshu-cant-afford.gif (resets to frame 1 + plays morshu-cant-afford.mp3 in sync)
         // playMorshuCantAfford() owns the dialogue box itself now — it locks the
         // can't-afford line for the exact length of its audio, then restores
@@ -730,7 +828,7 @@ function buyIngredient(ing, card) {
         return;
     }
 
-    state.rupees -= ing.price;
+    state.rubies -= ing.price;
     state.cart.push(ing.id);
     card.classList.add("purchased");
     updateShopHUD();
@@ -854,16 +952,19 @@ function showCookingPanel() {
 
     // Appliance visual image
     const applianceImgMap = {
-        pot:  "./assets/sprites/cooking-pot.png",
-        pan:  "./assets/sprites/pan.png",
-        both: "./assets/sprites/pot-and-pan.png",
-        oven: "./assets/sprites/oven.png",
+        pot:                 "./assets/sprites/cooking-pot.png",
+        pan:                 "./assets/sprites/pan.png",
+        both:                "./assets/sprites/pot-and-pan.png",
+        oven:                "./assets/sprites/oven.png",
+        "ice-cream-machine": "./assets/sprites/ice-cream-machine.png",
     };
     const applianceVisual = document.getElementById("appliance-visual");
     applianceVisual.innerHTML = `<img src="${applianceImgMap[state.cookingMethod]}" alt="${state.cookingMethod}" class="appliance-visual-img">`;
     document.getElementById("cooking-status-label").textContent =
         state.cookingMethod === "oven"
             ? `Oven set to ${formatTemp(state.ovenTemp)} — put your ingredients in!`
+            : state.cookingMethod === "ice-cream-machine"
+                ? "Add your ingredients to the ice cream machine!"
             : "Add your ingredients to the vessel!";
 }
 
@@ -899,6 +1000,8 @@ function startCooking() {
     document.getElementById("cooking-status-label").textContent =
         state.cookingMethod === "oven"
             ? `Cooking at ${formatTemp(state.ovenTemp)}...`
+            : state.cookingMethod === "ice-cream-machine"
+                ? "Churning..."
             : "Cooking...";
 
     startCookingTimer();
@@ -910,6 +1013,7 @@ function startCookingTimer() {
     const timerLabel   = document.getElementById("oven-timer-label");
 
     timerDisplay.classList.remove("hidden");
+    timerBar.classList.toggle("ice-cream-timer", state.cookingMethod === "ice-cream-machine");
     timerBar.style.width = "100%";
     timerLabel.textContent = "10s";
 
@@ -921,6 +1025,14 @@ function startCookingTimer() {
         timerBar.style.width = (remaining / 10 * 100) + "%";
         timerLabel.textContent = remaining + "s";
 
+        if (remaining === 8 &&
+            state.cookingMethod === "ice-cream-machine" &&
+            state.chosenMeal !== "icecream") {
+            clearInterval(interval);
+            initIceCreamMachineDisaster();
+            return;
+        }
+
         if (remaining <= 0) {
             clearInterval(interval);
             timerLabel.textContent = "Done!";
@@ -930,6 +1042,105 @@ function startCookingTimer() {
             document.getElementById("btn-done-cooking").disabled = false;
         }
     }, 1000);
+}
+
+function initIceCreamMachineDisaster() {
+    state.cookingInProgress = false;
+    state.cookingDone = false;
+    stopGameBgm();
+
+    const background = document.getElementById("ice-machine-failure-bg");
+    const explosion = document.getElementById("ice-machine-explosion");
+    const kingScene = document.getElementById("ice-machine-king-scene");
+    const kingImage = document.getElementById("ice-machine-king-image");
+    const speech = document.getElementById("ice-machine-speech");
+    const fallingPlayer = document.getElementById("ice-machine-player-falling");
+
+    showScreen("screen-ice-machine-failure");
+    background.style.backgroundImage = "url('./assets/backdrops/kitchen-bg.png')";
+    explosion.src = "./assets/GIFs/explosion.gif?t=" + Date.now();
+    explosion.classList.remove("hidden");
+    playAudio("./assets/sounds/explosion.mp3");
+    kingScene.classList.add("hidden");
+    fallingPlayer.classList.add("hidden");
+    fallingPlayer.classList.remove("launched");
+
+    setTimeout(() => {
+        explosion.classList.add("hidden");
+        background.style.backgroundImage = "url('./assets/backdrops/CD-i-castle-bg.png')";
+        kingImage.src = "./assets/sprites/king-furious.png";
+        kingImage.alt = "King Harkinian furious";
+        kingScene.classList.remove("hidden");
+
+        const machineDestroyedLines = [
+            "You destroyed my ice cream machine! That was the finest appliance in the kingdom!",
+            "My royal ice cream machine is in pieces! I was going to make a gigantic sundae!",
+            "Mah boi, you have destroyed the royal ice cream machine! This is a catastrophe!",
+        ];
+        speech.textContent = machineDestroyedLines[Math.floor(Math.random() * machineDestroyedLines.length)];
+        let kingAudio = playAudio("./assets/sounds/king-oh.mp3");
+
+        setTimeout(() => {
+            stopAudio(kingAudio);
+            kingImage.src = "./assets/sprites/king-angry-alt.png";
+            kingImage.alt = "King Harkinian threatening the chef";
+
+            const balconyThreats = [
+                "You are going to learn how far it is from this balcony to the ground!",
+                "For destroying my machine, I am kicking you off the balcony!",
+                "That's it, mah boi! Time for a one-way trip over the balcony!",
+            ];
+            speech.textContent = balconyThreats[Math.floor(Math.random() * balconyThreats.length)];
+            kingAudio = playAudio("./assets/sounds/king-jumpscare-insult.mp3");
+
+            setTimeout(() => {
+                stopAudio(kingAudio);
+                background.style.backgroundImage = "url('./assets/backdrops/balcony.png')";
+                kingScene.classList.add("hidden");
+                fallingPlayer.classList.remove("hidden");
+                fallingPlayer.classList.remove("launched");
+                void fallingPlayer.offsetWidth;
+                fallingPlayer.classList.add("launched");
+
+                playAudio("./assets/sounds/hit.mp3");
+                const scream = playAudio("./assets/sounds/player-death-scream.mp3");
+                const screamVolume = scream.volume;
+                const launchDuration = 5000;
+                const launchStartedAt = Date.now();
+                const fadeInterval = setInterval(() => {
+                    const progress = Math.min((Date.now() - launchStartedAt) / launchDuration, 1);
+                    scream.volume = screamVolume * (1 - progress);
+                }, 100);
+
+                setTimeout(() => {
+                    clearInterval(fadeInterval);
+                    stopAudio(scream);
+                    showIceColdEnding();
+                }, launchDuration);
+            }, 3000);
+        }, 3000);
+    }, 2000);
+}
+
+function showIceColdEnding() {
+    showScreen("screen-ice-cold-ending");
+
+    const endingLines = [
+        "The King calls that a cold case. The royal engineer calls it your last shift.",
+        "You turned a frozen treat into a palace-wide emergency. The warranty does not cover airborne chefs.",
+        "The machine is toast, the chef is airborne, and Morshu still wants rubies for the repair.",
+        "You really churned your way into a one-way trip to the grave.",
+        "The King says you have been put on ice. The landing was not included.",
+        "Mah boi, this ending is not what all true chefs strive for!",
+        "Making the King angry is never a good idea. He took your life for his ice cream machine!"
+    ];
+    document.getElementById("ice-cold-ending-line").textContent =
+        endingLines[Math.floor(Math.random() * endingLines.length)];
+
+    document.getElementById("btn-ice-cold-return").onclick = () => initMainMenu(true);
+    document.getElementById("btn-ice-cold-hub").onclick = () => {
+        window.location.href = "../index.html";
+    };
 }
 
 function doneCooking() {
@@ -967,45 +1178,37 @@ function initPlating() {
 /* ─────────────────────────────────────────────
    SCORING ENGINE
    10 pts total:
-     4 pts — all essential ingredients bought & added
-     2 pts — non-essential (good) ingredients added (up to 2)
-     3 pts — cooking method correct (1 partial credit if wrong)
+     6 pts — essential ingredients used
+     3 pts — cooking method and temperature correct
      1 pt  — plating choice correct
      -2 pts per bad ingredient added (min score 0)
-   Perfect play (all essentials + 2 extras + right method + right plating) = 10/10
+   Perfect play (all essentials + correct cooking + right plating) = 10/10
 ───────────────────────────────────────────── */
 function calculateScore() {
     const meal = MEALS[state.chosenMeal];
     let score = 0;
 
-    // Essential ingredients (up to 4 pts)
-    const essentials = meal.ingredients.filter(i => i.essential);
-    const boughtEssentials = essentials.filter(i => state.cart.includes(i.id)).length;
-    score += Math.round((boughtEssentials / essentials.length) * 4);
-
-    // Good non-essential ingredients added to vessel (up to 2 pts)
-    const goodExtras = meal.ingredients.filter(i => !i.essential && !i.bad);
-    const addedGoodExtras = goodExtras.filter(i => state.addedIngredients.includes(i.id)).length;
-    score += Math.min(addedGoodExtras, 2);
-
-    // Cooking method (3 pts)
-    if (state.cookingMethod === meal.idealMethod) {
-        score += 3;
-    } else {
-        score += 1; // partial credit for at least cooking something
+    if (state.platingChoice === "cone" && meal.idealPlating !== "cone") {
+        return 0;
     }
 
-    // Oven temp (replaces the 2-pt extra-ingredient slot for oven meals)
-    // The 2 pts above already handle oven meals if method is correct,
-    // but oven meals have no goodExtras bonus — instead temp earns those 2 pts.
+    // Essential ingredients (up to 6 pts)
+    const essentials = meal.ingredients.filter(i => i.essential);
+    const usedEssentials = essentials.filter(i => state.addedIngredients.includes(i.id)).length;
+    score += Math.round((usedEssentials / essentials.length) * 6);
+
+    // Cooking method and temperature (up to 3 pts)
+    const correctMethod = state.cookingMethod === meal.idealMethod;
     if (meal.idealTemp) {
-        // Undo the goodExtras bonus (not applicable for oven meals) and use temp instead
-        score -= Math.min(addedGoodExtras, 2);
-        if (state.ovenTemp === meal.idealTemp) {
-            score += 2;
-        } else if (state.ovenTemp && Math.abs(state.ovenTemp - meal.idealTemp) <= 25) {
+        score += correctMethod ? 2 : 1;
+        if (correctMethod && state.ovenTemp === meal.idealTemp) {
             score += 1;
+        } else if (correctMethod && state.ovenTemp &&
+                   Math.abs(state.ovenTemp - meal.idealTemp) <= 25) {
+            score += 0.5;
         }
+    } else {
+        score += correctMethod ? 3 : 1;
     }
 
     // Plating (1 pt)
@@ -1090,7 +1293,7 @@ function initJudgement() {
 
             const deathSpeeches = [
                 "Guards! Sound the alarm — the royal food taster has failed us all!",
-                "Zelda screams. Link faints. Somewhere, Morshu shrugs and says 'that'll be 40 rupees for the funeral.'",
+                "Zelda screams. Link faints. Somewhere, Morshu shrugs and says 'that'll be 40 rubies for the funeral.'",
                 "The last thing King Harkinian ever said was 'Mah boi, this needs more sal— *gurgle*'",
                 "Well. That's certainly one way to end a dinner service.",
             ];
@@ -1119,10 +1322,9 @@ function initJudgement() {
             
             
             document.getElementById("meh-speech").textContent = "Hmm. I suppose this is edible... but it could have been better!";
-            
-            
-            btnAfter.textContent = "...Play Again";
-            btnAfter.onclick = () => initMainMenu(true);
+
+            btnAfter.textContent = "😐 See the Verdict";
+            btnAfter.onclick = initMehEnding;
 
         } else {
             outcomeBad.classList.remove("hidden");
@@ -1551,6 +1753,34 @@ function initVictory() {
     document.getElementById("btn-victory-hub").onclick   = () => { window.location.href = "../index.html"; };
 }
 
+function initMehEnding() {
+    showScreen("screen-meh-ending");
+
+    const meal = MEALS[state.chosenMeal];
+    const messagesByScore = {
+        7: [
+            `A 7/10 for your ${meal.label}. The King says it has potential, and he has a very generous scoring system.`,
+            `Your ${meal.label} was almost impressive. The King has filed "almost" under "not quite dinner."`,
+            `The King rates your ${meal.label} a 7/10. That's three points shy of him pretending to like it.`,
+            `Well, it could have been better. The King was slightly disappointed with your ${meal.label}.`
+        ],
+        6: [
+            `A 6/10. Your ${meal.label} has achieved the rare honor of being edible and forgettable.`,
+            `The King finished your ${meal.label}, though he insists it was only because he was just hungry.`,
+            `Your ${meal.label} is technically a meal. The King would like the record to show he noticed.`,
+            `The King was baffled by your ${meal.label}. He expected more from a trained chef.`
+        ],
+    };
+    const messages = messagesByScore[state.finalScore] || messagesByScore[6];
+    document.getElementById("meh-ending-text").textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    document.getElementById("btn-meh-ending-again").onclick = () => initMainMenu(true);
+    document.getElementById("btn-meh-ending-hub").onclick = () => {
+        window.location.href = "../index.html";
+    };
+}
+
 /* ─────────────────────────────────────────────
    DEATH PUNISHMENT  (you killed the King)
 ───────────────────────────────────────────── */
@@ -1606,6 +1836,7 @@ const PRELOAD_IMAGES = [
     "./assets/backdrops/dirty-floor-bg.png",
     "./assets/backdrops/dungeon.png",
     "./assets/backdrops/death-punishment-bg.png",
+    "./assets/backdrops/balcony.png",
     // GIFs
     "./assets/GIFs/king-walk-in.gif",
     "./assets/GIFs/thinking.gif",
@@ -1616,6 +1847,7 @@ const PRELOAD_IMAGES = [
     "./assets/GIFs/scrub-all-the-floors-in-hyrule.gif",
     "./assets/GIFs/mayor-cravendish.gif",
     "./assets/GIFs/player-burning.gif",
+    "./assets/GIFs/explosion.gif",
     // Sprites
     // Litter sprites (scrub minigame)
     "./assets/litter/shit.png",
@@ -1631,11 +1863,15 @@ const PRELOAD_IMAGES = [
     "./assets/sprites/plate.png",
     "./assets/sprites/platter.png",
     "./assets/sprites/bowl.png",
+    "./assets/sprites/cone.png",
     "./assets/sprites/king-happy.png",
     "./assets/sprites/king-meh.png",
     "./assets/sprites/king-dead.png",
     "./assets/sprites/king-very-happy.png",
     "./assets/sprites/king-angry-jumpscare.png",
+    "./assets/sprites/king-furious.png",
+    "./assets/sprites/king-angry-alt.png",
+    "./assets/sprites/player-falling.png",
     "./assets/sprites/cooking-pot.png",
     "./assets/sprites/pan.png",
     "./assets/sprites/pot-and-pan.png",
@@ -1660,12 +1896,15 @@ const PRELOAD_AUDIO = [
     "./assets/sounds/king-wants-steak-frites.mp3",
     "./assets/sounds/king-wants-pancakes.mp3",
     "./assets/sounds/king-wants-lobster-bisque.mp3",
+    "./assets/sounds/king-wants-chocolate-cake.mp3",
     "./assets/sounds/morshu-greeting.mp3",
     "./assets/sounds/morshu-cant-afford.mp3",
     "./assets/sounds/crowd-gasp.mp3",
     "./assets/sounds/scrub-all-the-floors-in-hyrule.mp3",
     "./assets/sounds/jumpscare.mp3",
     "./assets/sounds/king-jumpscare-insult.mp3",
+    "./assets/sounds/explosion.mp3",
+    "./assets/sounds/hit.mp3",
     "./assets/sounds/mayor-cravendish-this-is-illegal.mp3",
     "./assets/sounds/defeat-sting.mp3",
     "./assets/sounds/victory-fanfare.mp3",
@@ -1694,12 +1933,14 @@ function preloadAssets() {
         "Polishing the King's dinner plate...",
         "Convincing Link to actually help...",
         "Heating the royal oven to 425°F...",
-        "Counting the King's rupees...",
+        "Counting the King's rubies...",
         "Scrubbing the preloader floors...",
         "Mah boi, this loading screen is everything I wish for!",
         "Ganon stole the assets, retrieving them...",
         "Zelda is thinking about cooking tips...",
         "Morshu checking inventory...",
+        "Bringing Mayor Cravendish over from Gamelon...",
+        "Loading the sponge to scrub all the floors in Hyrule...",
     ];
     let labelCycle = 0;
     const labelInterval = setInterval(() => {
