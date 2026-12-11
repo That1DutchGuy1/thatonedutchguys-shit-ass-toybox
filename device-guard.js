@@ -343,7 +343,7 @@
             message.className = 'reduced-motion-message';
             const messageLines = [
                 'UH OH! LOOKS LIKE YOU GOT PREFERS REDUCED MOTION ON!',
-                'IF YOU HAVE EPILEPSY OR ANYTHING SIMILAR,',
+                'IF YOU HAVE EPILEPSY, MOTION SICKNESS, OR ANYTHING SIMILAR,',
                 'DO NOT ENTER THIS WEBSITE!',
                 "IT'S NOT MEAN, IT'S JUST A PRECAUTIONARY MEASURE!",
             ];
