@@ -1,10 +1,10 @@
 # License
 
-![Morshu](./king-harkinians-personal-chef-simulator/assets/GIFs/morshu-idle.gif)
+<img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/king-harkinians-personal-chef-simulator/assets/GIFs/morshu-idle.gif" alt="Morshu" />
 
-> *"Lamp oil, rope, bombs? You want it? It's yours, my friend! As long as you have enough rupees!"*
+> *"Lamp oil, rope, bombs? You want it? It's yours, my friend! As long as you have enough rubies!"*
 
-There is no corporate BS here, you fucking donkey! 🫏  
+There is no corporate bullshit here, you fucking donkey! 🫏  
 I'm a broke ass dude, so NOPE to warranties or lawsuits! 🚫😂
 
 ---

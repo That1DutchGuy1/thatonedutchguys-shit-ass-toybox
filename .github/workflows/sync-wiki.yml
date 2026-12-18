@@ -7,6 +7,7 @@ on:
     paths:
       - 'Wiki.md'
       - 'privacy-policy.md'
+      - 'LICENSE.md'
       - '.github/workflows/sync-wiki.yml'
   workflow_dispatch:
 
@@ -30,13 +31,14 @@ jobs:
         run: |
           cp Wiki.md wiki-repo/Home.md
           cp privacy-policy.md wiki-repo/Privacy-Policy.md
+          cp LICENSE.md wiki-repo/License.md
 
       - name: Commit and push changes to Wiki
         working-directory: wiki-repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@github.com"
-          git add Home.md Privacy-Policy.md
+          git add Home.md Privacy-Policy.md License.md
           if ! git diff --cached --quiet; then
             git commit -m "Auto-sync Wiki from main repository"
             git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.wiki.git" HEAD:master
