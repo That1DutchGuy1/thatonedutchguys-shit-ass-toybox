@@ -43,6 +43,14 @@
 
 ---
 
+<p><strong><font size="5">Visit my Wiki for more stuff by clicking on Aypo! 👓️📖</font></strong></p> <br>
+
+<a href="https://github.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/wiki">
+<img src="./hub-assets/aypo-wiki-link.png" />
+</a>
+
+---
+
 <p><strong><font size="5">🕹️ LIST OF CURRENTLY AVAILABLE MINI-TOYZ, GAMES, AND WEBAPPS!</font></strong></p>
 
 **GAMES & WEBAPPS:**
