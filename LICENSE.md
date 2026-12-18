@@ -1,28 +1,23 @@
 # License
 
-<img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/king-harkinians-personal-chef-simulator/assets/GIFs/morshu-idle.gif" alt="Morshu" />
+<img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/morshu-middle-fingers.png" alt="Morshu" />
 
 > *"Lamp oil, rope, bombs? You want it? It's yours, my friend! As long as you have enough rubies!"*
 
+Lol, you thought there would be a real serious license here?! 😂  
 There is no corporate bullshit here, you fucking donkey! 🫏  
-I'm a broke ass dude, so NOPE to warranties or lawsuits! 🚫😂
+I'm a broke ass dude and I don't give a shit! 🚫😂
 
 ---
 
-DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
-Version 2, December 2004
+Lawyers can go lick my dick with their stupid copyright lmao!  
+Whoever the soulless bitch is that takes this site down in a possible future will have to deal with me shitting on their reputation for being a little bully!  
+And my fellow YTP community members probably won't be happy either!  
 
-Copyright (C) 2026 That1DutchGuy1
-
-Everyone is permitted to copy and distribute verbatim or modified
-copies of this license document, and changing it is allowed as long
-as the name is changed.
-
-DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
-TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
-
-0. You just DO WHAT THE FUCK YOU WANT TO.
+Remember kids, copyright is the enemy of the YTP community!  
 
 ---
 
 > *"Mah boi, this peace is what all true warriors strive for!"* — King Harkinian
+
+<img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/KingHarkinian.png" alt="King Harkinian" />

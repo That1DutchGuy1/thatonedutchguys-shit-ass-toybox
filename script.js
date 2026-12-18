@@ -712,10 +712,12 @@ const projectCardsEl   = document.getElementById('project-cards');
 const readmeContentEl  = document.getElementById('readme-content');
 const wikiContentEl    = document.getElementById('wiki-content');
 const privacyPolicyContentEl = document.getElementById('privacy-policy-content');
+const licenseContentEl = document.getElementById('license-content');
 const localDocContentEls = {
     readme: readmeContentEl,
     wiki: wikiContentEl,
     privacy: privacyPolicyContentEl,
+    license: licenseContentEl,
 };
 const docTitleLabel    = document.getElementById('doc-title-label');
 const arrowLeft        = document.getElementById('doc-arrow-left');
@@ -836,6 +838,7 @@ const DOC_LIST = [
     { id: 'readme', label: '📖 README.md',  local: true  },
     { id: 'wiki',   label: '📚 Wiki.md',    local: true  },
     { id: 'privacy', label: '🔒 privacy-policy.md', local: true },
+    { id: 'license', label: '⚖️ LICENSE.md', local: true },
     ...EXTERNAL_DOCS.map((d, i) => ({
         id:    'ext-' + i,
         label: d.label,
@@ -985,6 +988,7 @@ function loadLocalDoc(which) {
         readme: 'README.md',
         wiki: 'Wiki.md',
         privacy: 'privacy-policy.md',
+        license: 'LICENSE.md',
     }[which];
     if (!el || !filename) throw new Error('Unknown local document: ' + which);
 
