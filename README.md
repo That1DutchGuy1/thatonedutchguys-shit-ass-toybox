@@ -243,49 +243,55 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 
 ---
 
-<p><strong><font size="3">💬 Q & A</font></strong></p>
+<p><strong><font size="3">⁉️ FAQ ⁉️</font></strong></p>
 
 > **Q: Is this site mobile friendly?**  <br>
-> **A:** Why don't you shut the fuck up and grab something with a keyboard and mouse or trackpad? 😁
+> **A:** Why don't you shut the fuck up and grab something with a keyboard and mouse? 😁
 
 > **Q: When will the site be finished?**  <br>
-> **A:** Honestly? I don't know. Maybe when I run out of inspiration, but that ain't gonna happen anytime soon! 👍🏻
+> **A:** Honestly? I don't know. Maybe when I run out of inspiration, but that ain't gonna happen anytime soon, I think! 👍🏻
 
-> **Q: Is the code AI generated?**  <br>
-> **A:** Well, AI assisted, not completely taken over by AI. AI doesn't know YTP lore, unlike me! An AI wouldn't make Weegee's Mansion 3D lore accurate by itself. I'm in charge of all the stupid design choices on the site! 😎
+> **Q: Are you planning on monetizing this site?** <br>
+> **A:** Nope! This is my hobby project, not my fucking job! 😂
 
 > **Q: Will you ever return to making YouTube videos?**  <br>
 > **A:** No, not fully! But recently, I have been experimenting with video editing again! I'll admit that, you info-hungry gremlins! 😂
 
 > **Q: How do you come up with this beautiful shit?** <br>
-> **A:** Having both autism and ADHD, and having hyperfocuses on both stupid old memes and webdevelopment! Trust me, it's a superpower for shit like this! Not a limitation! 😜
+> **A:** Having both autism and ADHD, and having obsessive hyperfocuses on both stupid old memes and webdevelopment! That's me! 😜
 
-> **Q: Will you really come after me with a shotgun if I try to play one of your games on mobile?** <br>
+> **Q: Will you really come after me with a shotgun if I try to bypass device-guard.js on mobile?** <br>
 > **A:** Yes I will. Without a doubt. 🙃
 
 > **Q: Is this website child friendly?** <br>
-> **A:** I'm not your kid's daycare supervisor or whatever, sir / ma'am. If you actually READ this README, then you know! 🙄
+> **A:** I'm not your kid's daycare supervisor or whatever! NO, of course it's not child friendly! If you actually READ this README, then you would have know by now! 🙄
 
 > **Q: What do you do in your free time mostly nowadays?** <br>
-> **A:** Coding, duh, jerk off to Pornhub videos, blast Metallica, Megadeth, Slayer and Anthrax, watch YTP, make memes, burn custom DVD-R discs with old YTP videos on them for preservation sake, and so much more bullshit! 😎
+> **A:** Web experiments, Linux experiments, blast Metallica, Megadeth, Slayer, Anthrax, Iron Maiden, watch YTP, make memes, burn custom DVD-R discs with old YTP videos on them for preservation sake, and so much more bullshit! 😎
 
 > **Q: Which operating system do you work on?** <br>
-> **A:** A system I delightfully call "The Cinnamon XP Meme Machine"! It's a very dedicated mod collection to make Linux Mint 22 Cinnamon Edition look and sound like Windows XP! 😁
+> **A:** A system I delightfully call "The Cinnamon XP Meme Machine"! It's a very dedicated ricing to make Linux Mint 22.3 Cinnamon Edition look and sound like Windows XP! 😁
 
 > **Q: Do you have an OnlyFans account?** <br>
 > **A:** Oh, you wish I had for sure! But OnlyFans thinks I'm too fabulous for their platform! 🦄
+
+> **Q: What the hell is your profile picture logo?** <br>
+> **A:** It's Trevor from GTA 5 wearing a suit and top hat, flipping the bird while holding a rifle in the other hand! 🎩🖕🏻
 
 > **Q: How did you get into 2000s / early 2010s internet culture despite being only 18 now?** <br>
 > **A:** Well, part of the reason is my hyperfocus on it, but the main reason is that old memes and YTP always made me laugh more than modern memes and YTP do! I have always been into absurd, chaotic, and crude humor! 😂
 
 > **Q: Who is King Harkinian?** <br>
-> **A:** Are you for real right now?! Go do your research! 💀🖕🏻
+> **A:** Are you for real right now?! Go do your research, mah boi! 💀🖕🏻
 
 > **Q: What is your goal with this site?** <br>
 > **A:** Good question! My goal is to help out a hand keep the internet from becoming a soulless corporate minimalist wasteland, and keep the soul of 2000s and early 2010s internet culture alive by making fucking hilarious uncensored non-profit interactive shit completely for free! I do this as a hobby for my own amusement mainly, but I like sharing my cursed shit too to other enjoyers! 😎
 
-> **Q: What the hell is your profile picture logo?** <br>
-> **A:** It's Trevor from GTA 5 wearing a suit and top hat, flipping the bird while holding a rifle in the other hand! 🎩🖕🏻
+> **Q: Is the code AI generated?**  <br>
+> **A:** Well, AI assisted, yes, but not completely taken over by AI. AI doesn't know YTP lore, unlike me! An AI wouldn't make Weegee's Mansion 3D lore accurate by itself, for example! I'm in charge of all the stupid design choices on the site! 😂
+
+> **Q: Why did you use AI for the coding?** <br>
+> **A:** Man, that's a good question! It's cuz I don't have the skills nor the patience to work on something for that long. I get distracted easily. Is it lazy? Maybe? Is it full AI slop? No, because I steered the AI coding assistant actively and gave it my own unhinged little ideas to turn into real code. And at least 90% of the media assets are authentic. The very few AI generated images that are there are just background elements. If you don't like AI assisted projects, then that's fine. Just don't be toxic about it, cuz that would be a waste of your time cuz I will continue doing my hobby anyway! 🤷🏻‍♂️
 
 ---
 
