@@ -2,7 +2,7 @@
 
 > (Or: Why I Don't Give a Flying Fuck About Your Data)
 
-<img src="./hub-assets/privacy-meme.png" alt="Meme about privacy on the web" />
+<img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/privacy-meme.png" alt="Meme about privacy on the web" />
 
 ## WHY DON'T YOU COLLECT MY PERSONAL DATA?
 
@@ -41,7 +41,7 @@ I wish I could rip them off of their grubby corporate ass servers for y'all, but
 
 > MORSHU DATA PROTECTION SERVICES™
 >
-> <img src="./cd-i-meme-soundboard/assets/images/Morshu-CD-i.png" alt="Morshu" />
+> <img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/cd-i-meme-soundboard/assets/images/Morshu-CD-i.png" alt="Morshu" />
 >
 > "Internet, services, privacy? You want it? It's yours my friend, as long as you don't support big corporations!"
 >

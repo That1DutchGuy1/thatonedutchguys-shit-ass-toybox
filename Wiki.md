@@ -1,10 +1,8 @@
-<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
   <a href="https://www.youtube.com/@That1DutchGuy">
-    <img src="./hub-assets/That-One-Dutch-Guy-Channel-Logo-Circle.png" alt="My YouTube Channel" width="250" />
+    <img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/That-One-Dutch-Guy-Channel-Logo-Circle.png" alt="My YouTube Channel" width="250" />
   </a>
   <br>
-  <img src="./hub-assets/That-One-Dutch-Guy-Logo-Text.png" alt="That One Dutch Guy" width="350" />
-</div>
+  <img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/That-One-Dutch-Guy-Logo-Text.png" alt="That One Dutch Guy" width="350" />
 <br>
 
 ## That One Dutch Guy
@@ -22,7 +20,7 @@ Location: Netherlands <br>
 
 ## That One Dutch Guy Extra
 
-<img src="./hub-assets/extra-channel-pfp.jpg" alt="That One Dutch Guy Extra" width="150" />
+<img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/extra-channel-pfp.jpg" alt="That One Dutch Guy Extra" width="150" />
 
 Username: That1DutchGuyExtra <br>
 Style: Gaming, Animations, Memes <br>
