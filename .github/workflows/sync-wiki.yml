@@ -1,0 +1,42 @@
+name: Sync Docs to GitHub Wiki
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Wiki.md'
+      - 'privacy-policy.md'
+      - '.github/workflows/sync-wiki.yml'
+  workflow_dispatch:
+
+jobs:
+  sync-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Wiki repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki-repo
+
+      - name: Copy Markdown files to Wiki
+        run: |
+          cp Wiki.md wiki-repo/Home.md
+          cp privacy-policy.md wiki-repo/Privacy-Policy.md
+
+      - name: Commit and push changes to Wiki
+        working-directory: wiki-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git add Home.md Privacy-Policy.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-sync Wiki from main repository"
+            git push
+          else
+            echo "No changes to sync."
+          fi
