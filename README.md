@@ -144,6 +144,7 @@
 * GTA 5 YTP T-shirts For Franklin README
 * Funny Error Messages for Linux Mint 22 README
 * Terminal Rickroll for Linux Mint 22 README
+* Meme New Tab README
 
 <p><strong><font size="4">📁 MY PROJECTS PAGE!</font></strong></p>
 
