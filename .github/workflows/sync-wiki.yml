@@ -39,7 +39,7 @@ jobs:
           git add Home.md Privacy-Policy.md
           if ! git diff --cached --quiet; then
             git commit -m "Auto-sync Wiki from main repository"
-            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com{{ github.repository }}.wiki.git" HEAD:master
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.wiki.git" HEAD:master
           else
             echo "No changes to sync."
           fi
