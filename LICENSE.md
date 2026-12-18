@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/refs/heads/main/hub-assets/morshu-middle-fingers.png" alt="Morshu" />
 
-> *"Lamp oil, rope, bombs? You want it? It's yours, my friend! As long as you have enough rubies!"*
+> *"MMMMMM... fuck you lawyers!"*
 
 Lol, you thought there would be a real serious license here?! 😂  
 There is no corporate bullshit here, you fucking donkey! 🫏  
