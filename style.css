@@ -125,18 +125,6 @@ body.windows11-warning-active #warning-splash {
   color: #fff;
 }
 
-.ai-agent-roast {
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: 0 auto 24px;
-  padding: 12px 18px;
-  border: 3px ridge #ff1744;
-  background: #111;
-  color: #ff5a5a;
-  font: bold 1.2rem 'Comic Sans MS', sans-serif;
-  text-align: center;
-}
-
 #warning-splash {
   position: fixed;
   inset: 0;

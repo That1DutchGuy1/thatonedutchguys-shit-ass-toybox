@@ -22,14 +22,8 @@
         document.documentElement.dataset.windows11 = String(isWindows11);
     });
 
-    const userAgent = navigator.userAgent || '';
-    const visitorAgent = /\bChatGPT-User\b/i.test(userAgent)
-        ? 'chatgpt'
-        : /\bClaude-User\b/i.test(userAgent) ? 'claude' : null;
-
     function getDeviceType() {
-        const ua = userAgent || navigator.vendor || window.opera || '';
-        if (visitorAgent) return null;
+        const ua = navigator.userAgent || navigator.vendor || window.opera || '';
         if (/\bXbox\b/i.test(ua)) return 'xbox';
         if (/\bSteamDeck\b|Valve Steam GameOverlay/i.test(ua)) return 'steamdeck';
 
@@ -130,13 +124,13 @@
     }
 
     const _uaType    = getDeviceType();
-    const _spoofType = _uaType === null && !visitorAgent ? getSpoofedDeviceType() : null;
+    const _spoofType = _uaType === null ? getSpoofedDeviceType() : null;
     const isHub      = document.currentScript?.dataset.hub === 'true';
     const queryParams = new URLSearchParams(window.location.search);
     const spoofParam = isHub && queryParams.get('spoof') === '1';
-    const tvParam = isHub && !visitorAgent && queryParams.get('tv') === '1';
-    const consoleParam = isHub && !visitorAgent && queryParams.get('console') === '1';
-    const banParam = isHub && !visitorAgent && queryParams.get('ban') === '1';
+    const tvParam = isHub && queryParams.get('tv') === '1';
+    const consoleParam = isHub && queryParams.get('console') === '1';
+    const banParam = isHub && queryParams.get('ban') === '1';
     const reducedMotionQuery = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-reduced-motion: reduce)')
         : null;
@@ -150,7 +144,7 @@
     const isSpoofed  = (_uaType === null && _spoofType !== null) || spoofParam;
 
     function updateDeviceBanFlag() {
-        if (!isHub || deviceType === null || isSpoofed || visitorAgent) return;
+        if (!isHub || deviceType === null || isSpoofed) return;
 
         const flag = deviceType === 'smarttv' ? 'tv'
             : deviceType === 'xbox' || deviceType === 'steamdeck' || deviceType === 'console' ? 'console'
@@ -182,7 +176,7 @@
     if (isHub) {
         updateDeviceBanFlag();
         if (deviceType !== null) document.documentElement.dataset.deviceBlocked = 'true';
-        window.deviceGuardResult = { deviceType, isSpoofed, windows11Detection, visitorAgent };
+        window.deviceGuardResult = { deviceType, isSpoofed, windows11Detection };
 
         function whenDomReady(callback) {
             if (document.readyState === 'loading') {

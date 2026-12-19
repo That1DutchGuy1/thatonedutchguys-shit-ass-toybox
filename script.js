@@ -92,7 +92,6 @@ async function detectWindows11() {
 // =========================================
 function getDeviceType() {
     const ua = navigator.userAgent || navigator.vendor || window.opera || '';
-    if (/ChatGPT-User|Claude-User/i.test(ua)) return null;
 
     // Smart fridges (Samsung Family Hub, LG InstaView ThinQ, etc.) run
     // embedded Tizen/webOS browsers. There's no single standardized UA
@@ -145,10 +144,7 @@ function getDeviceType() {
 
 const deviceGuardResult = window.deviceGuardResult;
 const _uaDeviceType    = deviceGuardResult ? deviceGuardResult.deviceType : getDeviceType();
-const visitorAgent     = deviceGuardResult?.visitorAgent || (/ChatGPT-User/i.test(navigator.userAgent)
-    ? 'chatgpt'
-    : /Claude-User/i.test(navigator.userAgent) ? 'claude' : null);
-const _spoofDeviceType = deviceGuardResult ? null : _uaDeviceType === null && !visitorAgent ? getSpoofedDeviceType() : null;
+const _spoofDeviceType = deviceGuardResult ? null : _uaDeviceType === null ? getSpoofedDeviceType() : null;
 // Also honour the ?spoof=1 flag passed by device-guard.js when it
 // bounces a spoofed visitor from a game page back to the hub.
 const _spoofParam      = deviceGuardResult ? false : new URLSearchParams(window.location.search).get('spoof') === '1';
@@ -356,33 +352,10 @@ if (isPhone) {
         window.finishToyboxLoading?.();
     }
 
-    function showAgentContent() {
-        const roast = visitorAgent === 'chatgpt'
-            ? 'CHATGPT-USER, EVEN YOUR ROBOTS NEED DIRECTIONS TO THIS DUMPSTER FIRE.'
-            : 'CLAUDE-USER, CLAUDE SAW THIS TOYBOX AND STILL CHOSE TO READ IT. THAT IS ON YOU.';
-        const message = document.createElement('p');
-        message.className = 'ai-agent-roast';
-        message.textContent = roast;
-        const toysPanel = pageContent?.querySelector('#toys-panel');
-        if (pageContent && toysPanel) pageContent.insertBefore(message, toysPanel);
-
-        splashScreen?.classList.add('splash-hidden');
-        document.body.classList.remove('windows11-warning-active', 'splash-active', 'platform-detection-pending');
-        if (pageContent) pageContent.inert = false;
-        initMemePeeker();
-        shuffleGameCards();
-        window.finishToyboxLoading?.();
-    }
-
     const windows11Detection = deviceGuardResult?.windows11Detection || detectWindows11();
     windows11Detection.then(isWindows11 => {
         setupGameSearch();
         setupProjectSearch();
-
-        if (visitorAgent) {
-            showAgentContent();
-            return;
-        }
 
         if (isWindows11 && sessionStorage.getItem('windows11WarningAccepted') !== 'true') {
             document.body.classList.add('windows11-warning-active');
