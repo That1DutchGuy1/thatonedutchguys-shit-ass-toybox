@@ -105,6 +105,16 @@ body.reduced-motion-blocked #reduced-motion-block {
   object-fit: contain;
 }
 
+.mobile-block-img.console-ban-img {
+  width: auto;
+  max-width: clamp(100px, min(55vmin, 40vh), 480px);
+  max-height: 40vh;
+  aspect-ratio: auto;
+  box-sizing: border-box;
+  border: 3px solid #ff0000;
+  box-shadow: 0 0 6px #ff0000, 0 0 14px rgba(255, 0, 0, 0.7);
+}
+
 .mobile-block-img.tap-bounce {
   animation: mobile-block-img-tap 0.3s ease;
 }

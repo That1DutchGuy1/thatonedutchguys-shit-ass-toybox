@@ -22,8 +22,16 @@
         document.documentElement.dataset.windows11 = String(isWindows11);
     });
 
+    const userAgent = navigator.userAgent || '';
+    const visitorAgent = /\bChatGPT-User\b/i.test(userAgent)
+        ? 'chatgpt'
+        : /\bClaude-User\b/i.test(userAgent) ? 'claude' : null;
+
     function getDeviceType() {
-        const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+        const ua = userAgent || navigator.vendor || window.opera || '';
+        if (visitorAgent) return null;
+        if (/\bXbox\b/i.test(ua)) return 'xbox';
+        if (/\bSteamDeck\b|Valve Steam GameOverlay/i.test(ua)) return 'steamdeck';
 
         // Smart fridges (Samsung Family Hub, LG InstaView ThinQ, etc.) run
         // embedded Tizen/webOS browsers. There's no single standardized UA
@@ -33,6 +41,10 @@
         const isFridgeUA = /family\s*hub|smartfridge|smart\s*fridge|instaview|refrigerator/i.test(ua)
             || (/Tizen/i.test(ua) && /fridge|refrigerator|kitchen/i.test(ua));
         if (isFridgeUA) return 'fridge';
+
+        const isSmartTVUA = /SMART-TV|Tizen|webOS|web0s|SmartTV|wOSBrowser|Google TV|BRAVIA|TCL TV|\bAFT[A-Z0-9]*\b|TitanOS|HbbTV/i.test(ua)
+            || (/SamsungBrowser/i.test(ua) && !/Android|Mobile/i.test(ua));
+        if (isSmartTVUA) return 'smarttv';
 
         // Modern iPadOS (13+) reports itself as "Macintosh" in the UA string,
         // so a real Mac has to be told apart from an iPad using touch support.
@@ -118,18 +130,42 @@
     }
 
     const _uaType    = getDeviceType();
-    const _spoofType = _uaType === null ? getSpoofedDeviceType() : null;
+    const _spoofType = _uaType === null && !visitorAgent ? getSpoofedDeviceType() : null;
     const isHub      = document.currentScript?.dataset.hub === 'true';
     const queryParams = new URLSearchParams(window.location.search);
     const spoofParam = isHub && queryParams.get('spoof') === '1';
+    const tvParam = isHub && !visitorAgent && queryParams.get('tv') === '1';
+    const consoleParam = isHub && !visitorAgent && queryParams.get('console') === '1';
+    const banParam = isHub && !visitorAgent && queryParams.get('ban') === '1';
     const reducedMotionQuery = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-reduced-motion: reduce)')
         : null;
     const prefersReducedMotion = reducedMotionQuery?.matches === true;
     const reducedMotionParam = isHub && queryParams.get('reduced-motion') === '1';
     const shouldShowReducedMotionScreen = isHub && (prefersReducedMotion || reducedMotionParam);
-    const deviceType = _uaType || _spoofType || (spoofParam ? 'phone' : null);
+    const forcedDeviceType = _uaType === null && _spoofType === null
+        ? tvParam ? 'smarttv' : consoleParam ? 'console' : banParam ? 'phone' : null
+        : null;
+    const deviceType = _uaType || _spoofType || forcedDeviceType || (spoofParam ? 'phone' : null);
     const isSpoofed  = (_uaType === null && _spoofType !== null) || spoofParam;
+
+    function updateDeviceBanFlag() {
+        if (!isHub || deviceType === null || isSpoofed || visitorAgent) return;
+
+        const flag = deviceType === 'smarttv' ? 'tv'
+            : deviceType === 'xbox' || deviceType === 'steamdeck' || deviceType === 'console' ? 'console'
+                : 'ban';
+        const deviceFlags = ['tv', 'console', 'ban'];
+        if (queryParams.get(flag) === '1'
+            && deviceFlags.every(deviceFlag => deviceFlag === flag || !queryParams.has(deviceFlag))) return;
+
+        const url = new URL(window.location.href);
+        for (const deviceFlag of deviceFlags) {
+            if (deviceFlag !== flag) url.searchParams.delete(deviceFlag);
+        }
+        url.searchParams.set(flag, '1');
+        window.history.replaceState(window.history.state, '', url);
+    }
 
     function handleReducedMotionChange(event) {
         if (!event.matches || shouldShowReducedMotionScreen) return;
@@ -144,8 +180,9 @@
     }
 
     if (isHub) {
+        updateDeviceBanFlag();
         if (deviceType !== null) document.documentElement.dataset.deviceBlocked = 'true';
-        window.deviceGuardResult = { deviceType, isSpoofed, windows11Detection };
+        window.deviceGuardResult = { deviceType, isSpoofed, windows11Detection, visitorAgent };
 
         function whenDomReady(callback) {
             if (document.readyState === 'loading') {
@@ -263,15 +300,23 @@
             const content = document.createElement('div');
             content.className = 'mobile-block-content';
 
+            const isConsole = ['xbox', 'steamdeck', 'console'].includes(deviceType);
             if (spoofed) {
                 content.append(createBanLine('SPOOFING AS USUAL I SEE?!', 'line-1'));
                 content.append(createBanLine('ROBOTNIK HAS CAUGHT YOUR ASS!', 'line-2'));
+                content.append(createBanLine('YOU THOUGHT YOU COULD JUST SPOOF YOUR USER AGENT, HUH?!', 'line-2'));
 
                 const deviceLine = createBanLine('GET YOUR BITCH ASS OUTTA HERE WITH THAT STUPID ', 'line-2');
                 const deviceWord = document.createElement('span');
                 deviceWord.textContent = deviceType === 'ipad' ? 'IPAD' : deviceType === 'tablet' ? 'TABLET' : 'PHONE';
                 deviceLine.append(deviceWord, ' OF YOURS!');
                 content.append(deviceLine);
+            } else if (isConsole) {
+                const deviceWord = deviceType === 'xbox' ? 'XBOX'
+                    : deviceType === 'steamdeck' ? 'STEAM DECK' : 'CONSOLE';
+                content.append(createBanLine('MAH BOI!!!', 'line-1'));
+                content.append(createBanLine(`THE KING HAS DETECTED THAT YOU'RE ON A ${deviceWord}!`, 'line-2'));
+                content.append(createBanLine('GET THE FUCK OUT!', 'line-2'));
             } else {
                 const firstLine = createBanLine('', 'line-1');
                 firstLine.append('YOU COMMITTED ', document.createElement('br'), ' A SIN!');
@@ -280,6 +325,8 @@
                 const deviceLine = createBanLine('PUT THAT DAMN ', 'line-2');
                 if (deviceType === 'fridge') {
                     deviceLine.textContent = 'SERIOUSLY? A\u00a0GODDAMN SMARTFRIDGE?!';
+                } else if (deviceType === 'smarttv') {
+                    deviceLine.textContent = 'TURN OFF THAT GODDAMN TV YOU LITTLE SHIT!';
                 } else {
                     const deviceWord = document.createElement('span');
                     deviceWord.textContent = deviceType === 'ipad' ? 'IPAD' : deviceType === 'tablet' ? 'TABLET' : 'PHONE';
@@ -292,15 +339,22 @@
 
             const image = document.createElement('img');
             image.className = 'mobile-block-img';
+            if (isConsole) image.classList.add('console-ban-img');
             image.id = spoofed ? 'spoof-block-img' : 'mobile-block-img';
-            image.src = spoofed ? './hub-assets/PingasToy.png' : './hub-assets/splash-img.png';
-            image.alt = spoofed ? "Dr. Robotnik's Pingas face" : 'N64 Mario with a low-poly double barrel shotgun';
+            image.src = spoofed ? './hub-assets/PingasToy.png'
+                : isConsole ? './king-harkinians-personal-chef-simulator/assets/sprites/king-furious.png'
+                    : './hub-assets/splash-img.png';
+            image.alt = spoofed ? "Dr. Robotnik's Pingas face"
+                : isConsole ? 'King Harkinian yelling furiously'
+                    : 'N64 Mario with a low-poly double barrel shotgun';
             content.append(image);
             screen.append(content);
             document.body.classList.add(spoofed ? 'spoof-blocked' : 'mobile-blocked');
             document.body.replaceChildren(screen);
 
-            const soundSrc = spoofed ? './hub-assets/pingas.mp3' : './hub-assets/splash-sound.mp3';
+            const soundSrc = spoofed ? './hub-assets/pingas.mp3'
+                : isConsole ? './king-harkinians-personal-chef-simulator/assets/sounds/king-oh.mp3'
+                    : './hub-assets/splash-sound.mp3';
             const canvas = document.createElement('canvas');
             const context = canvas.getContext('2d', { willReadFrequently: true });
             let hitTestReady = false;
@@ -323,9 +377,11 @@
                 if (context.getImageData(x, y, 1, 1).data[3] === 0) return;
 
                 new Audio(soundSrc).play().catch(() => {});
-                image.classList.remove('tap-bounce');
-                void image.offsetWidth;
-                image.classList.add('tap-bounce');
+                if (!isConsole) {
+                    image.classList.remove('tap-bounce');
+                    void image.offsetWidth;
+                    image.classList.add('tap-bounce');
+                }
             });
             if (image.complete) primeHitTestCanvas();
         }

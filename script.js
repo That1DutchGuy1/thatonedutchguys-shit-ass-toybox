@@ -92,6 +92,7 @@ async function detectWindows11() {
 // =========================================
 function getDeviceType() {
     const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+    if (/ChatGPT-User|Claude-User/i.test(ua)) return null;
 
     // Smart fridges (Samsung Family Hub, LG InstaView ThinQ, etc.) run
     // embedded Tizen/webOS browsers. There's no single standardized UA
@@ -101,6 +102,10 @@ function getDeviceType() {
     const isFridgeUA = /family\s*hub|smartfridge|smart\s*fridge|instaview|refrigerator/i.test(ua)
         || (/Tizen/i.test(ua) && /fridge|refrigerator|kitchen/i.test(ua));
     if (isFridgeUA) return 'fridge';
+
+    const isSmartTVUA = /SMART-TV|Tizen|webOS|web0s|SmartTV|wOSBrowser|Google TV|BRAVIA|TCL TV|\bAFT[A-Z0-9]*\b|TitanOS|HbbTV/i.test(ua)
+        || (/SamsungBrowser/i.test(ua) && !/Android|Mobile/i.test(ua));
+    if (isSmartTVUA) return 'smarttv';
 
     // Modern iPadOS (13+) reports itself as "Macintosh" in the UA string,
     // so a real Mac has to be told apart from an iPad using touch support.
@@ -140,7 +145,10 @@ function getDeviceType() {
 
 const deviceGuardResult = window.deviceGuardResult;
 const _uaDeviceType    = deviceGuardResult ? deviceGuardResult.deviceType : getDeviceType();
-const _spoofDeviceType = deviceGuardResult ? null : _uaDeviceType === null ? getSpoofedDeviceType() : null;
+const visitorAgent     = deviceGuardResult?.visitorAgent || (/ChatGPT-User/i.test(navigator.userAgent)
+    ? 'chatgpt'
+    : /Claude-User/i.test(navigator.userAgent) ? 'claude' : null);
+const _spoofDeviceType = deviceGuardResult ? null : _uaDeviceType === null && !visitorAgent ? getSpoofedDeviceType() : null;
 // Also honour the ?spoof=1 flag passed by device-guard.js when it
 // bounces a spoofed visitor from a game page back to the hub.
 const _spoofParam      = deviceGuardResult ? false : new URLSearchParams(window.location.search).get('spoof') === '1';
@@ -288,6 +296,11 @@ if (isPhone) {
             if (deviceMessageLineEl) {
                 deviceMessageLineEl.textContent = 'SERIOUSLY? A\u00A0GODDAMN SMARTFRIDGE?!';
             }
+        } else if (deviceType === 'smarttv') {
+            const deviceMessageLineEl = document.getElementById('device-message-line');
+            if (deviceMessageLineEl) {
+                deviceMessageLineEl.textContent = 'TURN OFF THAT GODDAMN TV YOU LITTLE SHIT!';
+            }
         } else {
             const deviceWordEl = document.getElementById('device-word');
             if (deviceWordEl) {
@@ -343,10 +356,33 @@ if (isPhone) {
         window.finishToyboxLoading?.();
     }
 
+    function showAgentContent() {
+        const roast = visitorAgent === 'chatgpt'
+            ? 'CHATGPT-USER, EVEN YOUR ROBOTS NEED DIRECTIONS TO THIS DUMPSTER FIRE.'
+            : 'CLAUDE-USER, CLAUDE SAW THIS TOYBOX AND STILL CHOSE TO READ IT. THAT IS ON YOU.';
+        const message = document.createElement('p');
+        message.className = 'ai-agent-roast';
+        message.textContent = roast;
+        const toysPanel = pageContent?.querySelector('#toys-panel');
+        if (pageContent && toysPanel) pageContent.insertBefore(message, toysPanel);
+
+        splashScreen?.classList.add('splash-hidden');
+        document.body.classList.remove('windows11-warning-active', 'splash-active', 'platform-detection-pending');
+        if (pageContent) pageContent.inert = false;
+        initMemePeeker();
+        shuffleGameCards();
+        window.finishToyboxLoading?.();
+    }
+
     const windows11Detection = deviceGuardResult?.windows11Detection || detectWindows11();
     windows11Detection.then(isWindows11 => {
         setupGameSearch();
         setupProjectSearch();
+
+        if (visitorAgent) {
+            showAgentContent();
+            return;
+        }
 
         if (isWindows11 && sessionStorage.getItem('windows11WarningAccepted') !== 'true') {
             document.body.classList.add('windows11-warning-active');
@@ -569,6 +605,8 @@ const BEEG_TOYS = [
     { id: 'i.m. meen', label: 'I.M. MEEN', img: './i-m-meens-book-shred-simulator/assets/images/i-m-meen.png', sounds: ['./i-m-meens-book-shred-simulator/assets/sounds/I-M-Meen-LAUGH.mp3'], overlap: true, cssClass: 'toy-im-meen' },
     { id: 'ganon', label: 'GANON', img: './whack-a-meme/assets/memes/Ganon-CD-i.png', sounds: ['./grand-meme-prix/assets/voicelines/ganon-hit.mp3'], overlap: true, cssClass: 'toy-ganon' },
     { id: 'zelda', label: 'ZELDA', img: './whack-a-meme/assets/memes/Zelda-CD-i.png', sounds: ['./grand-meme-prix/assets/voicelines/zelda-hit.mp3'], overlap: true, cssClass: 'toy-zelda' },
+    { id: 'link', label: 'LINK', img: './king-harkinians-personal-chef-simulator/assets/sprites/Link-CD-i.png', sounds: ['./grand-meme-prix/assets/voicelines/link-hit.mp3'], overlap: true, cssClass: 'toy-link' },
+    { id: 'chocolate-cake', label: 'CHOCOLATE CAKE', img: './hub-assets/chocolate-cake.png', sounds: ['./hub-assets/chocolate-cake.mp3'], overlap: true, cssClass: 'toy-chocolate-cake' },
 ];
 
 function buildToysPanel() {

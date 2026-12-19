@@ -99,6 +99,8 @@
 * I.M. Meen Toy
 * CD-i Ganon Toy
 * CD-i Zelda Toy
+* CD-i Link Toy
+* Michael Rosen's Chocolate Cake Toy
 
 ---
 
@@ -229,9 +231,10 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 <p><strong><font size="4">AYO! The HUB site just got a small new update! 🤯</font></strong></p>
 
 * Added a funny fake privacy policy, just to inform y'all I don't even collect data lol! 😂
-* Added three new toys to the Beeg Toybox panel! 🧸
+* Added more new toys to the Beeg Toybox panel! 🧸
 * Added a small settings menu managed by Morshu! ⚙️
 * Added a ban screen for Reduced Motion users, but not a mean one! 👍🏻
+* Banned even more devices in device-guard.js! 🚫
 
 ---
 

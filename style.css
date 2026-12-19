@@ -51,7 +51,9 @@ body.windows11-warning-active #warning-splash {
 }
 
 .windows11-warning-content {
-  width: 900px;
+  width: min(900px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
   padding: 28px;
   box-sizing: border-box;
   border: 6px ridge #ff0000;
@@ -59,7 +61,7 @@ body.windows11-warning-active #warning-splash {
   box-shadow: 0 0 35px #ff0000;
   font-family: 'Comic Sans MS', sans-serif;
   font-size: 1.4rem;
-  text-shadow: 2px 2px #000;
+  text-shadow: none;
 }
 
 .windows11-warning-content h2 {
@@ -69,31 +71,70 @@ body.windows11-warning-active #warning-splash {
 
 .windows11-warning-content img {
   display: block;
-  width: 530px;
+  width: min(530px, 100%);
   height: auto;
   margin: 0 auto 18px;
   object-fit: contain;
   border: 4px solid #ff0000;
+  box-sizing: border-box;
 }
 
 .windows11-warning-content p {
   margin: 12px 0;
 }
 
-#windows11-warning-continue {
-  margin-top: 18px;
+.windows11-warning-linux-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 32px;
   padding: 14px 24px;
-  border: 3px solid #ff0000;
+  box-sizing: border-box;
+  border: 3px solid #e6a700;
   border-radius: 10px;
-  background: #ff0000;
+  background: linear-gradient(135deg, #fff2a6, #ffbf00 48%, #c77b00);
+  color: #241400;
+  font: bold 1.2rem 'Comic Sans MS', sans-serif;
+  text-decoration: none;
+  text-align: center;
+  white-space: normal;
+}
+
+.windows11-warning-linux-link:hover {
+  background: linear-gradient(135deg, #ffe477, #e99b00 48%, #8f4e00);
   color: #000;
+}
+
+#windows11-warning-continue {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px 24px;
+  box-sizing: border-box;
+  border: 3px solid #a00000;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff5a5a, #e00000 48%, #700000);
+  color: #fff;
   font: bold 1.2rem 'Comic Sans MS', sans-serif;
   cursor: pointer;
+  white-space: normal;
 }
 
 #windows11-warning-continue:hover {
-  background: #000;
-  color: #ff0000;
+  background: linear-gradient(135deg, #e00000, #8b0000 48%, #400000);
+  color: #fff;
+}
+
+.ai-agent-roast {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  border: 3px ridge #ff1744;
+  background: #111;
+  color: #ff5a5a;
+  font: bold 1.2rem 'Comic Sans MS', sans-serif;
+  text-align: center;
 }
 
 #warning-splash {
@@ -605,6 +646,56 @@ body.fullscreen-layout #toys-panel {
 .toy-btn.toy-zelda img {
   animation: zelda-cdi-sarcasm 3.2s ease-in-out infinite;
   transform-origin: 50% 78%;
+}
+
+.toy-btn.toy-link img {
+  animation: link-cdi-sway 1.1s ease-in-out infinite;
+}
+
+.toy-btn.toy-chocolate-cake img {
+  animation: chocolate-cake-jiggle 1.2s ease-in-out infinite;
+}
+
+@keyframes chocolate-cake-jiggle {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1, 1); 
+  }
+  18% { 
+    transform: translate(0, 4px) rotate(-1.5deg) scale(1.07, 0.92); 
+  }
+  36% { 
+    transform: translate(0, -8px) rotate(2deg) scale(0.95, 1.06); 
+  }
+  52% { 
+    transform: translate(-3px, 2px) rotate(-3deg) scale(1.04, 0.96); 
+  }
+  68% { 
+    transform: translate(3px, -2px) rotate(2.5deg) scale(0.98, 1.03); 
+  }
+  84% { 
+    transform: translate(-1px, 1px) rotate(-1deg) scale(1.01, 0.99); 
+  }
+}
+
+@keyframes link-cdi-sway {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1, 1); 
+  }
+  15% { 
+    transform: translate(-3px, 4px) rotate(-4deg) scale(1.06, 0.93); 
+  }
+  38% { 
+    transform: translate(8px, -11px) rotate(9deg) scale(0.95, 1.07); 
+  }
+  52% { 
+    transform: translate(10px, -9px) rotate(11deg) scale(0.97, 1.04); 
+  }
+  70% { 
+    transform: translate(-2px, 3px) rotate(-5deg) scale(1.05, 0.94); 
+  }
+  85% { 
+    transform: translate(3px, -3px) rotate(3deg) scale(0.98, 1.02); 
+  }
 }
 
 @keyframes im-meen-book-rage {
