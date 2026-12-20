@@ -37,6 +37,7 @@ const CHARACTERS = [
   { name: "Hotel Mario", img: "./assets/characters/Hotel-Mario.png", color: 0xFF0000, lightbarColor: 0xFF0000, voicelines: ['assets/voicelines/hotel-mario-hit.mp3', 'assets/voicelines/hotel-mario-win.mp3', 'assets/voicelines/hotel-mario-lose.mp3'] }, // red
   { name: "Impa", img: "./assets/characters/Impa.png", color: 0x1830d0, lightbarColor: 0x141478, voicelines: ['assets/voicelines/impa-hit.mp3', 'assets/voicelines/impa-win.mp3', 'assets/voicelines/impa-lose.mp3'] }, // blue
   { name: "Lord Kiro", img: "./assets/characters/Lord-Kiro.png", color: 0x98511d, lightbarColor: 0x593314, voicelines: ['assets/voicelines/lord-kiro-hit.mp3', 'assets/voicelines/lord-kiro-win.mp3', 'assets/voicelines/lord-kiro-lose.mp3'] }, // brown
+  { name: "Max Verstappen", img: "./assets/characters/Max-Verstappen.png", color: 0x001E5A, lightbarColor: 0x3671C6, voicelines: ['assets/voicelines/max-verstappen-hit.mp3', 'assets/voicelines/max-verstappen-win.mp3', 'assets/voicelines/max-verstappen-lose.mp3'] } // redbull blue
 ];
 
 // =============================================
@@ -79,10 +80,17 @@ const HALL_OF_MEMES = [
 // =============================================
 const SETTINGS_KEY = 'gmp_settings_v1';
 const settings = (() => {
-  const defaults = { musicVol: 35, sfxVol: 70, voicelineVol: 100, shadows: false };
+  const defaults = { musicVol: 100, sfxVol: 100, voicelineVol: 100, shadows: false };
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
-    return Object.assign({}, defaults, saved);
+    const settings = Object.assign({}, defaults, saved);
+    const migratedDefaults = saved?.musicVol === 35 || saved?.sfxVol === 70;
+    if (saved?.musicVol === 35) settings.musicVol = defaults.musicVol;
+    if (saved?.sfxVol === 70) settings.sfxVol = defaults.sfxVol;
+    if (migratedDefaults) {
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {}
+    }
+    return settings;
   } catch { return { ...defaults }; }
 })();
 
@@ -183,8 +191,8 @@ function closeSettings() {
 }
 
 function resetSettings() {
-  settings.musicVol     = 35;
-  settings.sfxVol       = 70;
+  settings.musicVol     = 100;
+  settings.sfxVol       = 100;
   settings.voicelineVol = 100;
   settings.shadows      = false;
 
@@ -1400,7 +1408,14 @@ updateCharUI();
 })();
 
 // =============================================
-const AVAILABLE_TRACKS = [ForestStadium, BeachGetaway, TwistyTunnels, JungleTour];
+const AVAILABLE_TRACKS = [ForestStadium, BeachGetaway, SeasideSpeedway, TwistyTunnels, JungleTour];
+const TRACK_PREVIEW_IMAGES = [
+  { track: ForestStadium, src: './assets/track-previews/forest-stadium.jpg' },
+  { track: BeachGetaway, src: './assets/track-previews/beach-getaway.jpg' },
+  { track: SeasideSpeedway, src: './assets/track-previews/seaside-speedway.jpg' },
+  { track: TwistyTunnels, src: './assets/track-previews/twisty-tunnels.jpg' },
+  { track: JungleTour, src: './assets/track-previews/jungle-tour.jpg' }
+];
 let ACTIVE_TRACK = ForestStadium;
 let selectedCC = 100;
 
@@ -1440,53 +1455,58 @@ function updateTrackLapLabels() {
   });
 }
 
-function renderTrackOptions() {
-  const options = document.getElementById('trackOptions');
-  options.replaceChildren(...AVAILABLE_TRACKS.map(track => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = `track-option${track === ACTIVE_TRACK ? ' selected' : ''}`;
-    button.setAttribute('aria-pressed', String(track === ACTIVE_TRACK));
+function renderTrackOptions(direction = 0) {
+  const trackIndex = Math.max(0, AVAILABLE_TRACKS.indexOf(ACTIVE_TRACK));
+  const preview = TRACK_PREVIEW_IMAGES.find(entry => entry.track === ACTIVE_TRACK);
+  const card = document.getElementById('trackCard');
+  const image = document.getElementById('trackPreviewImage');
+  const placeholder = document.getElementById('trackPreviewPlaceholder');
+  const previousTrack = AVAILABLE_TRACKS[(trackIndex - 1 + AVAILABLE_TRACKS.length) % AVAILABLE_TRACKS.length];
+  const nextTrack = AVAILABLE_TRACKS[(trackIndex + 1) % AVAILABLE_TRACKS.length];
 
-    const icon = document.createElement('span');
-    icon.className = 'track-option-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = '🏁';
+  document.getElementById('trackCardName').textContent = ACTIVE_TRACK.name;
+  document.getElementById('trackCardIndex').textContent =
+    `TRACK ${String(trackIndex + 1).padStart(2, '0')} / ${String(AVAILABLE_TRACKS.length).padStart(2, '0')}`;
+  document.getElementById('previousTrackBtn').setAttribute('aria-label', `Previous track: ${previousTrack.name}`);
+  document.getElementById('nextTrackBtn').setAttribute('aria-label', `Next track: ${nextTrack.name}`);
 
-    const info = document.createElement('span');
-    info.className = 'track-option-info';
-    const name = document.createElement('span');
-    name.className = 'track-option-name';
-    name.textContent = track.name;
-    const meta = document.createElement('span');
-    meta.className = 'track-option-meta';
-    meta.textContent = `${track.totalLaps} laps`;
-    info.append(name, meta);
+  card.classList.remove('slide-from-left', 'slide-from-right');
+  if (direction) {
+    void card.offsetWidth;
+    card.classList.add(direction > 0 ? 'slide-from-right' : 'slide-from-left');
+  }
 
-    const check = document.createElement('span');
-    check.className = 'track-option-check';
-    check.setAttribute('aria-hidden', 'true');
-    check.textContent = track === ACTIVE_TRACK ? '✓' : '';
+  if (preview) {
+    image.src = preview.src;
+    image.alt = `${ACTIVE_TRACK.name} track preview`;
+    image.hidden = false;
+    placeholder.hidden = true;
+    image.onerror = () => {
+      if (image.getAttribute('src') !== preview.src) return;
+      image.hidden = true;
+      placeholder.hidden = false;
+    };
+  } else {
+    image.removeAttribute('src');
+    image.alt = '';
+    image.hidden = true;
+    image.onerror = null;
+    placeholder.hidden = false;
+  }
 
-    button.append(icon, info, check);
-    button.addEventListener('click', () => {
-      ACTIVE_TRACK = track;
-      refreshTrackAudioEcho();
-      updateTrackLapLabels();
-      renderTrackOptions();
-      if (gamepadMenuContext?.id === 'screenTrackSelect') {
-        setGamepadMenuFocus(
-          document.querySelector('#trackOptions .track-option.selected'),
-          gamepadMenuContext
-        );
-      }
-    });
-    return button;
-  }));
+  updateTrackLapLabels();
+}
+
+function changeTrackSelection(direction) {
+  if (direction !== -1 && direction !== 1) return;
+  const currentIndex = Math.max(0, AVAILABLE_TRACKS.indexOf(ACTIVE_TRACK));
+  const nextIndex = (currentIndex + direction + AVAILABLE_TRACKS.length) % AVAILABLE_TRACKS.length;
+  ACTIVE_TRACK = AVAILABLE_TRACKS[nextIndex];
+  refreshTrackAudioEcho();
+  renderTrackOptions(direction);
 }
 
 renderTrackOptions();
-updateTrackLapLabels();
 
 // =============================================
 // GAME STATE
@@ -1494,6 +1514,9 @@ updateTrackLapLabels();
 let scenes = [], cameras = [], renderers = [], players = [];
 let raceRunning = false;
 let racePaused = false;
+let raceStarting = false;
+let cinematicPreviewActive = false;
+let activeRaceLoadingManager = null;
 let viewportResizeFrame = null;
 let pauseStart = 0;   // timestamp when pause began (for adjusting raceStart)
 let raceStart = 0;
@@ -1508,17 +1531,119 @@ const TINY_KART_COLLISION_SCALE = 0.5;
 let finishSplashQueue = [];
 let finishSplashTimer = null;
 
+function getRaceLoadingManager() {
+  return activeRaceLoadingManager || THREE.DefaultLoadingManager;
+}
+
+function trackRaceImageLoad(image, src) {
+  if (!activeRaceLoadingManager) return;
+  const manager = activeRaceLoadingManager;
+  manager.itemStart(src);
+  let completed = false;
+  const finish = failed => {
+    if (completed) return;
+    completed = true;
+    if (failed) manager.itemError(src);
+    manager.itemEnd(src);
+  };
+  image.addEventListener('load', () => finish(false), { once: true });
+  image.addEventListener('error', () => finish(true), { once: true });
+}
+
+function setRaceLoadingMessage(message) {
+  const status = document.getElementById('raceLoadingText');
+  if (status) status.textContent = message;
+}
+
+const RACE_LOADING_QUIPS = [
+  'Splicing the source clip into the racing line…',
+  'Adding one unnecessary echo to the pit crew…',
+  'Doge is checking the racing line. Much apex. Very speed.',
+  'Rewinding the source clip. The CPU blinked and missed it.',
+  'Uploading memes to the kart engine… please hold the pingas.',
+  'The edit timeline is arguing with the item boxes…',
+  'Removing the black bars from reality…',
+  'Synchronizing tire squeals to the YTP beat…',
+  'Morshu is counting the item boxes. Lamp oil not included.',
+  'Deep-frying the replay. Resolution may become a suggestion.',
+  'The meme department has misplaced the fast-forward button.',
+  'Rendering a dramatic reaction face for the starting grid…',
+  'Convincing King Harkinian to stop eating dinner while driving…',
+  'Mayor Cravendish is considering this race to be illegal',
+  'Starting Windows Movie Maker to create a promotional video…'
+];
+
+function shuffleRaceLoadingItems(items) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swapIndex]] = [items[swapIndex], items[index]];
+  }
+  return items;
+}
+
+function populateRaceLoadingMemes() {
+  const stage = document.getElementById('raceLoadingMemes');
+  if (!stage) return;
+
+  const resolveSource = source => new URL(source, document.baseURI).href;
+  const alreadyLoaded = Array.from(document.querySelectorAll('#mainMenu .meme-floater'))
+    .filter(image => image.complete && image.naturalWidth > 0)
+    .map(image => resolveSource(image.currentSrc || image.src));
+  const sources = [...new Set(alreadyLoaded)];
+  const remainingSources = shuffleRaceLoadingItems(
+    HALL_OF_MEMES.map(meme => resolveSource(meme.img)).filter(source => !sources.includes(source))
+  );
+  sources.push(...remainingSources.slice(0, Math.max(0, 5 - sources.length)));
+
+  stage.replaceChildren();
+  shuffleRaceLoadingItems(sources).slice(0, 5).forEach(source => {
+    const image = document.createElement('img');
+    image.className = 'race-loading-meme';
+    image.src = source;
+    image.alt = '';
+    stage.appendChild(image);
+  });
+}
+
+function startRaceLoadingQuips() {
+  const quip = document.getElementById('raceLoadingQuip');
+  if (!quip) return () => {};
+
+  const messages = shuffleRaceLoadingItems([...RACE_LOADING_QUIPS]);
+  let messageIndex = 0;
+  const showNextMessage = () => {
+    quip.textContent = messages[messageIndex % messages.length];
+    messageIndex++;
+    quip.classList.remove('is-changing');
+    void quip.offsetWidth;
+    quip.classList.add('is-changing');
+  };
+  showNextMessage();
+  const timer = setInterval(showNextMessage, 2200);
+  return () => {
+    clearInterval(timer);
+    quip.classList.remove('is-changing');
+  };
+}
+
+function waitForTransition(duration) {
+  return new Promise(resolve => setTimeout(resolve, duration));
+}
+
 function resizeGameViewport() {
   if (renderers.length === 0 || cameras.length === 0) return;
 
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
-  const isSplitScreen = renderers.length > 1;
+  const isSplitScreen = renderers.length > 1 && !cinematicPreviewActive;
   const viewWidth = isSplitScreen ? viewportWidth / 2 : viewportWidth;
   const pixelRatio = window.devicePixelRatio || 1;
 
   renderers.forEach((renderer, index) => {
     const canvas = renderer.domElement;
+    const hiddenForPreview = cinematicPreviewActive && index > 0;
+    canvas.style.display = hiddenForPreview ? 'none' : '';
+    if (hiddenForPreview) return;
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(viewWidth, viewportHeight);
     canvas.style.width = `${viewWidth}px`;
@@ -1529,6 +1654,8 @@ function resizeGameViewport() {
     camera.aspect = viewWidth / viewportHeight;
     camera.updateProjectionMatrix();
   });
+  const divider = document.getElementById('divider');
+  if (divider) divider.style.display = isSplitScreen ? 'block' : 'none';
 }
 
 function scheduleGameViewportResize() {
@@ -1772,6 +1899,10 @@ let gameMode_dev = false;       // true when the actual race is running in dev m
 let devFreecam   = false;       // 9 key toggle
 let devDebugMenu = false;       // 8 key toggle
 let devHudHidden = false;       // 7 key toggle
+const DEV_COORDINATE_COPY_HOLD_MS = 3000;
+let _devCoordinateCopyHoldTimer = null;
+let _devCoordinateCopyHoldStartedAt = 0;
+let _devCoordinateCopyStatus = 'Hold 7 for 3 seconds to copy';
 let devModeTimer = 0;           // seconds spent in dev mode race, counting up
 let devFreecamYaw   = 0;        // freecam look horizontal
 let devFreecamPitch = -0.3;     // freecam look vertical (slight downward default)
@@ -1820,7 +1951,7 @@ function showDevUnlockFlash() {
   // Flash banner
   const flash = document.createElement('div');
   flash.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:500;pointer-events:none;';
-  flash.innerHTML = '<div style="font-family:\'Comic Sans MS\',cursive;font-size:52px;color:#00ff88;text-shadow:3px 3px 0 #000,0 0 30px #00ff88;animation:devFlash 1.8s ease-out forwards;padding:20px 40px;background:rgba(0,0,0,0.7);border-radius:12px;border:3px solid #00ff88;">🔧 DEV MODE UNLOCKED</div>';
+  flash.innerHTML = '<div style="font-family:\'ComicSans\';font-size:52px;color:#00ff88;text-shadow:3px 3px 0 #000,0 0 30px #00ff88;animation:devFlash 1.8s ease-out forwards;padding:20px 40px;background:rgba(0,0,0,0.7);border-radius:12px;border:3px solid #00ff88;">🔧 DEV MODE UNLOCKED</div>';
   document.body.appendChild(flash);
   const style = document.createElement('style');
   style.textContent = '@keyframes devFlash{0%{opacity:0;transform:scale(0.6)}20%{opacity:1;transform:scale(1.05)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}';
@@ -2038,6 +2169,7 @@ function goBackWithGamepad() {
 }
 
 function updateGamepadMenuNavigation() {
+  if (raceStarting) return;
   const pad = getConnectedGamepads()[0];
   if (!pad) {
     setGamepadMenuFocus(null, null);
@@ -2053,7 +2185,7 @@ function updateGamepadMenuNavigation() {
   if (!items.length) return;
   if (gamepadMenuContext !== context || !items.includes(gamepadMenuFocus)) {
     const selectedItem = context.id === 'screenTrackSelect'
-      ? context.querySelector('.track-option.selected')
+      ? context.querySelector('#nextTrackBtn')
       : context.id === 'screenCCSelect'
         ? context.querySelector('.cc-option.selected')
         : null;
@@ -2326,6 +2458,93 @@ function getDevDebugEl() {
   return el;
 }
 
+function copyTextWithLegacyClipboard(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch (error) {
+    console.error('Legacy clipboard copy failed', error);
+  }
+  textarea.remove();
+  return copied;
+}
+
+function copyDevCoordinatesToClipboard() {
+  if (!gameMode_dev || !raceRunning) return;
+  const position = devFreecam ? _devCamPos : players[0]?.kart?.position;
+  if (!position) {
+    _devCoordinateCopyStatus = 'Player coordinates unavailable';
+    updateDevDebugOverlay();
+    return;
+  }
+
+  const coordinates = [position.x, position.y, position.z]
+    .map(value => value.toFixed(2))
+    .join(', ');
+  _devCoordinateCopyStatus = 'Copying coordinates…';
+  updateDevDebugOverlay();
+
+  let copyPromise;
+  if (navigator.clipboard?.writeText) {
+    try {
+      copyPromise = navigator.clipboard.writeText(coordinates);
+    } catch (error) {
+      console.error('Clipboard API copy failed', error);
+      copyPromise = Promise.resolve(copyTextWithLegacyClipboard(coordinates));
+    }
+    copyPromise = Promise.resolve(copyPromise).then(
+      () => true,
+      error => {
+        console.error('Clipboard API copy failed', error);
+        return copyTextWithLegacyClipboard(coordinates);
+      }
+    );
+  } else {
+    copyPromise = Promise.resolve(copyTextWithLegacyClipboard(coordinates));
+  }
+
+  copyPromise.then(copied => {
+    _devCoordinateCopyStatus = copied
+      ? 'Coordinates copied to clipboard'
+      : 'Clipboard copy failed';
+    if (!copied) console.error('Unable to copy dev-mode coordinates to the clipboard');
+    updateDevDebugOverlay();
+  }, error => {
+    console.error('Clipboard copy failed', error);
+    _devCoordinateCopyStatus = 'Clipboard copy failed';
+    updateDevDebugOverlay();
+  });
+}
+
+function startDevCoordinateCopyHold() {
+  if (_devCoordinateCopyHoldTimer !== null) return;
+  _devCoordinateCopyHoldStartedAt = performance.now();
+  _devCoordinateCopyHoldTimer = setTimeout(() => {
+    _devCoordinateCopyHoldTimer = null;
+    _devCoordinateCopyHoldStartedAt = 0;
+    if (gameMode_dev && raceRunning) copyDevCoordinatesToClipboard();
+  }, DEV_COORDINATE_COPY_HOLD_MS);
+}
+
+function cancelDevCoordinateCopyHold() {
+  if (_devCoordinateCopyHoldTimer === null) return;
+  clearTimeout(_devCoordinateCopyHoldTimer);
+  _devCoordinateCopyHoldTimer = null;
+  _devCoordinateCopyHoldStartedAt = 0;
+}
+
+window.addEventListener('blur', cancelDevCoordinateCopyHold);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) cancelDevCoordinateCopyHold();
+});
+
 function updateDevDebugOverlay() {
   const el = getDevDebugEl();
   if (!devDebugMenu || !gameMode_dev) { el.style.display = 'none'; return; }
@@ -2337,6 +2556,13 @@ function updateDevDebugOverlay() {
   const input = soloInputMethod;
   const mins  = Math.floor(devModeTimer / 60).toString().padStart(2, '0');
   const secs  = (devModeTimer % 60).toFixed(2).padStart(5, '0');
+  const coordinatePosition = devFreecam ? _devCamPos : p?.kart?.position;
+  const coordinateValues = coordinatePosition
+    ? `X: ${coordinatePosition.x.toFixed(2)} &nbsp; Y: ${coordinatePosition.y.toFixed(2)} &nbsp; Z: ${coordinatePosition.z.toFixed(2)}`
+    : 'Unavailable';
+  const coordinateHoldStatus = _devCoordinateCopyHoldStartedAt
+    ? `Hold 7: ${(Math.min(DEV_COORDINATE_COPY_HOLD_MS, performance.now() - _devCoordinateCopyHoldStartedAt) / 1000).toFixed(1)} / 3.0s`
+    : _devCoordinateCopyStatus;
   const colorHex  = '#' + char.color.toString(16).padStart(6, '0');
   const lbHex     = '#' + char.lightbarColor.toString(16).padStart(6, '0');
   const imgFile   = char.img.split('/').pop();
@@ -2375,6 +2601,8 @@ function updateDevDebugOverlay() {
     `<span style="color:#aaa">Lightbar:</span> <span style="color:${lbHex}">■</span> <b>${lbHex}</b>`,
     `<span style="color:#aaa">Input:</span> <b>${input}</b>`,
     `<span style="color:#aaa">Dev time:</span> <b>${mins}:${secs}</b>`,
+    `<span class="dev-debug-coordinates"><b>${devFreecam ? 'Freecam' : 'Player'} coordinates</b><br>${coordinateValues}</span>`,
+    `<span class="dev-debug-copy-status">${coordinateHoldStatus}</span>`,
     devFreecam ? '<span style="color:#FFD700">📷 FREECAM (9 to exit)</span>' : '',
     devHudHidden ? '<span style="color:#ff8888">👁 HUD HIDDEN (7 to restore)</span>' : '',
     peelLines.length ? '<b style="color:#FFD700;margin-top:4px">🍌 Banana Peels (' + peelLines.length + ')</b>' : '',
@@ -2458,6 +2686,67 @@ function initAudioContext() {
   sfxMasterGain = audioCtx.createGain();
   sfxMasterGain.gain.value = settings.sfxVol / 100;
   routeTrackAudio(sfxMasterGain, audioCtx.destination);
+}
+
+async function loadTrackPreviewAudio() {
+  const element = document.createElement('audio');
+  element.preload = 'auto';
+  element.src = 'assets/music/track-preview.mp3';
+  const playback = { element, source: routeMediaAudio(element) };
+  document.body.appendChild(element);
+
+  try {
+    await new Promise((resolve, reject) => {
+      if (element.readyState >= 4) {
+        resolve();
+        return;
+      }
+      element.addEventListener('canplaythrough', resolve, { once: true });
+      element.addEventListener('error', () => {
+        reject(new Error('The track preview audio could not be loaded'));
+      }, { once: true });
+      element.load();
+    });
+  } catch (error) {
+    disposeTrackPreviewAudio(playback);
+    throw error;
+  }
+  return playback;
+}
+
+function disposeTrackPreviewAudio(playback) {
+  if (!playback) return;
+  playback.element.pause();
+  releaseTrackAudio(playback.source);
+  mediaAudioSources.delete(playback.element);
+  playback.element.remove();
+}
+
+async function startTrackPreviewAudio(playback) {
+  if (!playback) return null;
+  await audioCtx.resume();
+  playback.element.currentTime = 0;
+  playback.element.volume = settings.musicVol / 100;
+  await playback.element.play();
+  return playback;
+}
+
+function fadeOutTrackPreviewAudio(playback, duration) {
+  if (!playback) return;
+  const startedAt = performance.now();
+  const initialVolume = playback.element.volume;
+
+  function fade(now) {
+    const progress = Math.min(1, (now - startedAt) / (duration * 1000));
+    playback.element.volume = initialVolume * (1 - progress);
+    if (progress < 1) {
+      requestAnimationFrame(fade);
+      return;
+    }
+    disposeTrackPreviewAudio(playback);
+  }
+
+  requestAnimationFrame(fade);
 }
 
 // Build one engine voice. Returns an object with an update(speed) method and a stop() method.
@@ -2799,7 +3088,7 @@ function getItemBoxTexture() {
   ctx.strokeRect(6, 6, 52, 52);
   // Question mark
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 38px Arial';
+  ctx.font = 'bold 38px ComicSans';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('?', 32, 34);
@@ -2928,6 +3217,13 @@ function makeBulletBillModel() {
 function buildKart(charIndex, scene) {
   const char = CHARACTERS[charIndex];
   const group = new THREE.Group();
+  const configureNearestTexture = texture => {
+    texture.magFilter = THREE.NearestFilter;
+    texture.minFilter = THREE.NearestFilter;
+    texture.generateMipmaps = false;
+    texture.needsUpdate = true;
+    return texture;
+  };
 
   const bodyMat     = new THREE.MeshLambertMaterial({ color: char.color });
   const bodyDarkMat = new THREE.MeshLambertMaterial({ color: 0x111111 });  // cockpit surround / sidepod accent
@@ -3039,16 +3335,19 @@ function buildKart(charIndex, scene) {
 
   // Comic Sans initials for the front wing.
   const initialCanvas = document.createElement('canvas');
-  initialCanvas.width  = 128;
-  initialCanvas.height = 128;
+  const initialCanvasSize = 128;
+  const initialTextureScale = 2;
+  initialCanvas.width  = initialCanvasSize * initialTextureScale;
+  initialCanvas.height = initialCanvasSize * initialTextureScale;
   const ictx = initialCanvas.getContext('2d');
-  ictx.clearRect(0, 0, 128, 128);
-  ictx.font = 'bold 88px "Comic Sans MS", "Comic Sans", cursive';
+  ictx.scale(initialTextureScale, initialTextureScale);
+  ictx.clearRect(0, 0, initialCanvasSize, initialCanvasSize);
+  ictx.font = 'bold 88px ComicSans';
   ictx.fillStyle = '#111111';
   ictx.textAlign = 'center';
   ictx.textBaseline = 'middle';
-  ictx.fillText(char.name.charAt(0).toUpperCase(), 64, 64);
-  const initialTex = new THREE.CanvasTexture(initialCanvas);
+  ictx.fillText(char.name.charAt(0).toUpperCase(), initialCanvasSize / 2, initialCanvasSize / 2);
+  const initialTex = configureNearestTexture(new THREE.CanvasTexture(initialCanvas));
   const initialMat = new THREE.MeshBasicMaterial({ map: initialTex, transparent: true, depthWrite: false });
   function makeInitialPlane(size) {
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(size, size), initialMat);
@@ -3062,11 +3361,15 @@ function buildKart(charIndex, scene) {
   }
 
   const nameCanvas = document.createElement('canvas');
-  nameCanvas.width = 512;
-  nameCanvas.height = 128;
+  const nameCanvasWidth = 512;
+  const nameCanvasHeight = 128;
+  const nameTextureScale = 2;
+  nameCanvas.width = nameCanvasWidth * nameTextureScale;
+  nameCanvas.height = nameCanvasHeight * nameTextureScale;
   const nameCtx = nameCanvas.getContext('2d');
-  nameCtx.clearRect(0, 0, nameCanvas.width, nameCanvas.height);
-  const nameFontFamily = '"Comic Sans MS", "Comic Sans", cursive';
+  nameCtx.scale(nameTextureScale, nameTextureScale);
+  nameCtx.clearRect(0, 0, nameCanvasWidth, nameCanvasHeight);
+  const nameFontFamily = 'ComicSans';
   let nameFontSize = 88;
   nameCtx.font = `bold ${nameFontSize}px ${nameFontFamily}`;
   const nameWidth = nameCtx.measureText(char.name).width;
@@ -3077,8 +3380,8 @@ function buildKart(charIndex, scene) {
   nameCtx.fillStyle = '#111111';
   nameCtx.textAlign = 'center';
   nameCtx.textBaseline = 'middle';
-  nameCtx.fillText(char.name, nameCanvas.width / 2, nameCanvas.height / 2);
-  const nameTex = new THREE.CanvasTexture(nameCanvas);
+  nameCtx.fillText(char.name, nameCanvasWidth / 2, nameCanvasHeight / 2);
+  const nameTex = configureNearestTexture(new THREE.CanvasTexture(nameCanvas));
   const nameMat = new THREE.MeshBasicMaterial({ map: nameTex, transparent: true, depthWrite: false });
 
   // Front fairing — slopes up from nose to cockpit (purely visual wedge)
@@ -3329,10 +3632,18 @@ function buildKart(charIndex, scene) {
 
   // 2D sprite character
   const spriteCanvas = document.createElement('canvas');
-  spriteCanvas.width = 128; spriteCanvas.height = 128;
+  const spriteCanvasSize = 128;
+  const spriteTextureScale = 2;
+  spriteCanvas.width = spriteCanvasSize * spriteTextureScale;
+  spriteCanvas.height = spriteCanvasSize * spriteTextureScale;
   const ctx = spriteCanvas.getContext('2d');
-  const spriteTex = new THREE.CanvasTexture(spriteCanvas);
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: spriteTex, transparent: true }));
+  ctx.scale(spriteTextureScale, spriteTextureScale);
+  const spriteTex = configureNearestTexture(new THREE.CanvasTexture(spriteCanvas));
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: spriteTex,
+    transparent: true,
+    color: ACTIVE_TRACK.spriteTint ?? 0xffffff,
+  }));
   sprite.scale.set(2.2, 2.2, 1);
   sprite.position.set(0, 1.6, 0.3);
   group.add(sprite);
@@ -3341,20 +3652,22 @@ function buildKart(charIndex, scene) {
 
   const img = new Image();
   img.crossOrigin = '';
+  trackRaceImageLoad(img, char.img);
   img.onload = () => {
-    ctx.clearRect(0,0,128,128);
+    ctx.clearRect(0, 0, spriteCanvasSize, spriteCanvasSize);
     const aspect = img.width / img.height;
     let dw = 120, dh = 120;
     if (aspect > 1) dh = dw / aspect;
     else dw = dh * aspect;
-    ctx.drawImage(img, (128-dw)/2, (128-dh)/2, dw, dh);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, (spriteCanvasSize-dw)/2, (spriteCanvasSize-dh)/2, dw, dh);
     spriteTex.needsUpdate = true;
   };
   img.onerror = () => {
     ctx.fillStyle = '#' + char.color.toString(16).padStart(6,'0');
     ctx.fillRect(10,10,108,108);
     ctx.fillStyle = '#fff';
-    ctx.font = '64px Arial';
+    ctx.font = '64px ComicSans';
     ctx.textAlign = 'center';
     ctx.fillText('?', 64, 80);
     spriteTex.needsUpdate = true;
@@ -5556,12 +5869,18 @@ document.addEventListener('keydown', e => {
       e.preventDefault();
     }
     if (e.code === 'Digit7') {
-      toggleDevHud();
+      if (!e.repeat) {
+        toggleDevHud();
+        startDevCoordinateCopyHold();
+      }
       e.preventDefault();
     }
   }
 });
-document.addEventListener('keyup', e => { keys[e.code] = false; });
+document.addEventListener('keyup', e => {
+  keys[e.code] = false;
+  if (e.code === 'Digit7') cancelDevCoordinateCopyHold();
+});
 
 const P1_KEYS = { forward:'KeyW', back:'KeyS', left:'KeyA', right:'KeyD', item:'Space', lookBack:'ShiftLeft' };
 const P2_KEYS = { forward:'ArrowUp', back:'ArrowDown', left:'ArrowLeft', right:'ArrowRight', item:'ShiftRight', lookBack:'Numpad0' };
@@ -6557,9 +6876,172 @@ function updateItemBoxes(delta) {
 // =============================================
 // RACE SETUP & START
 // =============================================
+async function playTrackPreview(spawnOrigin, totalDrivers, onFirstFrame) {
+  const shots = ACTIVE_TRACK.previewShots;
+  if (!Array.isArray(shots) || shots.length !== 3) {
+    throw new Error(`Track "${ACTIVE_TRACK.name}" must define exactly three preview shots`);
+  }
+
+  const duration = 12000;
+  const curve = ACTIVE_TRACK.curve;
+  const camera = cameras[0];
+  const wrapTrackT = value => ((value % 1) + 1) % 1;
+  const introTangent = curve.getTangent(0).normalize();
+  const introSide = new THREE.Vector3(-introTangent.z, 0, introTangent.x);
+  const backDistance = Math.max(18, Math.ceil(totalDrivers / 2) * 4.5 + 11);
+  const introStartPosition = spawnOrigin.clone()
+    .addScaledVector(introTangent, -backDistance)
+    .addScaledVector(introSide, -8)
+    .add(new THREE.Vector3(0, 9, 0));
+  const introEndPosition = spawnOrigin.clone()
+    .addScaledVector(introTangent, 27)
+    .addScaledVector(introSide, -6)
+    .add(new THREE.Vector3(0, 5.5, 0));
+  const introStartTarget = spawnOrigin.clone()
+    .addScaledVector(introTangent, 4)
+    .add(new THREE.Vector3(0, 1.5, 0));
+  const introEndTarget = curve.getPoint(0.065)
+    .add(new THREE.Vector3(0, 1.5, 0));
+
+  const finalStartPosition = spawnOrigin.clone()
+    .addScaledVector(introTangent, 20)
+    .addScaledVector(introSide, 11)
+    .add(new THREE.Vector3(0, ACTIVE_TRACK.previewFinalStartHeight ?? 24, 0));
+  const finalEndPosition = spawnOrigin.clone()
+    .addScaledVector(introTangent, 15)
+    .addScaledVector(introSide, 8)
+    .add(new THREE.Vector3(0, ACTIVE_TRACK.previewFinalEndHeight ?? 6, 0));
+  const gridCenterBackOffset = Math.floor((totalDrivers - 1) / 2) * 2.25;
+  const finalTarget = spawnOrigin.clone()
+    .addScaledVector(introTangent, -gridCenterBackOffset)
+    .add(new THREE.Vector3(0, 1.4, 0));
+
+  function easeInOut(value) {
+    return value * value * (3 - 2 * value);
+  }
+
+  function applyTrackShot(shot, progress) {
+    const travelT = shot.t + (shot.travel || 0) * progress;
+    const centerT = wrapTrackT(travelT);
+    const point = curve.getPoint(centerT);
+    const tangent = curve.getTangent(centerT).normalize();
+    const perpendicular = new THREE.Vector3(-tangent.z, 0, tangent.x);
+    const position = point.clone()
+      .addScaledVector(perpendicular, shot.side)
+      .addScaledVector(tangent, shot.back)
+      .add(new THREE.Vector3(0, shot.height, 0));
+    const targetT = wrapTrackT(centerT + (shot.lookAhead || 0) + (shot.pan || 0) * (progress - 0.5));
+    const target = curve.getPoint(targetT).add(new THREE.Vector3(0, shot.targetHeight || 1.5, 0));
+    camera.position.copy(position);
+    camera.lookAt(target);
+  }
+
+  return new Promise(resolve => {
+    const startedAt = performance.now();
+    let previousFrameAt = startedAt;
+    let firstFrameRendered = false;
+
+    function renderFrame(now) {
+      const elapsed = Math.min(now - startedAt, duration);
+      const delta = Math.min((now - previousFrameAt) / 1000, 0.05);
+      previousFrameAt = now;
+
+      if (elapsed < 2200) {
+        const progress = easeInOut(elapsed / 2200);
+        camera.position.copy(introStartPosition).lerp(introEndPosition, progress);
+        camera.lookAt(introStartTarget.clone().lerp(introEndTarget, progress));
+      } else if (elapsed < 4000) {
+        applyTrackShot(shots[0], (elapsed - 2200) / 1800);
+      } else if (elapsed < 6600) {
+        applyTrackShot(shots[1], (elapsed - 4000) / 2600);
+      } else if (elapsed < 9000) {
+        applyTrackShot(shots[2], (elapsed - 6600) / 2400);
+      } else {
+        const progress = easeInOut((elapsed - 9000) / 3000);
+        camera.position.copy(finalStartPosition).lerp(finalEndPosition, progress);
+        camera.lookAt(finalTarget);
+      }
+
+      if (typeof ACTIVE_TRACK.update === 'function') ACTIVE_TRACK.update(delta);
+      scenes.forEach(scene => {
+        scene.children.forEach(object => {
+          if (object._spin) object.rotation.y += delta * object._spin;
+        });
+      });
+      renderers[0].render(scenes[0], camera);
+      if (!firstFrameRendered) {
+        firstFrameRendered = true;
+        onFirstFrame?.();
+      }
+
+      if (elapsed < duration) requestAnimationFrame(renderFrame);
+      else resolve();
+    }
+
+    requestAnimationFrame(renderFrame);
+  });
+}
+
 async function startGame() {
+  if (raceStarting) return;
+  raceStarting = true;
+  cinematicPreviewActive = true;
+  initAudioContext();
+  const audioResumePromise = audioCtx.state === 'suspended'
+    ? audioCtx.resume().then(() => true).catch(error => {
+        console.error('Unable to resume audio for the track preview:', error);
+        return false;
+      })
+    : Promise.resolve(true);
+  const transition = document.getElementById('raceTransition');
+  const loadingContent = document.getElementById('raceLoadingContent');
+  const loadingMemes = document.getElementById('raceLoadingMemes');
+  const cinematicTrackBanner = document.getElementById('cinematicTrackBanner');
+  document.getElementById('cinematicTrackName').textContent = ACTIVE_TRACK.name;
+  cinematicTrackBanner.classList.remove('visible');
+  let failedAssetCount = 0;
+  setRaceLoadingMessage('Preparing race…');
+  loadingContent.hidden = false;
+  loadingMemes.hidden = false;
+  populateRaceLoadingMemes();
+  const stopLoadingQuips = startRaceLoadingQuips();
+  transition.classList.add('visible');
+
+  const previewAudioPromise = loadTrackPreviewAudio().catch(error => {
+    failedAssetCount++;
+    console.error('Unable to load track preview audio:', error);
+    setRaceLoadingMessage(`Loading track assets… (${failedAssetCount} asset unavailable)`);
+    return null;
+  });
+  const comicSansReadyPromise = document.fonts.load('16px ComicSans').then(fonts => {
+    if (!fonts.length) throw new Error('The bundled ComicSans @font-face was not found');
+    return document.fonts.ready;
+  }).catch(error => {
+    failedAssetCount++;
+    console.error('Unable to load the bundled ComicSans @font-face:', error);
+    setRaceLoadingMessage(`Loading track assets… (${failedAssetCount} asset unavailable)`);
+    return null;
+  });
+  const loadingManager = new THREE.LoadingManager();
+  activeRaceLoadingManager = loadingManager;
+  let resolveRaceAssets;
+  const raceAssetsLoaded = new Promise(resolve => { resolveRaceAssets = resolve; });
+  loadingManager.onLoad = resolveRaceAssets;
+  loadingManager.onProgress = (_url, loaded, total) => {
+    const failures = failedAssetCount ? ` · ${failedAssetCount} unavailable` : '';
+    setRaceLoadingMessage(`Loading track assets… ${loaded}/${total}${failures}`);
+  };
+  loadingManager.onError = url => {
+    failedAssetCount++;
+    console.error(`Unable to load race asset: ${url}`);
+    setRaceLoadingMessage(
+      `Loading track assets… ${loadingManager.itemsLoaded}/${loadingManager.itemsTotal} · ${failedAssetCount} unavailable`
+    );
+  };
+
   applyCCSettings();
   requestGameplayPointerLock();
+  await Promise.all([waitForTransition(700), comicSansReadyPromise]);
   clearFinishSplashes();
   rebuildTrackCheckpoints();
   bombs = [];
@@ -6609,7 +7091,7 @@ async function startGame() {
   document.getElementById('mainMenu').style.display = 'none';
   document.getElementById('yt-credit').classList.add('hidden');
   document.getElementById('hub-btn').classList.add('hidden');
-  document.getElementById('hud').style.display = 'block';
+  document.getElementById('hud').style.display = 'none';
   document.getElementById('divider').style.display = isSolo ? 'none' : 'block';
 
   const W = isSolo ? window.innerWidth : window.innerWidth / 2;
@@ -6741,10 +7223,53 @@ async function startGame() {
     soloAI = soloAIs[0]; // keep legacy reference for compat
   }
 
+  if (!isSolo && !gameMode_dev) updateMirrorKarts();
   updateCamera(cameras[0], players[0], true);
   if (!isSolo) updateCamera(cameras[1], players[1], true);
 
   initKartBumpPhysics();
+
+  setRaceLoadingMessage('Finishing track setup…');
+  const assetLoadPromise = loadingManager.itemsLoaded === loadingManager.itemsTotal
+    ? Promise.resolve()
+    : raceAssetsLoaded;
+  const [, previewAudio] = await Promise.all([assetLoadPromise, previewAudioPromise]);
+  stopLoadingQuips();
+  activeRaceLoadingManager = null;
+
+  await audioResumePromise;
+
+  setRaceLoadingMessage('Preparing preview…');
+  renderers.forEach((renderer, index) => renderer.render(scenes[index], cameras[index]));
+  loadingContent.hidden = true;
+  loadingMemes.hidden = true;
+  let previewPlayback = null;
+  if (previewAudio) {
+    try {
+      previewPlayback = await startTrackPreviewAudio(previewAudio);
+    } catch (error) {
+      disposeTrackPreviewAudio(previewAudio);
+      console.error('Unable to start track preview audio:', error);
+    }
+  }
+  await playTrackPreview(spawnOrigin, totalDrivers, () => {
+    cinematicTrackBanner.classList.add('visible');
+    transition.classList.remove('visible');
+  });
+
+  cinematicTrackBanner.classList.remove('visible');
+  transition.classList.add('visible');
+  fadeOutTrackPreviewAudio(previewPlayback, 0.65);
+  await waitForTransition(700);
+  await waitForTransition(1000);
+  cinematicPreviewActive = false;
+  resizeGameViewport();
+  updateCamera(cameras[0], players[0], true);
+  if (!isSolo) updateCamera(cameras[1], players[1], true);
+  renderers.forEach((renderer, index) => renderer.render(scenes[index], cameras[index]));
+  transition.classList.remove('visible');
+  await waitForTransition(700);
+  document.getElementById('hud').style.display = 'block';
 
   // ── Countdown + Launch Boost detection ──
   //
@@ -6860,6 +7385,7 @@ async function startGame() {
       cdEl.style.display = 'none';
       cdEl.style.color = '';
       clearInterval(cdInterval);
+      raceStarting = false;
       raceRunning = true;
       raceStart = Date.now();
       startEngineAudio();
@@ -7620,6 +8146,12 @@ function spawnConfetti() {
 
 function backToMenu() {
   clearFinishSplashes();
+  raceStarting = false;
+  cinematicPreviewActive = false;
+  activeRaceLoadingManager = null;
+  document.getElementById('raceTransition').classList.remove('visible');
+  document.getElementById('raceLoadingContent').hidden = false;
+  document.getElementById('cinematicTrackBanner').classList.remove('visible');
   releaseGameplayPointerLock();
   // Reset pause state first so resumeGame() isn't needed
   racePaused = false;

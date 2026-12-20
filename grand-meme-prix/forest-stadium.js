@@ -32,6 +32,23 @@ const ForestStadium = (() => {
 
   const ITEM_BOX_T_OFFSETS = [0.06, 0.17, 0.28, 0.39, 0.50, 0.61, 0.72, 0.83, 0.94];
   const CHECKPOINT_COUNT = 24;
+  let moonTexture = null;
+
+  function addDecorativeMoon(sceneObj) {
+    if (!moonTexture) {
+      moonTexture = new THREE.TextureLoader(getRaceLoadingManager()).load('./assets/textures/moon.png');
+    }
+
+    const moon = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: moonTexture,
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    }));
+    moon.position.set(-285, 170, -470);
+    moon.scale.set(68, 68, 1);
+    sceneObj.add(moon);
+  }
 
   // =============================================
   // BUILD SCENE
@@ -58,7 +75,7 @@ const ForestStadium = (() => {
     sceneObj.add(sun);
 
     // Ground plane — tiled grass texture (1024×1024 seamless, repeats every 8 world units)
-    const grassTex = new THREE.TextureLoader().load('./assets/textures/grass.png');
+    const grassTex = new THREE.TextureLoader(getRaceLoadingManager()).load('./assets/textures/grass.png');
     grassTex.wrapS = THREE.RepeatWrapping;
     grassTex.wrapT = THREE.RepeatWrapping;
     grassTex.repeat.set(1200 / 8, 1200 / 8); // 150 tiles across each axis
@@ -81,6 +98,7 @@ const ForestStadium = (() => {
       star.position.set((Math.random()-0.5)*300, 20+Math.random()*80, (Math.random()-0.5)*300);
       sceneObj.add(star);
     }
+    addDecorativeMoon(sceneObj);
 
     buildTrack(sceneObj, settings);
     addDecorations(sceneObj, settings, stadiumWalls, getScenes);
@@ -405,7 +423,7 @@ const ForestStadium = (() => {
    *   drawFn        – function(ctx, w, h) called to paint the canvas texture
    *                   Leave null for a blank coloured panel.
    */
-  function makeBillboard(sceneObj, { x, z, rotY = 0, displayColor = 0xFFFFFF, drawFn = null }, settings, getScenes) {
+  function makeBillboard(sceneObj, { x, y = 0, z, rotY = 0, displayColor = 0xFFFFFF, drawFn = null }, settings, getScenes, backlit = false) {
     const group = new THREE.Group();
 
     // ── Dimensions ───────────────────────────────────────────────────────────
@@ -463,15 +481,26 @@ const ForestStadium = (() => {
     if (drawFn) {
       // Canvas texture
       const CW = 512, CH = 256;
+      const renderScale = 2;
       const canvas = document.createElement('canvas');
-      canvas.width = CW; canvas.height = CH;
+      canvas.width = CW * renderScale;
+      canvas.height = CH * renderScale;
       const ctx = canvas.getContext('2d');
+      ctx.scale(renderScale, renderScale);
       drawFn(ctx, CW, CH, getScenes);
       const tex = new THREE.CanvasTexture(canvas);
-      frontMat = new THREE.MeshLambertMaterial({ map: tex });
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
+      frontMat = backlit
+        ? new THREE.MeshBasicMaterial({ map: tex })
+        : new THREE.MeshLambertMaterial({ map: tex });
     } else {
       // Solid colour — easy to change via displayColor parameter
-      frontMat = new THREE.MeshLambertMaterial({ color: displayColor });
+      frontMat = backlit
+        ? new THREE.MeshBasicMaterial({ color: displayColor })
+        : new THREE.MeshLambertMaterial({ color: displayColor });
     }
 
     const frontGeo = new THREE.BoxGeometry(BOARD_W, BOARD_H, BOARD_THICK);
@@ -503,7 +532,7 @@ const ForestStadium = (() => {
     }
 
     // ── Place in the world ────────────────────────────────────────────────────
-    group.position.set(x, 0, z);
+    group.position.set(x, y, z);
     group.rotation.y = rotY;
     sceneObj.add(group);
   }
@@ -532,7 +561,7 @@ const ForestStadium = (() => {
     // ── Helper that draws all the text — called after the image is in place ────
     function drawText() {
       // Big headline — Comic Sans, gold, drop shadow
-      ctx.font = `bold ${Math.round(h * 0.22)}px "Comic Sans MS", "Comic Sans", cursive`;
+      ctx.font = `bold ${Math.round(h * 0.22)}px ComicSans`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#000000';
@@ -541,14 +570,14 @@ const ForestStadium = (() => {
       ctx.fillText('PINGAS MOTORS', w * 0.5, h * 0.17);
 
       // Sub-tagline
-      ctx.font = `bold ${Math.round(h * 0.13)}px "Comic Sans MS", "Comic Sans", cursive`;
+      ctx.font = `bold ${Math.round(h * 0.13)}px ComicSans`;
       ctx.fillStyle = '#000000';
       ctx.fillText('SNOO-PINGAS!', w * 0.5 + 2, h * 0.36 + 2);
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText('SNOO-PINGAS!', w * 0.5, h * 0.36);
 
       // Small tagline
-      ctx.font = `${Math.round(h * 0.09)}px "Comic Sans MS", "Comic Sans", cursive`;
+      ctx.font = `${Math.round(h * 0.09)}px ComicSans`;
       ctx.fillStyle = '#FFD700';
       ctx.fillText('★ FASTEST KARTS IN THE EGGMAN EMPIRE ★', w * 0.5, h * 0.52);
     }
@@ -566,6 +595,7 @@ const ForestStadium = (() => {
     drawText();
 
     const pingas = new Image();
+    trackRaceImageLoad(pingas, '../meme-claw-machine/memes/Pingas.png');
     pingas.src = '../meme-claw-machine/memes/Pingas.png';
     pingas.onload = () => {
       // Re-draw background over the image zone to get a clean slate,
@@ -629,7 +659,7 @@ const ForestStadium = (() => {
 
     // Helper: draw a text line with a black drop-shadow
     function drawLine(text, y, size, color) {
-      ctx.font = `bold ${size}px "Comic Sans MS","Comic Sans",cursive`;
+      ctx.font = `bold ${size}px ComicSans`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#000000';
@@ -652,7 +682,7 @@ const ForestStadium = (() => {
     ctx.stroke();
 
     // Taglines
-    ctx.font = `${Math.round(h * 0.075)}px "Comic Sans MS","Comic Sans",cursive`;
+    ctx.font = `${Math.round(h * 0.075)}px ComicSans`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#CCFFCC';
@@ -670,6 +700,7 @@ const ForestStadium = (() => {
 
     // ── Load Weegee sprite async, then repaint ────────────────────────────────
     const weegee = new Image();
+    trackRaceImageLoad(weegee, '../weegees-mansion/Weegee-Sprites/Weegee_Left.png');
     weegee.src = '../weegees-mansion/Weegee-Sprites/Weegee_Left.png';
     weegee.onload = () => {
       ctx.drawImage(weegee, weegeeX, weegeeY, weegeeW, weegeeH);
@@ -708,7 +739,7 @@ const ForestStadium = (() => {
     ctx.fillRect(0, h - Math.round(h * 0.06), w, Math.round(h * 0.06));
 
     // Fancy crown emoji centred on the top border
-    ctx.font = `${Math.round(h * 0.055)}px serif`;
+    ctx.font = `${Math.round(h * 0.055)}px ComicSans`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('👑', w / 2, Math.round(h * 0.03));
@@ -726,7 +757,7 @@ const ForestStadium = (() => {
     const textCX = textX + textW / 2;
 
     function drawLine(text, y, size, color) {
-      ctx.font = `bold ${size}px "Comic Sans MS","Comic Sans",cursive`;
+      ctx.font = `bold ${size}px ComicSans`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#000000';
@@ -753,7 +784,7 @@ const ForestStadium = (() => {
     drawLine("what's for dinner!", Math.round(h * 0.73), Math.round(h * 0.082), '#FFFFFF');
 
     // Fine print
-    ctx.font = `${Math.round(h * 0.058)}px "Comic Sans MS","Comic Sans",cursive`;
+    ctx.font = `${Math.round(h * 0.058)}px ComicSans`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#FFCC66';
@@ -761,9 +792,13 @@ const ForestStadium = (() => {
 
     // ── Load King image async ─────────────────────────────────────────────────
     const king = new Image();
+    trackRaceImageLoad(king, './assets/characters/King-Harkinian.png');
     king.src = './assets/characters/King-Harkinian.png';
     king.onload = () => {
+      const imageSmoothingEnabled = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = false;
       ctx.drawImage(king, kingX, kingY, kingW, kingH);
+      ctx.imageSmoothingEnabled = imageSmoothingEnabled;
       const parentCanvas = ctx.canvas;
       getScenes().forEach(sc => {
         sc.traverse(obj => {
@@ -821,7 +856,7 @@ const ForestStadium = (() => {
     const textCX = textW / 2;
 
     function drawLine(text, y, size, color) {
-      ctx.font = `bold ${size}px "Comic Sans MS","Comic Sans",cursive`;
+      ctx.font = `bold ${size}px ComicSans`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#000000';
@@ -848,7 +883,7 @@ const ForestStadium = (() => {
     drawLine('So is our menu.', Math.round(h * 0.67), Math.round(h * 0.082), '#CC99FF');
 
     // Fine print
-    ctx.font = `${Math.round(h * 0.058)}px "Comic Sans MS","Comic Sans",cursive`;
+    ctx.font = `${Math.round(h * 0.058)}px ComicSans`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#888899';
@@ -856,6 +891,7 @@ const ForestStadium = (() => {
 
     // ── Load Longcat image async ──────────────────────────────────────────────
     const longcat = new Image();
+    trackRaceImageLoad(longcat, '../meme-claw-machine/memes/Longcat.png');
     longcat.src = '../meme-claw-machine/memes/Longcat.png';
     longcat.onload = () => {
       ctx.drawImage(longcat, catX, catY, catSize, catSize);
@@ -917,6 +953,23 @@ const ForestStadium = (() => {
       displayColor: 0xFF6600,  // warm orange fallback
       drawFn: _drawKingHarkinianAd,
     }, settings, getScenes);
+  }
+
+  function addAdBillboard(sceneObj, { x, y = 0, z, rotY = 0, ad, backlit = false }, settings, getScenes) {
+    const ads = {
+      pingas: { displayColor: 0xFF1111, drawFn: _drawPingasMotorsAd },
+      weegee: { displayColor: 0x006600, drawFn: _drawWeegeeGooglesAd },
+      longcat: { displayColor: 0x0A0A12, drawFn: _drawLongcatAd },
+      king: { displayColor: 0xFF6600, drawFn: _drawKingHarkinianAd },
+    };
+    const adConfig = ads[ad];
+    if (!adConfig) throw new RangeError(`Unknown Forest Stadium ad: ${ad}`);
+    makeBillboard(sceneObj, { x, y, z, rotY, ...adConfig }, settings, getScenes, backlit);
+  }
+
+  function addCustomBillboard(sceneObj, { x, y = 0, z, rotY = 0, displayColor = 0xFFFFFF, drawFn, backlit = false }, settings, getScenes) {
+    if (typeof drawFn !== 'function') throw new TypeError('Custom billboard requires a draw function');
+    makeBillboard(sceneObj, { x, y, z, rotY, displayColor, drawFn }, settings, getScenes, backlit);
   }
 
   function addDecorations(sceneObj, settings, stadiumWalls, getScenes) {
@@ -1005,11 +1058,18 @@ const ForestStadium = (() => {
     curve: TRACK_CURVE,
     samples: TRACK_SAMPLES,
     width: TRACK_WIDTH,
+    previewShots: [
+      { t: 0.18, side: 24, back: 9, height: 17, lookAhead: 0.02, pan: -0.06 },
+      { t: 0.47, side: -31, back: -4, height: 26, lookAhead: 0.03, travel: 0.035, pan: 0.02 },
+      { t: 0.76, side: 22, back: 9, height: 15, lookAhead: 0.02, pan: 0.08 },
+    ],
     waypoints: TRACK_WAYPOINTS,
     totalLaps: TOTAL_LAPS,
     checkpointCount: CHECKPOINT_COUNT,
     itemBoxOffsets: ITEM_BOX_T_OFFSETS,
     buildScene,
+    addAdBillboard,
+    addCustomBillboard,
     isOnTrack,
   };
 })();

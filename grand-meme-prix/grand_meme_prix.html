@@ -51,8 +51,25 @@
   <!-- SCREEN: Track Select -->
   <div id="screenTrackSelect" style="display:none">
     <h1 style="font-size:52px">🏁 SELECT YOUR TRACK</h1>
-    <div class="subtitle">CHOOSE A CIRCUIT</div>
-    <div id="trackOptions" class="track-options" aria-label="Available race tracks"></div>
+    <div class="subtitle">CHOOSE YOUR NEXT RACE</div>
+    <div class="track-carousel" aria-label="Track selection">
+      <button id="previousTrackBtn" class="track-arrow" type="button" aria-label="Previous track" onclick="changeTrackSelection(-1)">❮</button>
+      <div id="trackCard" class="track-card" aria-live="polite">
+        <div class="track-card-image-wrap">
+          <img id="trackPreviewImage" alt="">
+          <div id="trackPreviewPlaceholder" class="track-preview-placeholder" aria-hidden="true">
+            <span class="track-preview-placeholder-icon">🏁</span>
+            <span>TRACK PREVIEW IN THE WORKS</span>
+          </div>
+          <div id="trackCardIndex" class="track-card-index"></div>
+        </div>
+        <div class="track-card-info">
+          <h2 id="trackCardName"></h2>
+          <span id="trackCardLaps" class="track-card-laps" data-track-laps></span>
+        </div>
+      </div>
+      <button id="nextTrackBtn" class="track-arrow" type="button" aria-label="Next track" onclick="changeTrackSelection(1)">❯</button>
+    </div>
     <div class="track-select-actions">
       <button class="back-btn" onclick="backToModeSelect()">◀ BACK</button>
       <button id="continueTrackBtn" onclick="continueToCharacterSelect()">CONTINUE ▶</button>
@@ -68,17 +85,17 @@
       <div class="settings-section-label">🎵 MUSIC VOLUME</div>
       <div class="settings-row">
         <span class="settings-icon">🔈</span>
-        <input type="range" class="settings-slider" id="settingMusicVol" min="0" max="100" value="35"
+        <input type="range" class="settings-slider" id="settingMusicVol" min="0" max="100" value="100"
                oninput="onSettingChange()">
-        <span class="settings-val" id="settingMusicValLabel">35</span>
+        <span class="settings-val" id="settingMusicValLabel">100</span>
       </div>
 
       <div class="settings-section-label">💥 SFX VOLUME</div>
       <div class="settings-row">
         <span class="settings-icon">🔈</span>
-        <input type="range" class="settings-slider" id="settingSfxVol" min="0" max="100" value="70"
+        <input type="range" class="settings-slider" id="settingSfxVol" min="0" max="100" value="100"
                oninput="onSettingChange()">
-        <span class="settings-val" id="settingSfxValLabel">70</span>
+        <span class="settings-val" id="settingSfxValLabel">100</span>
       </div>
 
       <div class="settings-section-label">🎙️ VOICELINE VOLUME</div>
@@ -306,9 +323,30 @@
 <canvas id="canvas1"></canvas>
 <canvas id="canvas2"></canvas>
 
+<div id="raceTransition" aria-live="off">
+  <div id="raceLoadingMemes" aria-hidden="true"></div>
+  <div id="raceLoadingContent">
+    <div class="race-loading-ribbon">🏁 GRAND MEME PRIX • YTP CUT 🏁</div>
+    <div class="race-loading-heading">
+      <div id="raceLoadingSpinner" aria-hidden="true"></div>
+      <div>
+        <div class="race-loading-title">PREPARING THE MEME MIX</div>
+        <div id="raceLoadingText" role="status" aria-live="polite">Preparing race…</div>
+      </div>
+    </div>
+    <div class="race-loading-progress" aria-hidden="true"><span></span></div>
+    <div id="raceLoadingQuip" aria-live="off">Splicing the source clip into the racing line…</div>
+    <div class="race-loading-footer">PLEASE WAIT • DO NOT FEED THE CPU AFTER MIDNIGHT</div>
+  </div>
+</div>
+<div id="cinematicTrackBanner" aria-hidden="true">
+  <span id="cinematicTrackName"></span>
+</div>
+
 <script src="../three.min.js"></script>
 <script src="forest-stadium.js"></script>
 <script src="beach-getaway.js"></script>
+<script src="seaside-speedway.js"></script>
 <script src="twisty-tunnels.js"></script>
 <script src="jungle-tour.js"></script>
 <script src="grand_meme_prix.js"></script>

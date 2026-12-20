@@ -41,6 +41,66 @@ const JungleTour = (() => {
   const CLIFF_HEIGHT = 105;
   const CLIFF_COLLISION_SEGMENTS = 160;
   let riverTexture = null;
+  let daySunGlowTexture = null;
+  let daySunDiskTexture = null;
+
+  function getDaySunGlowTexture() {
+    if (daySunGlowTexture) return daySunGlowTexture;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 128;
+    const context = canvas.getContext('2d');
+    const glow = context.createRadialGradient(64, 64, 4, 64, 64, 64);
+    glow.addColorStop(0, 'rgba(255, 231, 70, 0.72)');
+    glow.addColorStop(0.2, 'rgba(255, 165, 20, 0.48)');
+    glow.addColorStop(0.55, 'rgba(255, 95, 0, 0.2)');
+    glow.addColorStop(1, 'rgba(255, 75, 0, 0)');
+    context.fillStyle = glow;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    daySunGlowTexture = new THREE.CanvasTexture(canvas);
+    return daySunGlowTexture;
+  }
+
+  function getDaySunDiskTexture() {
+    if (daySunDiskTexture) return daySunDiskTexture;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 128;
+    const context = canvas.getContext('2d');
+    const disk = context.createRadialGradient(64, 64, 0, 64, 64, 60);
+    disk.addColorStop(0, 'rgba(255, 255, 120, 1)');
+    disk.addColorStop(0.34, 'rgba(255, 232, 48, 1)');
+    disk.addColorStop(0.68, 'rgba(255, 164, 0, 1)');
+    disk.addColorStop(0.9, 'rgba(255, 82, 0, 0.96)');
+    disk.addColorStop(1, 'rgba(255, 70, 0, 0)');
+    context.fillStyle = disk;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    daySunDiskTexture = new THREE.CanvasTexture(canvas);
+    return daySunDiskTexture;
+  }
+
+  function addDaySun(sceneObj) {
+    const position = new THREE.Vector3(-760, 210, 420);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: getDaySunGlowTexture(),
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+      fog: false,
+      blending: THREE.AdditiveBlending,
+    }));
+    glow.position.copy(position);
+    glow.scale.set(170, 170, 1);
+    sceneObj.add(glow);
+
+    const sunDisk = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: getDaySunDiskTexture(),
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    }));
+    sunDisk.position.copy(position);
+    sunDisk.scale.set(56, 56, 1);
+    sceneObj.add(sunDisk);
+  }
 
   function arcFractionAtParameter(parameter) {
     const lengths = TRACK_CURVE.getLengths();
@@ -110,7 +170,7 @@ const JungleTour = (() => {
   }
 
   function loadTiledTexture(path, repeatX, repeatY) {
-    const texture = new THREE.TextureLoader().load(path);
+    const texture = new THREE.TextureLoader(getRaceLoadingManager()).load(path);
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
     texture.repeat.set(repeatX, repeatY);
@@ -136,6 +196,7 @@ const JungleTour = (() => {
     sunlight.shadow.camera.bottom = -440;
     sunlight.shadow.bias = -0.001;
     sceneObj.add(sunlight);
+    addDaySun(sceneObj);
 
     buildTerrain(sceneObj, settings);
     buildCliffs(sceneObj, settings, stadiumWalls);
@@ -608,6 +669,11 @@ const JungleTour = (() => {
     width: TRACK_WIDTH,
     surfaceHeight: 0,
     itemBoxHeightOffset: 1.05,
+    previewShots: [
+      { t: 0.375, side: -22, back: 5, height: 17, lookAhead: 0.015, pan: 0.05 },
+      { t: 0.875, side: 25, back: -6, height: 22, lookAhead: 0.02, travel: 0.035, pan: -0.015 },
+      { t: 0.63, side: -30, back: 8, height: 20, lookAhead: 0.025, pan: -0.07 },
+    ],
     waypoints: TRACK_WAYPOINTS,
     totalLaps: 3,
     checkpointCount: 28,

@@ -30,7 +30,7 @@ const TwistyTunnels = (() => {
   }
 
   function loadTiledTexture(path) {
-    const texture = new THREE.TextureLoader().load(path);
+    const texture = new THREE.TextureLoader(getRaceLoadingManager()).load(path);
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
     texture.anisotropy = 8;
@@ -314,6 +314,13 @@ const TwistyTunnels = (() => {
     samples: TRACK_SAMPLES,
     width: TRACK_WIDTH,
     surfaceHeight: 0,
+    previewFinalStartHeight: 12,
+    previewFinalEndHeight: 7,
+    previewShots: [
+      { t: 0.2, side: 3, back: -2, height: 8, lookAhead: 0.02, pan: 0.06 },
+      { t: 0.5, side: -4, back: 2, height: 9, lookAhead: 0.025, travel: 0.04, pan: -0.01 },
+      { t: 0.79, side: 2, back: -3, height: 7.5, lookAhead: 0.02, pan: -0.07 },
+    ],
     waypoints: TRACK_WAYPOINTS,
     totalLaps: TOTAL_LAPS,
     checkpointCount: CHECKPOINT_COUNT,

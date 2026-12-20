@@ -178,32 +178,6 @@
 
 ---
 
-<p><strong><font size="5">🚨 ANOTHER NEW GAME ADDED!</font></strong></p>
-
-<p><strong><font size="4">King Harkinian Dinner Run has been crapped out onto the Toybox! 👑🍽️</font></strong></p>
-
-King Harkinian is hungry and wondering what's for dinner! 😂
-
-* Control the King as he runs across the Windows XP Bliss hills to collect dinner! 👑
-* Jump over the Dinner Machines, who somehow turned evil, I guess? 🍽️
-* The King does a SICK front flip with every jump he does! WHILE STILL HOLDING HIS FUCKING GOBLET! 🤯
-* Buy upgrades from Morshu using dinner! 🛒
-* Use various powerups to master the running cycle of DINNER! 👑🍷
-
----
-
-<p><strong><font size="5">🚨 ANOTHER FUCKING NEW GAME ADDED!</font></strong></p>
-
-<p><strong><font size="4">Nyan Cat's Space Adventure is now HERE! 🤯</font></strong></p>
-
-* Nyan Cat is wanted by the Space Military for committing several war crimes! 🤯
-* Fly through the cosmos and collect stars, while dodging asteroids and the Space Military ships! ⭐️
-* Watch as the Space Military totally takes the pop-tart cat as a totally serious threat! 👨🏻‍🚀
-* Buy upgrades using stars in the upgrade shop! 🌈
-* Keep going till you go insane from hearing that fucking song on loop all the time! 🐱
-
----
-
 <p><strong><font size="5">🚨 KING HARKINIAN'S PERSONAL CHEF SIMULATOR UPDATE!</font></strong></p>
 
 <p><strong><font size="4">MAH BOI GOT A BIG UPDATE! 🤯</font></strong></p>
@@ -213,6 +187,21 @@ King Harkinian is hungry and wondering what's for dinner! 😂
 * Added the Ice Cream Machine as a cooking vessel in the kitchen screen! 🍦
 * Redesigned various elements of the game! 🎨
 * Added a new secret ending as well! 👀
+
+---
+
+<p><strong><font size="5">🚨 GRAND MEME PRIX 3D UPDATE!</font></strong></p>
+
+<p><strong><font size="4">THE LEGEND GOT ANOTHER BIG UPDATE! 🤯</font></strong></p>
+
+* Added a HUGE brand new track called Seaside Speedway! 🏖️
+* Added freaking Max Verstappen as a new playable driver amongst all the old memes lol! DU DU DU DUUU!! 😂
+* Added a cinematic track preview sequence before the countdown starts! 🎥
+* Changed the way some of the rendering behaves for sharper imagery! 👀
+* Replaced the old music with a brand new banger! 🎵
+* Changed the way the track selection menu looks, now with little track preview cards! 🖼️
+* Added a funny loading screen! 🔃
+* Fixed various bugs! 🐛
 
 ---
 
