@@ -2,7 +2,8 @@
 
 ---
 
-> Inspirational quote: "Mah boi, this webgame development is what all true programmers strive for!" 👑👾
+> Inspirational quote <br>
+> "Mah boi, this webgame development is what all true programmers strive for!" 👑👾
 
 ---
 
@@ -10,36 +11,36 @@
 
 <p><strong><font size="5">☢️ FEATURES</font></strong></p>
 
-<p><strong><font size="5">GUI 🎨</font></strong></p>
-
-* Spinning rainbow conic gradients! 🌀
-* Constantly shifting rainbow gradient background! 🌈
-* ALMOST EVERYTHING IS FUCKING ANIMATED WITH CSS! 🤯
-* Comic Sans TTF bundled and forced via @font-face! 🔤
-* Spinning rainbow conic gradients inside the Comic Sans letters! 😵‍💫
-* A ban screen featuring Mario threating you with a shotgun! 🔫
-* A warning splash screen for PC, indicating that braincell loss is guaranteed! 🧠
-* GIANT game cards for each individual game, each with a unique background image inside the card! 🖼️
-* On-site Markdown document rendering in the ABOUT tab, using a bundled copy of marked.min.js! ℹ️
-* Mini Toybox side panel and a Beeg Toybox seperate panel for exclusive Mini Toyz! 🪀
-* Interactive Mini Toyz memes that move around like fucking maniacs constantly and make noise when clicked! 💥
-* A spinning rainbow conic gradient music toggle button that you wouldn't dare turn off, right? 🥺
-* A Meme Art panel for viewing my fucking beautiful meme artwork from my "My Fucking Artwork" repository! 🖼️
-* A YTP TV panel where you can watch my YTP videos on-site with custom RAINBOW player controls! 📺️
+| <p><strong><font size="5">GUI 🎨</font></strong></p> |
+|------------------------|
+| Spinning rainbow conic gradients! 🌀 |
+| Constantly shifting rainbow gradient background! 🌈 |
+| ALMOST EVERYTHING IS FUCKING ANIMATED WITH CSS! 🤯 |
+| Comic Sans TTF bundled and forced via @font-face! 🔤 |
+| Spinning rainbow conic gradients inside the Comic Sans letters! 😵‍💫 |
+| A real ban screen featuring Mario threating you with a shotgun! 🔫 |
+| A general warning splash screen for PC, indicating that braincell loss is guaranteed! 🧠 |
+| GIANT game cards for each individual game, each with a unique background image inside the card! 🖼️ |
+| On-site Markdown document rendering in the ABOUT tab, using a bundled copy of marked.min.js! ℹ️ |
+| Mini Toybox side panel and a Beeg Toybox seperate panel for exclusive Mini Toyz! 🪀 |
+| Interactive Mini Toyz memes that move around like fucking maniacs constantly and make noise when clicked! 💥 |
+| A spinning rainbow conic gradient music toggle button that you wouldn't dare turn off, right? 🥺 |
+| A Meme Art panel for viewing my fucking beautiful meme artwork from my "My Fucking Artwork" repository! 🖼️ |
+| A YTP TV panel where you can watch my YTP videos on-site with custom RAINBOW player controls! 📺️ |
 
 ---
 
-<p><strong><font size="5">LOGIC 🧠</font></strong></p>
-
-* A banning system for phones, tablets, and even smart kitchen appliances! HA! SUCKERS! 🤣
-* A device-guard.js file that kicks the touchscreen fuckers out of the games if they try to enter via entering the URL! 📵
-* Request desktop site spoofing detection that kicks the fuckers out too! Spoofing as usual I see?! 🕵🏻‍♂️
-* Aggresive dynamic ban messages depending on the type of banned device! 💀
-* Eh, if they do figure a way around device-guard, then ENJOY THE BROKEN CSS! HA! 🤣
-* Windows 11 users get warned by Dramatic Chipmunk and get their OS choice roasted! 🪟
-* Native DualShock 4 page navigation support for absolutely no fucking reason! 🎮️
-* The gamecards get fucking shuffled each time you enter or return to the page for absolutely no fucking good reason lol! 🔀
-* And much more smart shit! Go check it out! NOW! 🔫
+| <p><strong><font size="5">LOGIC 🧠</font></strong></p> |
+|------------------------|
+| A banning system for phones, tablets, Smart TVs, gaming consoles, and even Smart Fridges! HA! SUCKERS! 🤣 |
+| A device-guard.js file that kicks the touchscreen fuckers out of the games if they try to enter via entering the URL! 📵 |
+| Request desktop site spoofing detection that kicks the fuckers out too! Spoofing as usual I see?! 🕵🏻‍♂️ |
+| Aggresive dynamic ban messages depending on the type of banned device! 💀 |
+| Eh, if they do figure a way around device-guard, then ENJOY THE BROKEN CSS! HA! 🤣 |
+| Windows 11 users get warned by Dramatic Chipmunk and get their OS choice roasted! 🪟 |
+| Native DualShock 4 page navigation support for absolutely no fucking reason! 🎮️ |
+| The gamecards get fucking shuffled each time you enter or return to the page for absolutely no fucking good reason lol! 🔀 |
+| And much more smart shit! Go check it out! NOW! 🔫 |
 
 ---
 
@@ -53,54 +54,52 @@
 
 <p><strong><font size="5">🕹️ LIST OF CURRENTLY AVAILABLE MINI-TOYZ, GAMES, AND WEBAPPS!</font></strong></p>
 
-**GAMES & WEBAPPS:**
-
-* Whack A Meme (Finished, unless I come up with some big brain additions)
-* Bup The Super Awesome Clicker Game (Finished, unless I come up with some big brain additions)
-* Philips CD-i Meme Soundboard (Finished, unless I come up with some big brain additions)
-* Rick Roller 2D (Finished, unless I come up with some big brain additions)
-* Weegee Memory Match (Finished, unless I come up with some big brain additions)
-* Weegee Town XP (Finished, no unless, no buts, I'm done)
-* Weegee's Mansion 3D (Finished, unless I come up with some big brain additions)
-* King Harkinian's Personal Chef Simulator (Finished, unless I come up with some big brain additions)
-* CD-i Tinder (Finished, unless I come up with some big brain additions)
-* Meme Claw Machine (I dunno, stable, logic works, but might add more shit in the future)
-* The Big Meme Quiz (Finished, unless I come up with some big brain additions)
-* Meme Mafia (Finished, unless I come up with some big brain additions)
-* Grand Meme Prix 3D (Finished, unless I come up with some big brain additions)
-* I.M. Meen's Book Shredding Simulator (Finished, unless I come up with some big brain additions)
-* Meme Solitaire (Finished, unless I come up with some big brain additions)
-* King Harkinian Desktop Pet - Browser Version (Finished, until I decide to update the real Python version on Linux)
-* Meme MIDI Player (Beta / WIP)
-* Memes VS Zombies (Finished, unless I come up with some big brain additions)
-* Malleo's Maze (Finished, unless I come up with some big brain additions)
-* Flappy Gwonam (Finished, unless I come up with some big brain additions)
-* King Harkinian Dinner Run (Finished, unless I come up with some big brain additions)
-* Nyan Cat's Space Adventure (Finished, unless I come up with some big brain additions)
-
----
-
-**MINI TOYBOX TOYS:**
-
-* MLG Airhorn Toy
-* Robotnik Pingas Toy
-* King Harkinian Mah Boi Toy
-* Mama Luigi Toy
-* Mario Toast Toy
+| **Games & Webapps** | **Development Status** |
+|---------------------|------------------------|
+| Whack A Meme | (Finished, unless I come up with some big brain additions) |
+| Bup The Super Awesome Clicker Game | (Finished, unless I come up with some big brain additions) |
+| Rick Roller 2D Deluxe Edition | (Finished, unless I come up with some big brain additions) |
+| Philips CD-i Meme Soundboard | (Finished, unless I come up with some big brain additions) |
+| Weegee Memory Match | (Finished, unless I come up with some big brain additions) |
+| Weegee's Mansion 3D | (Finished, unless I come up with some big brain additions)
+| Weegee Town XP | (Finished, no unless, no buts, I'm done) |
+| King Harkinian's Personal Chef Simulator | (Finished, unless I come up with some big brain additions) |
+| CD-i Tinder | (Finished, unless I come up with some big brain additions) |
+| Meme Claw Machine | (Finished, unless I come up with some big brain additions) |
+| The Big Meme Quiz | (Finished, unless I come up with some big brain additions) |
+| Meme Mafia | (Finished, unless I come up with some big brain additions) |
+| Grand Meme Prix 3D | (Finished, unless I come up with some big brain additions) |
+| I.M. Meen's Book Shredding Simulator | (Finished, unless I come up with some big brain additions) |
+| Meme Solitaire | (Finished, unless I come up with some big brain additions) |
+| King Harkinian Desktop Pet - Browser Version | (Finished, until I decide to update the real Python version on Linux) |
+| Meme MIDI Player | (Beta / WIP) |
+| Memes VS Zombies | (Finished, unless I come up with some big brain additions) |
+| Malleo's Maze | (Finished, unless I come up with some big brain additions) |
+| Flappy Gwonam | (Finished, unless I come up with some big brain additions) |
+| King Harkinian Dinner Run | (Finished, unless I come up with some big brain additions) |
+| Nyan Cat's Space Adventure | (Finished, unless I come up with some big brain additions) |
 
 ---
 
-**BEEG TOYBOX EXCLUSIVE TOYS:**
+| **MINI TOYBOX TOYS**           |
+|--------------------------------|
+| MLG Airhorn Toy |
+| Robotnik Pingas Toy |
+| King Harkinian Mah Boi Toy |
+| Mama Luigi Toy |
+| Mario Toast Toy |
 
-* Weegee Toy
-* Spaghetti Toy
-* Michael Rosen Toy
-* Morshu Toy
-* I.M. Meen Toy
-* CD-i Ganon Toy
-* CD-i Zelda Toy
-* CD-i Link Toy
-* Michael Rosen's Chocolate Cake Toy
+| **BEEG TOYBOX EXCLUSIVE TOYS** |
+|--------------------------------|
+| Weegee Toy |
+| Spaghetti Toy |
+| Michael Rosen Toy |
+| Morshu Toy |
+| I.M. Meen Toy |
+| CD-i Ganon Toy |
+| CD-i Zelda Toy |
+| CD-i Link Toy |
+| Michael Rosen's Chocolate Cake Toy |
 
 ---
 
@@ -112,26 +111,26 @@
 * Too bad if you have a shitty internet connection, cuz they're all BIG MOTHERFUCKING FILES! 🤣
 * Integrated download buttons on all artworks so that you can download my abominations FOR FREE! 🤯
 
-**MEME ART GALLERY:**
-
-* Bliss With Weegee (4K)
-* Bliss With Memes (4K)
-* CD-i Zelda Phone Wallpaper
-* Bliss With Weegee - Invasion Edition (2K)
-* Hotel Mario & King Harkinian Splitscreen (4K)
-* King Harkinian's Grand Dinner (2K)
-* King Harkinian's Big Ass Dinner (2K)
-* CD-i Zelda Character Pileup (2K)
-* Bliss With Weegee - Phone Edition
-* Shit Ass Toybox Social Preview
-* Meme Mafia Wallpaper (2K)
-* PAL DVD Menu Background
-* King Harkinian's Personal Chef Simulator Main Menu Background
-* 2K Hotel Mario Desktop Wallpaper
-* 4K Meme Group Photo On Bliss
-* 4K Bliss Hills In Hell With Demon Weegee
-* 2K Memes On Mountain Lake
-* 2K CD-i Zelda Christmas Party
+| **MEME ART GALLERY** |
+|-----------------------|
+| Bliss With Weegee (4K) |
+| Bliss With Memes (4K) |
+| CD-i Zelda Phone Wallpaper |
+| Bliss With Weegee - Invasion Edition (2K) |
+| Hotel Mario & King Harkinian Splitscreen (4K) |
+| King Harkinian's Grand Dinner (2K) |
+| King Harkinian's Big Ass Dinner (2K) |
+| CD-i Zelda Character Pileup (2K) |
+| Bliss With Weegee - Phone Edition |
+| Shit Ass Toybox Social Preview |
+| Meme Mafia Wallpaper (2K) |
+| PAL DVD Menu Background |
+| King Harkinian's Personal Chef Simulator Main Menu Background |
+| 2K Hotel Mario Desktop Wallpaper |
+| 4K Meme Group Photo On Bliss |
+| 4K Bliss Hills In Hell With Demon Weegee |
+| 2K Memes On Mountain Lake |
+| 2K CD-i Zelda Christmas Party |
 
 <p><strong><font size="4">📄 DOCUMENTATION RENDERER!</font></strong></p>
 
@@ -140,21 +139,21 @@
 * It also fetches the embedded images from that repo via a clever trick! 😎
 * All of course with custom styling to make it an absolute FEAST to READ! 🤪
 
-**Currently linked documents:**
-
-* Profile README
-* DVD-R ISO Hangar README
-* King Harkinian Desktop Pet README
-* Weegee Virus Prank App README
-* Harkinitux Desktop Companion README
-* CD-i WhatsApp Sticker Pack README
-* My Fucking Artwork README
-* Soundbuttons README
-* My YTP Videos README
-* GTA 5 YTP T-shirts For Franklin README
-* Funny Error Messages for Linux Mint 22 README
-* Terminal Rickroll for Linux Mint 22 README
-* Meme New Tab README
+| **Currently linked documents:** |
+|---------------------------------|
+| Profile README |
+| DVD-R ISO Hangar README |
+| King Harkinian Desktop Pet README |
+| Weegee Virus Prank App README |
+| Harkinitux Desktop Companion README |
+| CD-i WhatsApp Sticker Pack README |
+| My Fucking Artwork README |
+| Soundbuttons README |
+| My YTP Videos README |
+| GTA 5 YTP T-shirts For Franklin README |
+| Funny Error Messages for Linux Mint 22 README |
+| Terminal Rickroll for Linux Mint 22 README |
+| Meme New Tab README |
 
 <p><strong><font size="4">📁 MY PROJECTS PAGE!</font></strong></p>
 
@@ -170,11 +169,11 @@
 * The music automatically gets paused when you click play! 🔇
 * More videos will be added in the future! 📼
 
-**Currently available YTPs:**
-
-* The King Hates Bad Shrek Toys (new one made by me!)
-* Rick Astley Doesn't Give A Fuck (old one made by me!)
-* Hotel Mario Insanity (old one made by me!)
+| **Currently available YTPs:** |
+|--------------------------------|
+| The King Hates Bad Shrek Toys (new one made by me!) |
+| Rick Astley Doesn't Give A Fuck (old one made by me!) |
+| Hotel Mario Insanity (old one made by me!) |
 
 ---
 
@@ -227,7 +226,7 @@
 
 ---
 
-<p><strong><font size="3">⏮️ THE PREVIOUS HUB UPDATE!</font></strong></p>
+<p><strong><font size="4">⏮️ THE PREVIOUS HUB UPDATE!</font></strong></p>
 
 > Fuck, I don't remember! 😂
 
@@ -237,10 +236,10 @@
 
 ---
 
-<p><strong><font size="3">📝 Project Overview</font></strong></p>
-<p><strong><font size="2">I do this as a hobby just for my own fucking amusement, and also cuz most modern websites have 0 personality!</font></strong></p>
+<p><strong><font size="4">📝 Project Overview</font></strong></p>
+<p><strong><font size="3">I do this as a hobby just for my own fucking amusement, and also cuz most modern websites have zero personality these days!</font></strong></p>
 
-<p><strong><font size="2">For those who don't know me, I am a retired YouTuber known as That One Dutch Guy. <br> If you want a quick laugh and lose even more of your small amount of braincells simultaneously, then watch my old videos! More interactive toys and games will be continually added here in the future probably!</font></strong></p>
+<p><strong><font size="3">For those who don't know me, I am a retired YouTuber known as That One Dutch Guy. <br> If you want a quick laugh and lose even more of your small amount of braincells simultaneously, then watch my old videos! More interactive toys and games will be continually added here in the future probably!</font></strong></p>
 
 ---
 
