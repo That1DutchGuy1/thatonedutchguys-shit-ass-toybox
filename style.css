@@ -644,6 +644,11 @@ body.fullscreen-layout #toys-panel {
   animation: chocolate-cake-jiggle 1.2s ease-in-out infinite;
 }
 
+.toy-btn.toy-mayor-cravendish img {
+  animation: mayor-cravendish-illegal 1.5s ease-in-out infinite;
+  transform: scaleX(-1);
+}
+
 @keyframes chocolate-cake-jiggle {
   0%, 100% { 
     transform: translate(0, 0) rotate(0deg) scale(1, 1); 
@@ -718,6 +723,34 @@ body.fullscreen-layout #toys-panel {
   70%, 80% { transform: translate(-5px, -4px) rotate(-4deg) scale(1.02); }
   92%      { transform: translate(-2px, -6px) rotate(1deg) scale(1.03); }
 }
+
+@keyframes mayor-cravendish-illegal {
+  0%, 100% { 
+    transform: scaleX(-1) translate(0, 0) rotate(0deg) scale(1, 1); 
+  }
+  12% { 
+    transform: scaleX(-1) translate(-3px, 4px) rotate(-4deg) scale(1.05, 0.94); 
+  }
+  22% { 
+    transform: scaleX(-1) translate(3px, 3px) rotate(3deg) scale(1.04, 0.95); 
+  }
+  38% { 
+    transform: scaleX(-1) translate(-2px, -9px) rotate(-6deg) scale(0.95, 1.07); 
+  }
+  48% { 
+    transform: scaleX(-1) translate(2px, -7px) rotate(4deg) scale(0.96, 1.05); 
+  }
+  62% { 
+    transform: scaleX(-1) translate(-3px, 2px) rotate(-3deg) scale(1.03, 0.97); 
+  }
+  72% { 
+    transform: scaleX(-1) translate(2px, 1px) rotate(2deg) scale(1.02, 0.98); 
+  }
+  84%, 92% { 
+    transform: scaleX(-1) translate(-3px, -3px) rotate(-4deg) scale(0.99, 1.02); 
+  }
+}
+
 
 @keyframes airhorn-blast {
   0%, 100% { 
@@ -1433,7 +1466,8 @@ body.beeg-toybox-active #toys-panel,
 body.beeg-toybox-active .game-container,
 body.beeg-toybox-active .game-search-dock,
 body.beeg-toybox-active .game-search-empty,
-body.beeg-toybox-active #readme-view {
+body.beeg-toybox-active #readme-view,
+body.beeg-toybox-active #music-toggle {
   display: none !important;
 }
 

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Got tired of those boring polite desktop pets? Well, now you can have a desktop pet that shits on your desktop, gets fat, and allows you to him him! Poor dude was just wondering what's for dinner...">
-<title>King Harkinian Desktop Pet</title>
+<title>King Harkinian Desktop Pet - Browser Edition</title>
   <link rel="icon" type="image/x-icon" href="./king-harkinian-desktop-pet.ico">
 <link rel="stylesheet" href="./king-harkinian-desktop-pet.css">
 </head>
@@ -16,24 +16,60 @@
   <canvas id="poopCanvas"></canvas>
   <canvas id="particleCanvas"></canvas>
   <canvas id="mainCanvas"></canvas>
+  <canvas id="recycleBinCanvas"></canvas>
   <canvas id="foodCanvas"></canvas>
+  <canvas id="shopCanvas"></canvas>
+  <div id="thoughtBubble" class="thought-bubble" aria-hidden="true">
+    <div class="thought-heading">
+      <span class="thought-icon" aria-hidden="true">i</span>
+      <span>King Harkinian is thinking...</span>
+      <span class="thought-close" aria-hidden="true">×</span>
+    </div>
+    <div class="thought-body"><span id="thoughtText"></span><span id="thoughtCursor" aria-hidden="true"></span></div>
+  </div>
   <div id="dinnerMachine">
     <img src="./assets/sprites/components/dinner-machine.png" alt="Dinner Machine"
          onerror="this.style.display='none';document.getElementById('dinnerMachine').style.background='#8B4513';document.getElementById('dinnerMachine').innerHTML='<div style=\'color:gold;font-size:12px;text-align:center;padding-top:80px\'>🍖 DINNER<br>MACHINE</div>'">
   </div>
-  <button id="hitBtn" class="ctrl-btn">HIT MODE</button>
-  <button id="spongeBtn" class="ctrl-btn">SPONGE MODE</button>
   <div id="comboScore">
     <div class="label" id="comboLabel">COMBO HIT!</div>
     <div class="score" id="comboScoreNum">0</div>
   </div>
 </div>
 
-<div id="taskbar">
-  <div id="trayIcon" title="King Harkinian – right-click to control">
-    <img src="./assets/sprites/king-harkinian/King-Harkinian-CD-i.png" alt="King" onerror="this.style.display='none'">
+<div id="startMenu" aria-hidden="true">
+  <div class="start-menu-header">
+    <img src="./assets/sprites/king-harkinian/King-Harkinian-CD-i.png" alt="">
+    <div><strong>King Harkinian</strong><span>Desktop Pet</span></div>
   </div>
-  <span id="taskbarTitle">King Harkinian Desktop Pet</span>
+  <div class="start-menu-columns">
+    <section class="start-menu-programs" aria-label="Pet features">
+      <div class="start-menu-section-title">Pet features</div>
+      <button id="hitBtn" class="start-menu-item start-menu-feature">HIT MODE</button>
+      <button id="spongeBtn" class="start-menu-item start-menu-feature">SPONGE MODE</button>
+      <button id="telekinesisBtn" class="start-menu-item start-menu-feature">TELEKINESIS MODE</button>
+      <button id="shopBtn" class="start-menu-item start-menu-feature">MORSHU'S SHOP</button>
+    </section>
+    <section class="start-menu-options" aria-label="Pet options">
+      <div class="start-menu-section-title">King Harkinian</div>
+      <button id="startMenuSpeak" class="start-menu-item">🗣 Speak!</button>
+      <button id="startMenuToggle" class="start-menu-item">👑 Toggle King</button>
+      <button id="startMenuShitting" class="start-menu-item">💩 Desktop Shitting: ON</button>
+      <div class="start-menu-spacer"></div>
+      <button id="startMenuQuit" class="start-menu-item start-menu-quit">✖ Quit</button>
+    </section>
+  </div>
+  <div class="start-menu-footer">King Harkinian Desktop Pet</div>
+</div>
+
+<div id="taskbar">
+  <button id="taskbarStart" type="button" title="King Harkinian Desktop Pet - Browser Edition"
+          aria-label="Open start menu" aria-controls="startMenu" aria-expanded="false">
+    <span id="trayIcon" title="King Harkinian – right-click to control">
+      <img src="./assets/sprites/king-harkinian/King-Harkinian-CD-i.png" alt="King" onerror="this.style.display='none'">
+    </span>
+    <span id="taskbarTitle">King Harkinian Desktop Pet - Browser Edition</span>
+  </button>
   <span id="taskbarClock"></span>
 </div>
 
@@ -52,6 +88,7 @@
 <div id="spongeCursor" style="display:none">
   <img src="./assets/sprites/components/Sponge.png" alt="🧽" onerror="this.innerHTML='🧽';this.style.fontSize='96px'">
 </div>
+<div id="telekinesisCursor" aria-hidden="true"><span></span></div>
 
 <script src="./king-harkinian-desktop-pet.js" defer></script>
 </body>

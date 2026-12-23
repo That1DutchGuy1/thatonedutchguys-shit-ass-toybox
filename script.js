@@ -580,6 +580,7 @@ const BEEG_TOYS = [
     { id: 'zelda', label: 'ZELDA', img: './whack-a-meme/assets/memes/Zelda-CD-i.png', sounds: ['./grand-meme-prix/assets/voicelines/zelda-hit.mp3'], overlap: true, cssClass: 'toy-zelda' },
     { id: 'link', label: 'LINK', img: './king-harkinians-personal-chef-simulator/assets/sprites/Link-CD-i.png', sounds: ['./grand-meme-prix/assets/voicelines/link-hit.mp3'], overlap: true, cssClass: 'toy-link' },
     { id: 'chocolate-cake', label: 'CHOCOLATE CAKE', img: './hub-assets/chocolate-cake.png', sounds: ['./hub-assets/chocolate-cake.mp3'], overlap: true, cssClass: 'toy-chocolate-cake' },
+    { id: 'mayor-cravendish', label: 'MAYOR CRAVENDISH', img: './grand-meme-prix/assets/characters/Mayor-Cravendish.png', sounds: ['./hub-assets/mayor-cravendish.mp3'], overlap: true, cssClass: 'toy-mayor-cravendish' },
 ];
 
 function buildToysPanel() {
@@ -684,6 +685,11 @@ const beegToyboxToggleBtn = document.getElementById('beeg-toybox-toggle');
 if (beegToyboxToggleBtn && !isPhone) {
     beegToyboxToggleBtn.addEventListener('click', () => setBeegToyboxOpen(!beegToyboxIsOpen));
 }
+
+document.addEventListener('keydown', event => {
+    if (!beegToyboxIsOpen || !event.key.startsWith('Arrow')) return;
+    event.preventDefault();
+});
 
 // =========================================
 // ABOUT / README + WIKI VIEW
@@ -1312,7 +1318,7 @@ function initGamepadNav() {
             return els;
         }
         if (ctx === 'beeg') {
-            const els = [beeg, music].filter(Boolean);
+            const els = [beeg].filter(Boolean);
             document.querySelectorAll('#beeg-toys-container .toy-btn').forEach(el => els.push(el));
             return els;
         }

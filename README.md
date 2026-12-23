@@ -46,7 +46,7 @@
 
 <p><strong><font size="5">Visit my Wiki for more stuff by clicking on Aypo! 👓️📖</font></strong></p> <br>
 
-<a href="https://github.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/wiki">
+<a href="https://github.com/That1DutchGuy1/thatonedutchguys-shit-ass-toybox/wiki" target="_blank" rel="noopener noreferrer" >
 <img src="./hub-assets/aypo-wiki-link.png" />
 </a>
 
@@ -204,6 +204,16 @@
 
 ---
 
+<p><strong><font size="5">🚨 KING HARKINIAN DESKTOP PET - BROWSER EDITION UPDATE!</font></strong></p>
+
+<p><strong><font size="4">MAH BOI GOT A HUGE UPDATE! 🤯</font></strong></p>
+
+I'm soon discontinuing the Linux Python version unfortunately, but instead I'll be fully focusing on this browser version! 😁
+
+* You know what? I added so much new stuff that I can't all describe it here! GO FIND OUT YOURSELF! 😂
+
+---
+
 <p><strong><font size="5">📁 THE MY PROJECTS PAGE UPDATE!</font></strong></p>
 
 <p><strong><font size="4">AYO! You can now easily access all of my other GitHub projects via the new My Projects page! 🤯</font></strong></p>
@@ -232,14 +242,16 @@
 
 ---
 
-> [Go check it out live, OR ELSE! 🔫](https://that1dutchguy1.github.io/thatonedutchguys-shit-ass-toybox/)
+<p><strong><font size="4">🌐 LIVE SITE</font></strong></p>
+
+> Go check it out <a href="https://that1dutchguy1.github.io/thatonedutchguys-shit-ass-toybox/" target="_blank" rel="noopener noreferrer">live!</a> OR ELSE! 🔫
 
 ---
 
 <p><strong><font size="4">📝 Project Overview</font></strong></p>
 <p><strong><font size="3">I do this as a hobby just for my own fucking amusement, and also cuz most modern websites have zero personality these days!</font></strong></p>
 
-<p><strong><font size="3">For those who don't know me, I am a retired YouTuber known as That One Dutch Guy. <br> If you want a quick laugh and lose even more of your small amount of braincells simultaneously, then watch my old videos! More interactive toys and games will be continually added here in the future probably!</font></strong></p>
+<p><strong><font size="3">For those who don't know me, I am a retired YouTuber known as That One Dutch Guy. <br> If you want a quick laugh and lose even more of your small amount of braincells simultaneously, then watch my old videos! <br> More interactive toys and games will be added here in the future probably!</font></strong></p>
 
 ---
 
